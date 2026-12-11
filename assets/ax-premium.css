@@ -1,0 +1,175 @@
+/* =====================================================================
+   Menu aksesibilitas · Satpol PP, Damkar, dan Satlinmas Majalengka
+   Ringan: tanpa blur, tanpa gradasi berlapis, tanpa filter. Latar putih,
+   kepala navy resmi, aksen biru. Token di bawah dipakai ulang di seluruh file.
+   Memakai #axPanel agar menang atas aturan lama di chrome.css.
+   ===================================================================== */
+:root{
+  --ax-navy:#0c2347; --ax-blue:#1b4f98; --ax-blue-soft:#eaf1fc; --ax-red:#d12b20; --ax-gold:#f5c94f;
+  --ax-ink:#14213a; --ax-mute:#5d6b82; --ax-line:#e3e9f2; --ax-soft:#f5f7fb; --ax-white:#fff;
+  --ax-r:14px; --ax-r-sm:10px;
+}
+
+/* ---------- Tombol melayang: aksesibilitas (atas) dan survei (bawah) ---------- */
+button.ax-fab,a.sv-fab{width:52px;height:52px;border:3px solid #fff!important;border-radius:50%;color:#fff!important;
+  box-shadow:0 6px 16px rgba(8,24,52,.28)!important;transition:transform .18s ease}
+button.ax-fab{left:18px;bottom:78px;background:linear-gradient(180deg,#2b8cf0,#0a58c4)!important}
+a.sv-fab{left:18px;bottom:18px;background:var(--ax-navy)!important;font:700 9px/1 Inter,sans-serif;letter-spacing:.02em;gap:2px;--fab-bg:#0c2347}
+button.ax-fab:hover,a.sv-fab:hover{transform:translateY(-2px)}
+a.sv-fab:hover{background:#143a73!important}
+button.ax-fab:focus-visible,a.sv-fab:focus-visible{outline:3px solid var(--ax-gold);outline-offset:3px}
+.ax-fab-ic,.sv-fab-ic{display:block;flex:none}
+button.ax-fab.aktif::after{content:"";position:absolute;top:-1px;right:-1px;width:13px;height:13px;border-radius:50%;background:var(--ax-gold);border:2px solid #fff}
+@media(max-width:560px){
+  button.ax-fab,a.sv-fab{width:46px;height:46px}
+  button.ax-fab{left:12px;bottom:64px}
+  a.sv-fab{left:12px;bottom:12px;font-size:8px}
+  .ax-fab-ic{width:27px;height:27px}.sv-fab-ic{width:21px;height:21px}
+}
+
+/* ---------- Lembar panel ---------- */
+.ax-backdrop{background:rgba(8,20,40,.4)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#axPanel.ax-panel{width:min(420px,100vw);display:flex;flex-direction:column;background:var(--ax-white);color:var(--ax-ink);
+  border:0;border-left:1px solid var(--ax-line);box-shadow:-12px 0 40px rgba(8,24,52,.16);
+  backdrop-filter:none;-webkit-backdrop-filter:none;contain:layout paint;font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif}
+#axPanel button{font-family:inherit}
+#axPanel :is(button,select,input,a):focus-visible{outline:2px solid var(--ax-blue);outline-offset:2px}
+
+/* ---------- Kepala ---------- */
+#axPanel .ax-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:0;padding:22px 16px 16px 18px;
+  background:var(--ax-navy);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#axPanel .ax-head::before{display:none}
+#axPanel .ax-stripe{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--ax-blue) 0 34%,var(--ax-red) 34% 67%,var(--ax-gold) 67%)}
+#axPanel .ax-brand{display:flex;flex:none}
+#axPanel .ax-brand img{width:30px;height:30px;object-fit:contain}
+#axPanel .ax-brand img+img{margin-left:-8px}
+#axPanel .ax-ht{min-width:0;flex:1}
+#axPanel .ax-head h2{margin:0;font-size:17px;font-weight:650;line-height:1.25;letter-spacing:-.01em;color:#fff}
+#axPanel .ax-head p{margin:2px 0 0;font-size:12px;line-height:1.4;color:#b7c5de}
+#axPanel .ax-head-actions{display:flex;gap:6px;flex:none}
+#axPanel :is(.ax-reset-icon,.ax-x){width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;font-size:0;cursor:pointer;transition:background .15s}
+#axPanel :is(.ax-reset-icon,.ax-x):hover{background:rgba(255,255,255,.22)}
+#axPanel :is(.ax-reset-icon,.ax-x):focus-visible{outline-color:var(--ax-gold)}
+
+/* ---------- Badan ---------- */
+#axPanel .ax-body{flex:1;min-height:0;padding:6px 18px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3cddd transparent}
+#axPanel .ax-section{margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--ax-line);border-radius:0;background:none;box-shadow:none}
+#axPanel .ax-section:last-child{border-bottom:0}
+#axPanel .ax-section-title{display:flex;margin:0 0 11px}
+#axPanel .ax-section-title h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-mute)}
+#axPanel .ax-hint{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--ax-mute)}
+
+/* ---------- Bahasa ---------- */
+#axPanel .ax-language{margin:12px 0 0;padding:14px;border:1px solid var(--ax-line);border-radius:var(--ax-r);background:var(--ax-soft);box-shadow:none}
+#axPanel .ax-lang-label{display:block;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ax-mute)}
+#axPanel .ax-lang{position:relative}
+#axPanel .ax-lang-btn{width:100%;display:flex;align-items:center;gap:11px;min-height:52px;padding:6px 12px;text-align:left;cursor:pointer;
+  border:1px solid #d3dcea;border-radius:12px;background:#fff;color:var(--ax-ink);transition:border-color .15s}
+#axPanel .ax-lang-btn:hover,#axPanel .ax-lang-btn[aria-expanded=true]{border-color:var(--ax-blue)}
+#axPanel .ax-lang-btn>.ic:first-child{flex:none;color:var(--ax-blue)}
+#axPanel .ax-lang-btn>.ic:last-child{flex:none;margin-left:auto;color:var(--ax-mute)}
+#axPanel .ax-lang-btn[aria-expanded=true]>.ic:last-child{transform:rotate(180deg)}
+#axPanel .ax-lang-cur{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#axPanel .ax-lang-cur b{font-size:14.5px;font-weight:600;color:var(--ax-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#axPanel .ax-lang-cur small{font-size:12px;color:var(--ax-mute)}
+#axPanel .ax-lang-pop{margin-top:6px;border:1px solid #d3dcea;border-radius:12px;background:#fff;box-shadow:0 10px 24px rgba(8,24,52,.12);overflow:hidden}
+#axPanel .ax-lang-pop[hidden]{display:none}
+#axPanel .ax-lang-search{display:block;width:100%;height:42px;padding:0 14px;border:0;border-bottom:1px solid var(--ax-line);border-radius:0;background:#fff;color:var(--ax-ink);font:inherit;font-size:14px;-webkit-appearance:none;appearance:none}
+#axPanel .ax-lang-search::placeholder{color:#8593a9}
+#axPanel .ax-lang-search:focus-visible{outline:0;box-shadow:inset 0 -2px 0 var(--ax-blue)}
+#axPanel #axLangList{list-style:none;margin:0;padding:5px;max-height:240px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#axPanel #axLangList li[hidden]{display:none}
+#axPanel #axLangList li.sep{margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid var(--ax-line)}
+#axPanel #axLangList button{width:100%;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:var(--ax-ink);text-align:left;cursor:pointer;font-size:14px}
+#axPanel #axLangList button:hover{background:var(--ax-soft)}
+#axPanel #axLangList button:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--ax-blue)}
+#axPanel #axLangList .nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#axPanel #axLangList small{flex:none;max-width:42%;font-size:12px;color:var(--ax-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#axPanel #axLangList .ck{flex:none;opacity:0;color:var(--ax-blue)}
+#axPanel #axLangList button[aria-selected=true]{background:var(--ax-blue-soft)}
+#axPanel #axLangList button[aria-selected=true] .ck{opacity:1}
+#axPanel .ax-lang-empty{margin:0;padding:16px 14px;font-size:13px;color:var(--ax-mute)}
+#axPanel .ax-lang-note{margin:10px 2px 0;font-size:12px;line-height:1.55;color:var(--ax-mute)}
+
+/* ---------- Ubin: profil, penyesuaian, alat, warna ---------- */
+#axPanel .ax-profile,#axPanel .ax-adjust-grid button,#axPanel .ax-tools button,#axPanel .ax-color-grid button{
+  position:relative;border:1px solid var(--ax-line);border-radius:var(--ax-r);background:var(--ax-soft);color:var(--ax-ink);cursor:pointer;
+  box-shadow:none;transform:none;transition:background .15s,border-color .15s}
+#axPanel .ax-profile:hover,#axPanel .ax-adjust-grid button:hover,#axPanel .ax-tools button:hover,#axPanel .ax-color-grid button:hover{background:#edf1f8;border-color:#cdd7e7;transform:none}
+#axPanel .ax-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#axPanel .ax-profile{min-height:104px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;text-align:left}
+#axPanel .ax-profile-icon{width:34px;height:34px;display:grid;place-items:center;margin-bottom:5px;border-radius:10px;background:#fff;color:var(--ax-blue);border:1px solid var(--ax-line)}
+#axPanel .ax-profile b{max-width:calc(100% - 10px);font-size:12.5px;line-height:1.25;font-weight:650;color:var(--ax-ink)}
+#axPanel .ax-profile small{font-size:11.5px;line-height:1.4;color:var(--ax-mute)}
+#axPanel .ax-switch{position:absolute;top:12px;right:12px;width:30px;height:18px;border-radius:99px;background:#c9d3e3;transition:background .15s}
+#axPanel .ax-switch::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+
+#axPanel :is(.ax-adjust-grid,.ax-tools,.ax-color-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#axPanel :is(.ax-adjust-grid,.ax-tools,.ax-color-grid) button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px}
+#axPanel .ax-adjust-grid button b{font-size:19px;line-height:1.1;color:var(--ax-navy)}
+#axPanel :is(.ax-adjust-grid,.ax-tools,.ax-color-grid) span{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;color:#33435e}
+#axPanel .ax-tools .ic{color:var(--ax-blue)}
+#axPanel .ax-color-swatch{width:26px;height:26px;border:1px solid #c3cddd;border-radius:8px}
+
+/* Aktif: biru lembut + garis biru */
+#axPanel .ax-profile[aria-pressed=true],#axPanel :is(.ax-adjust-grid,.ax-tools,.ax-color-grid) button[aria-pressed=true]{background:var(--ax-blue-soft);border-color:var(--ax-blue)}
+#axPanel .ax-profile[aria-pressed=true] .ax-profile-icon{background:var(--ax-blue);border-color:var(--ax-blue);color:#fff}
+#axPanel .ax-profile[aria-pressed=true] .ax-switch{background:var(--ax-blue)}
+#axPanel .ax-profile[aria-pressed=true] .ax-switch::after{transform:translateX(12px)}
+#axPanel :is(.ax-adjust-grid,.ax-tools,.ax-color-grid) button[aria-pressed=true] :is(span,b,.ic){color:var(--ax-navy)}
+
+/* ---------- Ukuran huruf ---------- */
+#axPanel .ax-font-control{padding:12px;border:1px solid var(--ax-line);border-radius:var(--ax-r);background:var(--ax-soft);color:var(--ax-ink)}
+#axPanel .ax-font-control>b{font-size:13px;font-weight:600;color:#33435e}
+#axPanel .ax-size{display:grid;grid-template-columns:40px 1fr 40px;gap:10px;align-items:center;margin-top:8px}
+#axPanel .ax-size button{width:40px;height:40px;border:1px solid #cdd7e7;border-radius:50%;background:#fff;color:var(--ax-navy);font-size:21px;line-height:1;cursor:pointer;transition:border-color .15s,background .15s}
+#axPanel .ax-size button:hover{border-color:var(--ax-blue);background:var(--ax-blue-soft)}
+#axPanel .ax-size output{text-align:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ax-ink)}
+#axPanel .ax-adjust-grid{margin-top:8px}
+#axPanel .ax-extra-controls{margin-top:12px}
+#axPanel .ax-extra-controls label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#33435e}
+#axPanel .ax-extra-controls select{width:100%;height:42px;padding:0 12px;border:1px solid #d3dcea;border-radius:var(--ax-r-sm);background:#fff;color:var(--ax-ink);font:inherit;font-size:14px}
+#axPanel .ax-structure{margin-top:10px;padding:12px 14px;border:1px solid var(--ax-line);border-radius:var(--ax-r-sm);background:var(--ax-soft);color:var(--ax-ink);font-size:13px}
+#axPanel .ax-structure a{color:var(--ax-blue);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Saklar tambahan ---------- */
+#axPanel .ax-additional{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+#axPanel .ax-additional label{position:relative;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#33435e;font-size:12.5px;cursor:pointer}
+#axPanel .ax-additional label i{position:relative;flex:none;width:34px;height:20px;border-radius:99px;background:#c9d3e3;transition:background .15s}
+#axPanel .ax-additional label i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+#axPanel .ax-additional input:checked+i{background:var(--ax-blue)}
+#axPanel .ax-additional input:checked+i::after{transform:translateX(14px)}
+#axPanel .ax-additional input:focus-visible+i{outline:2px solid var(--ax-blue);outline-offset:3px}
+#axPanel .ax-read-actions{display:flex;gap:8px;margin-top:12px}
+#axPanel .ax-read-actions button{flex:1;min-height:42px;border-radius:var(--ax-r-sm);font-size:13px;font-weight:650;cursor:pointer;transition:background .15s}
+#axPanel #axReadPage{border:1px solid var(--ax-navy);background:var(--ax-navy);color:#fff}
+#axPanel #axReadPage:hover{background:#143a73}
+#axPanel #axStopRead{border:1px solid #cdd7e7;background:#fff;color:var(--ax-ink)}
+#axPanel #axStopRead:hover{background:var(--ax-soft)}
+
+/* ---------- Kaki ---------- */
+#axPanel .ax-foot{position:static;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px;
+  background:var(--ax-soft);border-top:1px solid var(--ax-line);color:var(--ax-mute);font-size:11.5px;backdrop-filter:none;-webkit-backdrop-filter:none}
+#axPanel .ax-foot>span:last-child{flex:none;white-space:nowrap}
+#axPanel .ax-foot kbd{display:inline-block;padding:1px 6px;border:1px solid #cdd7e7;border-radius:6px;background:#fff;color:var(--ax-ink);font:600 11px/1.4 Inter,sans-serif}
+
+/* ---------- HP: lembar dari bawah ---------- */
+@media(max-width:560px){
+  #axPanel.ax-panel{width:100%;max-height:92dvh;border-left:0;border-top:1px solid var(--ax-line);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(8,24,52,.18)}
+  #axPanel .ax-head{padding:20px 12px 14px 14px;gap:10px;border-radius:20px 20px 0 0}
+  #axPanel .ax-stripe{border-radius:20px 20px 0 0}
+  #axPanel .ax-body{padding:4px 14px 16px}
+  #axPanel .ax-additional{grid-template-columns:1fr}
+  #axPanel .ax-foot{padding-bottom:max(11px,env(safe-area-inset-bottom))}
+  #axPanel .ax-foot>span:last-child{display:none}
+  #axPanel #axLangList{max-height:210px}
+}
+@media(prefers-reduced-motion:reduce){#axPanel *,#axPanel *::before,#axPanel *::after,button.ax-fab,a.sv-fab{transition:none!important}}
+
+/* ---------- Sembunyikan tampilan bawaan Google Translate ---------- */
+#gt_el{position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.goog-te-spinner-pos,iframe.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+font[style*="vertical-align"]{vertical-align:baseline!important}

@@ -1,0 +1,29 @@
+/* Lembar surat A4 — dipakai editor, halaman cetak, dan tautan publik */
+.paper{background:#fff;color:#000;width:210mm;min-height:297mm;margin:0 auto;padding:20mm 20mm 20mm 30mm;box-sizing:border-box;
+  font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.4;box-shadow:0 8px 30px rgba(15,23,42,.18)}
+.paper p{margin:0 0 6px}
+.paper table{border-collapse:collapse}.paper td,.paper th{padding:2px 4px;vertical-align:top;font-size:inherit}
+.paper img{max-width:100%}
+.paper:focus,.paper [contenteditable]:focus{outline:0}
+.paper ul,.paper ol{margin:4px 0 8px;padding-left:28px}
+body.paper-page{background:#e5e9f1;margin:0;padding:18px 10px 40px;font-family:system-ui,Arial,sans-serif}
+.paper-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 auto 16px;max-width:210mm}
+.paper-bar button{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:600 14px system-ui,Arial;cursor:pointer}
+.paper-bar button:nth-child(2){background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+.paper-bar span{color:#64748b;font-size:13px}
+@page{size:A4;margin:20mm 20mm 20mm 30mm}
+@media print{
+  html,body{background:#fff!important}
+  body.paper-page{padding:0}
+  .no-print,body.app .sidebar,body.app .topbar,body.app .side-form,body.app .toolbar,body.app .page-head,body.app .logo-tools,body.app .kop-add,body.app .draft-bar,body.app .toasts,body.app .alert{display:none!important}
+  body.app .main{margin:0!important}
+  body.app .content{padding:0!important;max-width:none!important}
+  body.app .editor-grid{display:block!important}
+  body.app .paper-wrap{background:none!important;padding:0!important;border:0!important;overflow:visible!important;border-radius:0!important}
+  .paper{width:auto!important;min-height:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  .paper table,.paper tr,.paper img{page-break-inside:avoid}
+}
+@media(max-width:820px){.paper:not(.paged){width:100%;min-height:0;padding:14mm 10mm}}
+
+.paper .page-break{display:block;height:1px;border-top:1px dashed #94a3b8;margin:18px 0}
+@media print{.paper .page-break{border:0;height:0;margin:0;break-before:page;page-break-before:always}}

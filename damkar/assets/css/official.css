@@ -1,0 +1,210 @@
+/* =====================================================================
+   TEMA KEDINASAN - website publik Damkar Majalengka
+   Rujukan: kop surat dinas dan papan nama instansi.
+   Biru dinas yang tenang, merah hanya untuk keadaan darurat,
+   emas hanya sebagai garis tipis. Dimuat setelah formal.css.
+   ===================================================================== */
+:root{
+  --navy:#0B1F3F;--navy-2:#11294F;--navy-3:#1D3A69;
+  --gold:#B08A3E;--gold-d:#8F6E2B;--gold-l:#E6D9B8;
+  --lime:#CDA959;--lime-d:#B08A3E;
+  --red:#A5261C;--red-d:#82190F;--red-l:#FBECE9;
+  --cloud:#F4F6F9;--line:#DDE3EC;--line-2:#C8D0DD;
+  --ink:#101C30;--muted:#556178;
+  --f-head:'Source Serif 4','Libre Baskerville',Georgia,'Times New Roman',serif;
+  --f-body:'Public Sans','Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:3px;
+  --shadow-s:0 1px 2px rgba(11,31,63,.06),0 2px 8px rgba(11,31,63,.05);
+  --shadow-m:0 10px 30px rgba(11,31,63,.12);
+}
+body{font-size:16px;line-height:1.65;color:var(--ink);font-feature-settings:"kern","liga"}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;letter-spacing:-.005em;line-height:1.22;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:min(1200px,100% - 48px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:none}
+
+/* ---------- garis dinas: tiga lapis navy, emas, merah ---------- */
+.tape,.tape-thin{
+  height:6px;border:0;
+  background:linear-gradient(90deg,var(--navy) 0,var(--navy) 72%,var(--gold) 72%,var(--gold) 92%,var(--red) 92%,var(--red) 100%);
+}
+.tape-thin{height:4px}
+
+/* ---------- bar atas ---------- */
+.topbar{background:var(--navy);color:#c5d0e4;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar .wrap{padding:9px 0}
+.topbar b{color:var(--gold-l);font-weight:600;letter-spacing:.02em}
+.topbar .tb-r{gap:26px;align-items:center}
+.topbar .tb-r>span{position:relative}
+.topbar .tb-r>span+span::before{content:"";position:absolute;left:-14px;top:50%;width:1px;height:12px;background:rgba(255,255,255,.2);transform:translateY(-50%)}
+.pulse{width:8px;height:8px;margin-right:9px;background:#43c37a}
+.topbar .tb-r a.panel-entry{padding:5px 14px;border:1px solid rgba(230,217,184,.55);background:transparent;color:var(--gold-l);font-weight:500;letter-spacing:.02em;border-radius:var(--r)}
+.topbar .tb-r a.panel-entry:hover{background:var(--gold-l);color:var(--navy);border-color:var(--gold-l)}
+
+/* ---------- header ---------- */
+.site-head{background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);box-shadow:none}
+.site-head::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--gold) 0,var(--gold-l) 60%,transparent)}
+.site-head .wrap{padding:14px 0;gap:32px}
+.brand{gap:14px}
+.brand img{width:50px;height:50px;filter:drop-shadow(0 1px 2px rgba(11,31,63,.25))}
+.brand b{font-size:21px;font-weight:700;letter-spacing:-.005em;color:var(--navy)}
+.brand small{font-size:12.5px;margin-top:4px;color:var(--muted);letter-spacing:.01em}
+.nav{gap:2px}
+.nav a{font-size:14.5px;font-weight:500;padding:10px 13px;color:#22314c;position:relative}
+.nav a:hover{box-shadow:none;color:var(--navy);background:var(--cloud)}
+.nav a.on{color:var(--navy);font-weight:600;box-shadow:none;background:transparent}
+.nav a.on::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;background:var(--gold)}
+.nav .btn.btn-red{margin-left:14px;padding:10px 18px;font-size:14px;font-weight:600;letter-spacing:.01em;border-radius:var(--r);background:var(--red);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.nav .btn.btn-red:hover{background:var(--red-d)}
+/* tombol Panel Admin kembar disembunyikan di desktop (sudah ada di bar atas) */
+.nav a.nav-admin{display:none}
+
+/* ---------- tombol ---------- */
+.btn{border-radius:var(--r);font-weight:600;font-size:15px;letter-spacing:.01em;padding:13px 24px;border-width:1px}
+.btn-lime{background:var(--gold);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn-lime:hover{background:var(--gold-d)}
+.btn-navy{background:var(--navy);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.btn-navy:hover{background:var(--navy-3)}
+.btn-red{background:var(--red);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.btn-line{border-color:rgba(255,255,255,.55)}
+.btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* ---------- hero ---------- */
+.hero{background:
+  linear-gradient(180deg,rgba(11,31,63,0) 60%,rgba(7,19,40,.55)),
+  linear-gradient(115deg,#0B1F3F 0%,#10284D 58%,#17345F 100%)}
+.hero::before{inset:-30% -8% auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(176,138,62,.16),transparent 64%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:
+  repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.03) 119px 120px)}
+.hero .wrap{padding:92px 0 100px;gap:72px;grid-template-columns:1.2fr .8fr}
+.hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:600;line-height:1.14;letter-spacing:-.012em}
+.hero h1 span:last-child{color:var(--gold-l)}
+.hero p.lead{font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.7;color:#ccd6e8;max-width:540px}
+.hero-note{color:#a9b8d2;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;max-width:540px}
+.hero-note b{color:var(--gold-l)!important}
+
+/* papan nomor darurat */
+.sign{background:#fff;color:var(--ink);border:0;border-radius:var(--r);padding:0;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4);max-width:420px}
+.sign::before{display:block;content:"";position:static;height:8px;background:var(--red);border-radius:0}
+.sign::after{display:none}
+.sign small{padding:24px 30px 0;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.sign .num{padding:0 30px;margin:8px 0 6px;color:var(--red);font-size:clamp(104px,13vw,160px);font-weight:700;letter-spacing:-.03em;line-height:.95}
+.sign .sub{margin:0;padding:18px 30px 24px;border-top:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:400;background:#F8F9FB}
+.sign .sub a{background:var(--navy);color:#fff;font-weight:600;padding:11px 16px;border-radius:var(--r)}
+.sign .sub a:hover{background:var(--navy-3)}
+
+/* ---------- statistik ---------- */
+.stats{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.stats .wrap{border-left:0}
+.stat{padding:34px 26px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat b{font-family:var(--f-head);font-weight:600;font-size:clamp(34px,4vw,48px);color:var(--navy);font-variant-numeric:lining-nums}
+.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);font-weight:500;letter-spacing:.01em}
+
+/* ---------- seksi ---------- */
+.section{padding:96px 0}
+.section.alt{background:var(--cloud)}
+.sec-head{align-items:end;margin-bottom:52px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+.sec-head h2::after{width:56px;height:3px;margin-top:18px;background:var(--gold)}
+.sec-head p{color:var(--muted);font-size:16px;line-height:1.7}
+.dark .sec-head{border-color:rgba(255,255,255,.14)}
+.svc{column-gap:64px}
+.svc-item{border-top:1px solid var(--line-2);padding:28px 0;gap:20px;transition:background .2s}
+.svc-item .ic{width:52px;height:52px;background:var(--navy);color:var(--gold-l);border-radius:var(--r);box-shadow:inset 0 -3px 0 var(--gold)}
+.svc-item h3{font-size:19.5px;font-weight:600;color:var(--navy)}
+.svc-item p{font-size:15.5px;line-height:1.7}
+.svc-item:hover .ic{background:var(--navy-3);color:#fff}
+
+/* lapor cepat */
+.report{background:linear-gradient(120deg,var(--navy) 0,var(--navy-2) 100%)}
+.report .wrap{padding:84px 0;gap:72px}
+.report h2{font-weight:600}
+.rule{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--red);border-radius:var(--r);padding:16px 18px}
+.card-form{border-radius:var(--r);border-top:0;box-shadow:var(--shadow-m);padding:34px;position:relative}
+.card-form::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--navy) 0 72%,var(--gold) 72% 92%,var(--red) 92%)}
+
+/* ---------- form ---------- */
+.fg label{font-size:13.5px;font-weight:600;color:#26354f;letter-spacing:.01em}
+.in,select.in,textarea.in{border:1px solid var(--line-2);border-radius:var(--r);padding:12px 14px;font-size:15.5px;background:#fff}
+.in:hover{border-color:#a9b4c6}
+.in:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(176,138,62,.28)}
+
+/* ---------- alur ---------- */
+.step::before{width:40px;height:40px;background:transparent;color:var(--gold-l);border:1px solid var(--gold);font-size:19px;font-weight:600}
+.step + .step{border-left:1px solid rgba(230,217,184,.28)}
+.step h3{font-size:20px;font-weight:600}
+
+/* ---------- berita ---------- */
+.news-main{border-radius:var(--r);box-shadow:var(--shadow-s)}
+.news-main h3{font-size:26px;font-weight:600}
+.tag{background:transparent;color:var(--gold-d);border:1px solid var(--gold);border-radius:2px;padding:1px 9px;font-weight:600;font-size:12px}
+.news-main .tag{color:var(--gold-l);border-color:rgba(230,217,184,.6)}
+.news-row:first-child{border-top:1px solid var(--line-2)}
+.news-row{border-top:1px solid var(--line)}
+.news-row h3{font-size:18px;font-weight:600}
+.card-n{border-bottom:1px solid var(--line-2);padding-bottom:20px}
+.card-n h3{font-size:20px}
+.thumb{background:linear-gradient(135deg,var(--navy-3),var(--navy))}
+.thumb,.news-row .thumb,.card-n .thumb{border-radius:var(--r)}
+
+/* ---------- tabel pos ---------- */
+.pos-table{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.pos-table th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.03em;padding:14px 18px;border:0}
+.pos-table td{padding:18px;border-bottom:1px solid var(--line)}
+.pos-table tbody tr:nth-child(even){background:#FAFBFD}
+.pos-table tbody tr:hover{background:#F1F4F9}
+.pos-table td b{font-size:17px;color:var(--navy)}
+.pos-table a{color:var(--navy);font-weight:600}
+
+/* ---------- FAQ ---------- */
+.faq details{border-top:1px solid var(--line-2)}
+.faq details:last-child{border-bottom:1px solid var(--line-2)}
+.faq summary{font-size:18px;font-weight:600;color:var(--navy);padding:22px 44px 22px 0}
+.faq summary::after{color:var(--gold-d);font-size:26px}
+.faq details[open] summary{color:var(--red)}
+
+/* ---------- halaman dalam ---------- */
+.page-head{background:linear-gradient(115deg,#0B1F3F,#17345F);border-bottom:0;padding:62px 0 54px}
+.page-head h1{font-size:clamp(32px,4.2vw,48px);font-weight:600}
+.page-head p{font-size:17px;color:#c3cee2}
+.crumb{font-size:13px;color:#9fb0cd;letter-spacing:.01em}
+.panel{border:1px solid var(--line-2);border-top:3px solid var(--navy);border-radius:var(--r);box-shadow:var(--shadow-s)}
+.bio-table th{background:var(--cloud);font-weight:600;color:#3a4863}
+.org-node{border:1px solid var(--line-2);border-top:3px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow-s)}
+.org-node.top{border-top-color:var(--gold);background:var(--navy)}
+.org-line{width:1px;background:var(--line-2)}
+.chip{border:1px solid var(--line-2);font-weight:500;font-size:14px}
+.chip.on,.chip:hover{background:var(--navy);border-color:var(--navy)}
+.person .ph{border-radius:var(--r)}
+.person .ph::after{height:4px;background:linear-gradient(90deg,var(--navy) 0 72%,var(--gold) 72% 92%,var(--red) 92%)}
+.person h3{font-size:18px;font-weight:600}
+.badge{font-weight:600}
+.ticket{border:1px solid var(--line-2);border-radius:var(--r);box-shadow:var(--shadow-s)}
+.pager a{border:1px solid var(--line-2);border-radius:var(--r);font-weight:600}
+
+/* ---------- footer ---------- */
+.footer{background:#08172F;border-top:0;padding-top:72px;color:#aebbd2}
+.footer h4{color:#fff;font-size:15px;font-weight:600;letter-spacing:.04em;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(230,217,184,.28)}
+.footer a{font-size:14.5px}
+.footer a:hover{color:var(--gold-l)}
+.footer .big113{font-size:52px;font-weight:600;color:var(--gold-l)}
+.footer .copy{border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8394b0}
+.float-call{background:var(--red);box-shadow:0 10px 26px rgba(130,25,15,.45);border-radius:var(--r)}
+
+/* ---------- ponsel: panel admin tampil di laci menu ---------- */
+@media (max-width:980px){
+  .nav a.nav-admin{display:block;text-align:center;margin:8px 0 0;background:var(--navy);color:#fff;border:0;border-radius:var(--r);box-shadow:none}
+  .nav a.on::after{display:none}
+  .nav a.on{background:var(--cloud);box-shadow:inset 3px 0 0 var(--gold)}
+  .nav .btn.btn-red{margin:12px 0 0;text-align:center}
+  .hero .wrap{padding:60px 0 68px;gap:44px}
+  .site-head .wrap{gap:12px}
+}
+@media (max-width:620px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .section{padding:64px 0}
+  .stat{padding:24px 16px}
+  .card-form{padding:24px}
+  .sign .num{font-size:112px}
+}

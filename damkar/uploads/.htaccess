@@ -1,0 +1,7 @@
+# Cegah eksekusi skrip di folder unggahan
+php_flag engine off
+RemoveHandler .php .phtml .php3 .php5 .phps
+<FilesMatch "\.(php|phtml|php3|php5|phps|phar)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

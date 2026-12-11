@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "\.(sql|md|lock|sqlite|db)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^config\.local\.php$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# Paksa HTTPS di server produksi: hapus tanda # pada 3 baris berikut
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

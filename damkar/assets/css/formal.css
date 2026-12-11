@@ -1,0 +1,115 @@
+/* =====================================================================
+   TEMA RESMI - website publik Damkar Majalengka
+   Navy tua + emas + krem hangat, judul serif. Dimuat setelah style.css.
+   ===================================================================== */
+:root{
+  --navy:#0A1A33;--navy-2:#122646;--navy-3:#1E3A66;
+  --gold:#B8923F;--gold-d:#9A7A2E;--gold-l:#E9DDBF;
+  --lime:#D2AE5C;--lime-d:#B8923F;          /* aksen lama (lime) menjadi emas */
+  --red:#A8231A;--red-d:#85190F;--red-l:#FBEAE7;
+  --cloud:#F5F2EA;--line:#E2DCCB;--ink:#142238;--muted:#566176;
+  --f-head:'Libre Baskerville',Georgia,'Times New Roman',serif;
+  --f-body:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:4px;
+}
+body{font-size:16.5px;background:#fff}
+h1,h2,h3,h4{letter-spacing:0;line-height:1.2;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);box-shadow:0 0 0 5px var(--navy)}
+
+/* garis identitas: pita reflektif diganti garis emas ganda */
+.tape,.tape-thin{height:7px;background:var(--navy);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);background-image:none}
+.tape{height:9px}
+
+/* bar atas dan header */
+.topbar{background:var(--navy);font-size:13.5px;letter-spacing:.01em}
+.topbar b{color:var(--lime)}
+.site-head{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--gold-l)}
+.brand b{font-size:18px;font-weight:700;letter-spacing:0}
+.nav a{font-weight:500;font-size:15px;border-radius:0}
+.nav a:hover{background:transparent;color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold-l)}
+.nav a.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.nav .btn{box-shadow:none;border-radius:var(--r)}
+
+/* tombol */
+.btn{border-radius:var(--r);font-weight:500;letter-spacing:.01em;font-size:15.5px;padding:13px 24px}
+.btn:hover{transform:none}
+.btn-lime{background:var(--gold);color:#fff}.btn-lime:hover{background:var(--gold-d)}
+.btn-line{border-width:1.5px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 62%,#0d2447 100%)}
+.hero::before{background:radial-gradient(circle,rgba(184,146,63,.22),transparent 62%)}
+.hero .wrap{padding:84px 0 92px}
+.hero h1{font-size:clamp(34px,4.8vw,60px);font-weight:700;letter-spacing:-.005em;line-height:1.15}
+.hero h1 span:last-child{color:var(--lime)}
+.hero p.lead{color:#c9d3e4}
+.sign{transform:none;border-radius:6px;background:var(--navy-2);border:1px solid rgba(210,174,92,.5);box-shadow:0 30px 60px rgba(0,0,0,.35);padding:30px 30px 28px}
+.sign::before,.sign::after{display:none}
+.sign small{color:var(--gold-l);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.sign .num{font-weight:700;letter-spacing:-.02em;color:#fff}
+.sign .sub{border-top:1px solid rgba(210,174,92,.45);font-weight:400}
+.sign .sub a{background:var(--gold);color:#fff;font-weight:500;border-radius:var(--r)}
+.sign.hero-in{animation:rise .9s cubic-bezier(.2,.8,.2,1) .2s both}
+
+/* statistik: panel putih dengan angka serif */
+.stats{background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}
+.stat{border-left:1px solid var(--line);padding:30px 22px}
+.stat b{font-weight:700;letter-spacing:0;color:var(--navy)}
+.stat span{color:var(--muted);font-weight:400}
+
+/* seksi */
+.section{padding:88px 0}
+.section.alt{background:var(--cloud)}
+.sec-head h2{font-weight:700}
+.sec-head h2::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:16px}
+.svc-item{border-top:2px solid var(--navy)}
+.svc-item .ic{color:var(--lime);border-radius:var(--r)}
+.svc-item h3{font-size:20px}
+.svc-item:hover .ic{background:var(--gold);color:#fff}
+
+/* lapor cepat */
+.report{background:var(--navy-2)}
+.report .wrap{padding:76px 0}
+.report p{color:#c9d3e4}
+.rule{background:rgba(0,0,0,.22);border-left:4px solid var(--gold)}
+.card-form{border-radius:6px;border-top:4px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+
+/* form */
+.in,select.in,textarea.in{border-width:1px;border-color:#cfc7b2}
+.in:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(184,146,63,.3)}
+.fg label{font-weight:500}
+
+/* alur, berita, tabel, faq */
+.step::before{background:var(--gold);color:#fff;border-radius:50%;font-weight:700}
+.step + .step{border-left:1px solid rgba(210,174,92,.4)}
+.news-main{border-radius:6px}
+.news-row:first-child{border-top:2px solid var(--navy)}
+.card-n{border-bottom:3px solid var(--gold)}
+.tag{background:var(--gold);color:#fff;border-radius:2px;font-weight:500}
+.thumb.noimg::after{background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(210,174,92,.08) 22px 44px)}
+.pos-table th{border-bottom:2px solid var(--navy);font-weight:500}
+.pos-table td b{font-weight:700}
+.pos-table a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.faq details{border-top:1px solid var(--navy)}.faq details:last-child{border-bottom:1px solid var(--navy)}
+.faq summary{font-size:19px}
+.bio-table th{font-weight:500}
+
+/* halaman dalam */
+.page-head{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-bottom:3px solid var(--gold)}
+.page-head h1{font-weight:700}
+.profile .ph i{font-weight:700}
+
+/* footer */
+.footer{background:var(--navy);border-top:4px solid var(--gold)}
+.footer h4{font-weight:700;letter-spacing:.02em}
+.footer a:hover{color:var(--lime)}
+.footer .big113{font-weight:700;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.hero-in,.sign.hero-in{animation:none}}
+
+
+/* Akses panel administrasi dibuat kontras dan mudah ditemukan. */
+.topbar .tb-r a.panel-entry{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--lime);border-radius:6px;background:var(--lime);color:var(--navy);font-weight:800;letter-spacing:.02em}
+.topbar .tb-r a.panel-entry:hover{background:#fff;color:var(--navy)}
+.nav a.nav-admin{padding:10px 16px;border:1px solid var(--lime);border-radius:8px;background:var(--navy);color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(15,26,46,.16)}
+.nav a.nav-admin:hover{background:var(--navy-3);color:#fff;transform:translateY(-1px)}
+@media(max-width:1050px){.nav a.nav-admin{margin:6px 8px 6px 0}}
