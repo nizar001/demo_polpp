@@ -9,7 +9,7 @@ function portal_admin_user(): ?array {
 }
 
 /** Kata sandi bawaan lama yang pernah tertanam di kode/panduan. Dilarang dipakai. */
-const PORTAL_SANDI_DILARANG = ['praja wibawa123', 'admin123', 'operator123', 'pimpinan123'];
+if (!defined('PORTAL_SANDI_DILARANG')) define('PORTAL_SANDI_DILARANG', ['praja wibawa123', 'admin123', 'operator123', 'pimpinan123']);
 
 function portal_admin_require(): array {
     $u = portal_admin_user();
@@ -130,7 +130,7 @@ function portal_admin_account_update(int $id, array $fields): bool {
     } catch (Throwable $e) { return false; }
 }
 
-function portal_admin_attempt_login(string $username, string $password): array {
+function portal_admin_attempt_login(string $username, string $password, bool $legacy = false): array {
     $username = trim($username);
     if ($username === '' || $password === '') return [false, 'Isi nama pengguna dan kata sandi.'];
 
@@ -180,7 +180,8 @@ function portal_admin_attempt_login(string $username, string $password): array {
         }
     }
 
-    // Kompatibilitas: akun admin yang sudah ada di database Satpol PP / Damkar tetap dapat masuk.
+    if (!$legacy) { usleep(250000); return [false, 'Nama pengguna atau kata sandi tidak sesuai.']; }
+    // Kompatibilitas (nonaktif secara bawaan): akun admin lama di database Satpol PP / Damkar.
     $matches = [];
     foreach (['satpolpp', 'damkar'] as $unit) {
         $u = portal_admin_find_unit_admin($unit, $username);

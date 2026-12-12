@@ -88,9 +88,19 @@ function akun_mulai_sesi(array $r): void {
 }
 
 /** @return array{0:bool,1:string} [berhasil, pesan galat] */
+if (!defined('PORTAL_SANDI_DILARANG')) define('PORTAL_SANDI_DILARANG', ['praja wibawa123', 'admin123', 'operator123', 'pimpinan123']);
+
 function akun_login(string $username, string $nip, string $password): array {
     $gagal = 'Username, NIP/NIS, atau kata sandi tidak sesuai.';
-    if (trim($username) === '' || trim($nip) === '' || $password === '') return [false, 'Isi username, NIP/NIS, dan kata sandi.'];
+    if (trim($nip) === '' && trim($username) !== '' && $password !== '') {
+        // Administrator website: masuk tanpa NIP/NIS.
+        require_once dirname(__DIR__) . '/admin/auth.php';
+        if (!p_rate_ok('rl_login', 12)) return [false, 'Terlalu banyak percobaan. Coba lagi dalam beberapa menit.'];
+        $hasil = portal_admin_attempt_login($username, $password);
+        if (!$hasil[0]) p_rate_hit('rl_login');
+        return $hasil;
+    }
+    if (trim($username) === '' || trim($nip) === '' || $password === '') return [false, 'Isi username dan kata sandi. Anggota juga mengisi NIP/NIS.'];
     if (!p_rate_ok('rl_login', 12)) return [false, 'Terlalu banyak percobaan. Coba lagi dalam beberapa menit.'];
     $pdo = akun_init();
     if (!$pdo) return [false, 'Layanan akun belum tersambung ke database. Hubungi administrator.'];
@@ -111,6 +121,7 @@ function akun_login(string $username, string $nip, string $password): array {
             return [false, $n >= 5 ? 'Terlalu banyak percobaan. Akun dikunci selama 5 menit.' : $gagal];
         }
         if (!(int)$r['aktif']) return [false, 'Akun ini sedang dinonaktifkan. Hubungi administrator.'];
+        if (in_array($password, PORTAL_SANDI_DILARANG, true)) return [false, 'Kata sandi bawaan tidak diizinkan lagi. Hubungi administrator untuk mengganti kata sandi akun Anda.'];
         $up = $pdo->prepare('UPDATE portal_akun SET gagal=0, terkunci_sampai=0, last_login=? WHERE id=?');
         $up->execute([date('Y-m-d H:i:s'), (int)$r['id']]);
         akun_mulai_sesi($r);

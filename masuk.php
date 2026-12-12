@@ -74,7 +74,7 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
       <h1 id="tLogin">Masuk</h1>
       <?= $mode === 'login' ? $errHtml($err) : '' ?>
       <label class="fld"><span>Username</span><input name="usr" type="text" required maxlength="60" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iUser ?></label>
-      <label class="fld"><span>NIP / NIS</span><input name="idn" type="text" required maxlength="30" autocomplete="off" autocapitalize="none" inputmode="text" readonly data-fresh><?= $iId ?></label>
+      <label class="fld"><span>NIP / NIS <small>(kosongkan bila Anda administrator website)</small></span><input name="idn" type="text" maxlength="30" autocomplete="off" autocapitalize="none" inputmode="text" readonly data-fresh><?= $iId ?></label>
       <label class="fld"><span>Kata sandi</span><input name="pwd" type="password" required maxlength="120" autocomplete="new-password" readonly data-fresh><?= $iLock ?><?= $eye ?></label>
       <button class="go" type="submit">Masuk</button>
       <p class="sw">Belum punya akun? <a href="<?= e(purl('masuk.php?mode=daftar')) ?>" data-to="register">Daftar</a></p>
