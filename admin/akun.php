@@ -96,6 +96,7 @@ $accounts = portal_admin_accounts_all();
   <section class="admin-welcome"><div><span class="eyebrow">Keamanan &amp; akses</span><h1>Daftar akun.</h1><p>Kelola pengguna yang dapat masuk ke panel administrasi terpadu Satpol PP dan Pemadam Kebakaran.</p></div><a class="visit-site secondary" href="<?= e(purl('admin/')) ?>">← Kembali ke panel</a></section>
   <?php if (!$available): ?><div class="admin-alert error">Penyimpanan akun tidak tersedia. <?= e(unit_last_error('satpolpp')) ?> Pastikan MySQL Satpol PP menyala, atau folder satpolpp/storage dapat ditulis.</div>
   <?php elseif ($lokal): ?><div class="admin-alert"><b>MySQL Satpol PP belum terhubung.</b> Akun disimpan di penyimpanan lokal website dan tetap bisa dipakai untuk masuk.<?php if (unit_last_error('satpolpp') !== ''): ?> <small>Sebab: <?= e(unit_last_error('satpolpp')) ?></small><?php endif; ?></div><?php endif; ?>
+  <?php if (!empty($_SESSION['portal_admin']['wajib_ganti'])): ?><div class="admin-alert error"><b>Ganti kata sandi dulu.</b> Akun Anda masih memakai kata sandi bawaan yang pernah tertulis di panduan. Ubah kata sandi akun Anda di bawah (minimal 10 karakter). Menu lain terbuka setelah itu.</div><?php endif; ?>
   <?php if ($message !== ''): ?><div class="admin-alert success"><?= e($message) ?></div><?php endif; ?>
   <?php foreach ($errors as $err): ?><div class="admin-alert error"><?= e($err) ?></div><?php endforeach; ?>
   <section class="account-panel">

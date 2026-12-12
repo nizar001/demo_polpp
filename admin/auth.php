@@ -8,11 +8,30 @@ function portal_admin_user(): ?array {
     return is_array($u) && ($u['role'] ?? '') === 'admin' ? $u : null;
 }
 
+/** Kata sandi bawaan lama yang pernah tertanam di kode/panduan. Dilarang dipakai. */
+const PORTAL_SANDI_DILARANG = ['praja wibawa123', 'admin123', 'operator123', 'pimpinan123'];
+
 function portal_admin_require(): array {
     $u = portal_admin_user();
     if (!$u) {
         header('Location: ' . purl('masuk.php'));
         exit;
+    }
+    // Akun yang masuk dengan sandi bawaan hanya boleh membuka halaman Akun sampai sandi diganti.
+    if (!empty($u['wajib_ganti'])) {
+        $pdo = portal_settings_pdo();
+        $masihBawaan = true;
+        try {
+            $st = $pdo->prepare('SELECT password FROM portal_admin_accounts WHERE id=?');
+            $st->execute([(int)$u['id']]);
+            $h = (string)$st->fetchColumn();
+            $masihBawaan = $h !== '' && password_verify('praja wibawa123', $h);
+        } catch (Throwable $e) {}
+        if (!$masihBawaan) { unset($_SESSION['portal_admin']['wajib_ganti']); }
+        elseif (!in_array(basename((string)($_SERVER['SCRIPT_NAME'] ?? '')), ['akun.php', 'logout.php'], true)) {
+            header('Location: ' . purl('admin/akun.php?wajib=1'));
+            exit;
+        }
     }
     return $u;
 }
@@ -82,13 +101,6 @@ function portal_admin_accounts_init(): bool {
                 created_at DATETIME NOT NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
-        $norm = mb_strtolower('praja wibawa');
-        $check = $pdo->prepare('SELECT id FROM portal_admin_accounts WHERE username_norm = ? LIMIT 1');
-        $check->execute([$norm]);
-        if (!$check->fetchColumn()) {
-            $ins = $pdo->prepare('INSERT INTO portal_admin_accounts (nama,username,username_norm,password,aktif,gagal,terkunci_sampai,created_at) VALUES (?,?,?,?,1,0,0,?)');
-            $ins->execute(['Praja Wibawa', 'praja wibawa', $norm, password_hash('praja wibawa123', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
-        }
         return true;
     } catch (Throwable $e) {
         return false;
@@ -154,6 +166,7 @@ function portal_admin_attempt_login(string $username, string $password): array {
                     'id' => (int)$account['id'], 'nama' => (string)$account['nama'],
                     'username' => (string)$account['username'], 'role' => 'admin', 'source' => 'portal',
                     'satpol_id' => 0, 'damkar_id' => 0, 'authenticated_at' => time(),
+                    'wajib_ganti' => password_verify('praja wibawa123', (string)$account['password']) ? 1 : 0,
                 ];
                 $_SESSION['user'] = [
                     'id' => null, 'nama' => (string)$account['nama'], 'username' => (string)$account['username'],
@@ -183,6 +196,10 @@ function portal_admin_attempt_login(string $username, string $password): array {
             continue;
         }
         if (!(int)($u['aktif'] ?? 0)) continue;
+        if (in_array($password, PORTAL_SANDI_DILARANG, true)) {
+            $lockMessage = 'Kata sandi bawaan tidak diizinkan lagi. Masuk dengan akun administrator website, lalu ganti sandi akun unit di database.';
+            continue;
+        }
         if (!password_verify($password, (string)$u['password'])) {
             portal_admin_bump_failure($unit, (int)$u['id'], (int)($u['gagal'] ?? 0) + 1);
             continue;

@@ -56,12 +56,6 @@ function akun_init(): ?PDO {
             last_login VARCHAR(19) NULL,
             created_at VARCHAR(19) NOT NULL
         )$tail");
-        $st = $pdo->prepare('SELECT id FROM portal_akun WHERE username_norm = ? LIMIT 1');
-        $st->execute(['praja wibawa']);
-        if (!$st->fetchColumn()) {
-            $ins = $pdo->prepare('INSERT INTO portal_akun (nama,username,username_norm,nip_nis,nip_nis_norm,unit,role,password,created_at) VALUES (?,?,?,?,?,?,?,?,?)');
-            $ins->execute(['Praja Wibawa', 'praja wibawa', 'praja wibawa', '12345678asn', '12345678asn', 'satpolpp', 'admin', password_hash('praja wibawa123', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
-        }
         $done = $pdo;
         return $pdo;
     } catch (Throwable $e) { $done = false; return null; }
@@ -126,6 +120,8 @@ function akun_login(string $username, string $nip, string $password): array {
 
 /** @return array{0:bool,1:string} */
 function akun_daftar(string $username, string $nip, string $unit, string $password): array {
+    // Pendaftaran mandiri ditutup sampai ada alur persetujuan admin. Ubah ke true hanya setelah itu ada.
+    if (!defined('PORTAL_DAFTAR_TERBUKA') || !PORTAL_DAFTAR_TERBUKA) return [false, 'Pendaftaran mandiri sedang ditutup. Hubungi administrator untuk dibuatkan akun.'];
     $username = trim((string)preg_replace('/\s+/u', ' ', $username));
     $nipClean = (string)preg_replace('/[\s.\-]/', '', $nip);
     if (!preg_match('/^[\p{L}\p{N}][\p{L}\p{N} ._-]{2,39}$/u', $username)) return [false, 'Username 3–40 karakter: huruf, angka, spasi, titik, garis bawah, atau strip.'];
