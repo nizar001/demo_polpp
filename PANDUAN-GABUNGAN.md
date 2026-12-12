@@ -65,12 +65,15 @@ Folder `satpolpp/uploads`, `satpolpp/storage`, dan `damkar/uploads` harus dapat 
 
 ## Pembaruan panel administrator terpadu
 
-Akun awal panel website terpadu dibuat otomatis pada percobaan login pertama jika database Satpol PP dapat diakses dan user database diizinkan membuat tabel:
+Tidak ada akun bawaan. Untuk membuat administrator pertama:
 
-- Username: `praja wibawa`
-- Kata sandi awal: `praja wibawa123`
+1. Di server, buat berkas `portal/data/SETUP-TOKEN.txt` berisi satu kode acak panjang (minimal 20 karakter).
+2. Buka `/admin/setup.php`, masukkan kode itu, lalu isi nama, username, dan kata sandi (minimal 12 karakter).
+3. Berkas kode dihapus otomatis setelah akun dibuat. Halaman setup tertutup begitu ada akun.
 
-Setelah masuk, buka **Akun administrator** untuk menambah, mengubah, menonaktifkan, atau menghapus akun lain. Kata sandi disimpan dengan `password_hash()` dan tidak ditampilkan kembali di daftar akun. Ganti kata sandi awal setelah instalasi dan batasi akses akun hanya untuk petugas yang berwenang.
+Masuk lewat `/masuk.php` dengan **NIP/NIS dikosongkan**. Akun lain dikelola di **Akun administrator**.
+Instalasi lama yang masih memakai kata sandi bawaan lama akan dipaksa mengganti kata sandi saat masuk berikutnya.
+Pendaftaran akun anggota mandiri ditutup (`PORTAL_DAFTAR_TERBUKA`) sampai ada alur persetujuan admin.
 
 ## Mengubah bagan organisasi
 

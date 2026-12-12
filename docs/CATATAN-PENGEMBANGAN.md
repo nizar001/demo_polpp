@@ -59,3 +59,17 @@ Belum diuji: pindai statis (semgrep), pindai rahasia riwayat (tidak ada riwayat 
 4. Konten & PPID: modul dokumen/PPID, pengumuman, kebijakan privasi.
 5. Polesan visual: host sendiri font/ikon/skrip.
 6. Dokumentasi: README, LISENSI.md, LAPORAN-KEAMANAN.md.
+
+## Sesi 2026-12-11 · Tahap 1 keamanan (branch `lanjutan/keamanan-tahap1`)
+Commit terpisah, masing-masing bisa di-`git revert`.
+- K1 selesai: seed akun `praja wibawa` dihapus dari `admin/auth.php` dan `portal/akun.php`. Instalasi lama yang masih punya akun itu dipaksa ganti sandi (hanya halaman Akun terbuka sampai diganti). Di `portal_akun`, sandi bawaan ditolak.
+- K2 sebagian: login admin lama Damkar/Satpol PP (jalur "kompatibilitas") dimatikan secara bawaan; sandi `admin123`/`operator123`/`pimpinan123` ditolak. **Sandi di database Damkar tetap perlu diganti oleh pengelola** (kode tidak mengubah database).
+- Temuan baru: `masuk.php` memakai tabel `portal_akun` (butuh NIP), sedangkan menu "Akun administrator" mengelola `portal_admin_accounts` yang tidak dipakai login. Sudah disambungkan: login dengan NIP kosong = administrator website.
+- T2 selesai: pendaftaran mandiri ditutup.
+- Baru: `admin/setup.php` (admin pertama, wajib berkas token di server).
+- S5: penangan galat global di bootstrap satpolpp dan damkar (halaman 503 ramah, memuat nomor darurat, detail hanya di log).
+- S2 sebagian: Permissions-Policy, COOP, HSTS (hanya HTTPS), CSP mode **Report-Only**, X-Powered-By dilepas. R1: berkas .txt/.log/.bak diblokir.
+- Diuji (PHP 8.3 + SQLite lokal): setup token salah/lemah/benar, setup tertutup setelah ada akun, pendaftaran ditolak, sandi bawaan lama dipaksa ganti lalu admin terbuka, sandi bawaan ditolak sesudahnya. Lint semua PHP.
+- Belum: 2FA (T1), sandi DB root (T3), batas laju berbasis IP + CAPTCHA (S1), CDN -> host sendiri (S3), hapus install.php (S4), CSP enforce, uji di Apache/MySQL nyata.
+- Rollback: `git checkout master` atau `git revert <commit>`.
+- Catatan: berkas `portal-cadangan.sqlite` sempat berubah karena uji lokal; sudah dikembalikan ke kondisi awal.
