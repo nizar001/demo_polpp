@@ -15,6 +15,11 @@ function adm_icon(string $k): string {
         'user'  => '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
         'shield'=> '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
         'phone' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+        'photo' => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+        'trash' => '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+        'log'   => '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+        'pos'   => '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+        'join'  => '<circle cx="10" cy="8" r="3.2"/><path d="M4 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/>',
         'out'   => '<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
     ];
     return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
@@ -23,25 +28,41 @@ function adm_icon(string $k): string {
 function adm_topbar(?array $admin = null, string $active = ''): void {
     $admin = $admin ?: (portal_admin_user() ?: ['nama' => 'Admin']);
     $bermasalah = unit_pdo('satpolpp') === null || unit_pdo('damkar') === null;
-    $grup = [
+    $menunggu = 0;
+    try { $pp = portal_settings_pdo(); if ($pp) $menunggu = (int)$pp->query("SELECT COUNT(*) FROM portal_akun WHERE role='anggota' AND aktif=0 AND last_login IS NULL")->fetchColumn(); } catch (Throwable $e) {}
+    $semua = [
         'Utama' => [
             'dasbor'   => ['Dasbor', 'admin/', 'home'],
             'berita'   => ['Ruang redaksi', 'admin/berita.php', 'news'],
             'agenda'   => ['Agenda kegiatan', 'admin/agenda.php', 'cal'],
+            'galeri'   => ['Galeri foto', 'admin/galeri.php', 'photo'],
         ],
         'Satuan' => [
             'struktur' => ['Struktur organisasi', 'admin/struktur.php', 'org'],
             'personel' => ['Data personel', 'admin/personel.php?unit=satpolpp', 'users'],
+            'pos'      => ['Pos pemadam', 'admin/pos.php', 'pos'],
+            'linmas'   => ['Profil Linmas', 'admin/linmas.php', 'shield'],
             'beranda'  => ['Angka dan video beranda', 'admin/beranda.php', 'num'],
             'survei'   => ['Survei kepuasan', 'admin/survei.php', 'star'],
         ],
         'Pengaturan' => [
             'kontak'   => ['Kontak dan media sosial', 'admin/pengaturan.php', 'phone'],
             'setting'  => ['Profil dan daftar admin', 'admin/setting.php', 'user'],
+        ],
+        'Akses dan keamanan' => [
+            'anggota'  => ['Pendaftar anggota', 'admin/anggota.php', 'join'],
             'akun'     => ['Kelola akun admin', 'admin/akun.php', 'shield'],
+            'sampah'   => ['Tempat sampah', 'admin/sampah.php', 'trash'],
+            'log'      => ['Log aktivitas', 'admin/log.php', 'log'],
             'perbaiki' => ['Cek dan perbaiki', 'admin/perbaiki.php', 'wrench'],
         ],
     ];
+    // Tiap peran hanya melihat menu yang boleh dibuka (server juga memeriksa di tiap halaman).
+    $grup = [];
+    foreach ($semua as $judul => $items) {
+        $ok = array_filter($items, static fn($it) => adm_boleh($it[1]));
+        if ($ok) $grup[$judul] = $ok;
+    }
     ?>
 <script>document.body.classList.add('has-side')</script>
 <button type="button" class="side-toggle" aria-controls="admSide" aria-expanded="false" onclick="var s=document.getElementById('admSide');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span><b class="sr">Menu</b></button>
@@ -51,13 +72,13 @@ function adm_topbar(?array $admin = null, string $active = ''): void {
     <?php foreach ($grup as $judul => $items): ?>
       <p class="side-h"><?= e($judul) ?></p>
       <?php foreach ($items as $k => [$label, $href, $ik]): ?>
-        <a href="<?= e(purl($href)) ?>"<?= $k === $active ? ' class="on" aria-current="page"' : '' ?>><?= adm_icon($ik) ?><span><?= e($label) ?></span><?php if ($k === 'perbaiki' && $bermasalah): ?><i class="nav-badge" title="Ada yang perlu diperbaiki"></i><?php endif; ?></a>
+        <a href="<?= e(purl($href)) ?>"<?= $k === $active ? ' class="on" aria-current="page"' : '' ?>><?= adm_icon($ik) ?><span><?= e($label) ?></span><?php if ($k === 'anggota' && $menunggu > 0): ?><span class="badge-n"><?= (int)$menunggu ?></span><?php endif; ?><?php if ($k === 'perbaiki' && $bermasalah): ?><i class="nav-badge" title="Ada yang perlu diperbaiki"></i><?php endif; ?></a>
       <?php endforeach; ?>
     <?php endforeach; ?>
   </nav>
   <div class="side-foot">
     <a class="side-site" href="<?= e(purl('index.php')) ?>" target="_blank" rel="noopener">Lihat website ↗</a>
-    <div class="side-user"><span class="admin-avatar"><?= e(mb_strtoupper(mb_substr((string)$admin['nama'], 0, 1))) ?></span><span><b><?= e($admin['nama']) ?></b><small>Administrator</small></span><a class="side-out" href="<?= e(purl('admin/logout.php')) ?>" title="Keluar" aria-label="Keluar"><?= adm_icon('out') ?></a></div>
+    <div class="side-user"><span class="admin-avatar"><?= e(mb_strtoupper(mb_substr((string)$admin['nama'], 0, 1))) ?></span><span><b><?= e($admin['nama']) ?></b><small><?= e(ADM_PERAN[adm_peran()] ?? 'Administrator') ?></small></span><a class="side-out" href="<?= e(purl('admin/logout.php')) ?>" title="Keluar" aria-label="Keluar"><?= adm_icon('out') ?></a></div>
   </div>
 </aside>
 <?php }

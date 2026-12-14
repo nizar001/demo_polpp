@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../portal/bootstrap.php';
+require_once __DIR__ . '/_lib.php';
 
 function portal_admin_user(): ?array {
     $u = $_SESSION['portal_admin'] ?? null;
@@ -32,6 +33,11 @@ function portal_admin_require(): array {
             header('Location: ' . purl('admin/akun.php?wajib=1'));
             exit;
         }
+    }
+    if (!adm_boleh((string)($_SERVER['SCRIPT_NAME'] ?? ''))) {
+        $_SESSION['portal_admin_flash'] = ['type' => 'error', 'message' => 'Peran Anda tidak punya izin untuk halaman itu.'];
+        header('Location: ' . purl('admin/'));
+        exit;
     }
     return $u;
 }
@@ -101,6 +107,8 @@ function portal_admin_accounts_init(): bool {
                 created_at DATETIME NOT NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
+        try { $pdo->query('SELECT peran FROM portal_admin_accounts LIMIT 1'); }
+        catch (Throwable $e) { try { $pdo->exec("ALTER TABLE portal_admin_accounts ADD COLUMN peran VARCHAR(12) NOT NULL DEFAULT 'super'"); } catch (Throwable $e2) {} }
         return true;
     } catch (Throwable $e) {
         return false;
@@ -111,7 +119,7 @@ function portal_admin_accounts_all(): array {
     if (!portal_admin_accounts_init()) return [];
     $pdo = portal_settings_pdo();
     if (!$pdo) return [];
-    try { return $pdo->query('SELECT id,nama,username,aktif,last_login,created_at FROM portal_admin_accounts ORDER BY id ASC')->fetchAll(); } catch (Throwable $e) { return []; }
+    try { return $pdo->query('SELECT id,nama,username,peran,aktif,last_login,created_at FROM portal_admin_accounts ORDER BY id ASC')->fetchAll(); } catch (Throwable $e) { return []; }
 }
 
 function portal_admin_account_update(int $id, array $fields): bool {
@@ -120,7 +128,7 @@ function portal_admin_account_update(int $id, array $fields): bool {
     if (!$pdo) return false;
     try {
         $sets = []; $vals = [];
-        foreach (['nama','username','username_norm','password','aktif'] as $key) {
+        foreach (['nama','username','username_norm','password','aktif','peran'] as $key) {
             if (array_key_exists($key, $fields)) { $sets[] = $key . '=?'; $vals[] = $fields[$key]; }
         }
         if (!$sets) return true;
@@ -153,6 +161,7 @@ function portal_admin_attempt_login(string $username, string $password, bool $le
                     $locked = $failed >= 5 ? time() + 300 : 0;
                     $up = $pdo->prepare('UPDATE portal_admin_accounts SET gagal=?,terkunci_sampai=? WHERE id=?');
                     $up->execute([$locked ? 0 : $failed, $locked, (int)$account['id']]);
+                    portal_log('masuk-gagal', 'Kata sandi salah (percobaan ' . $failed . ')', (string)$account['nama']);
                     return [false, $locked ? 'Terlalu banyak percobaan. Akun dikunci selama 5 menit.' : 'Nama pengguna atau kata sandi tidak sesuai.'];
                 }
                 $up = $pdo->prepare('UPDATE portal_admin_accounts SET gagal=0,terkunci_sampai=0,last_login=? WHERE id=?');
@@ -166,6 +175,7 @@ function portal_admin_attempt_login(string $username, string $password, bool $le
                     'id' => (int)$account['id'], 'nama' => (string)$account['nama'],
                     'username' => (string)$account['username'], 'role' => 'admin', 'source' => 'portal',
                     'satpol_id' => 0, 'damkar_id' => 0, 'authenticated_at' => time(),
+                    'peran' => in_array((string)($account['peran'] ?? 'super'), array_keys(ADM_PERAN), true) ? (string)($account['peran'] ?? 'super') : 'editor',
                     'wajib_ganti' => password_verify('praja wibawa123', (string)$account['password']) ? 1 : 0,
                 ];
                 $_SESSION['user'] = [
@@ -173,6 +183,7 @@ function portal_admin_attempt_login(string $username, string $password, bool $le
                     'role' => 'admin', 'jabatan' => 'Administrator Website', 'foto' => null,
                 ];
                 unset($_SESSION['uid'], $_SESSION['login_err']);
+                portal_log('masuk', 'Login berhasil dari panel');
                 return [true, ''];
             }
         } catch (Throwable $e) {

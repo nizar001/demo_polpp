@@ -23,12 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $password = (string)($_POST['password'] ?? '');
                 if ($nama === '' || $username === '' || $password === '') throw new RuntimeException('Nama, username, dan kata sandi wajib diisi.');
                 if (mb_strlen($password) < 10) throw new RuntimeException('Kata sandi baru minimal 10 karakter.');
+                $peran = isset(ADM_PERAN[p_in('peran')]) ? p_in('peran') : 'editor';
                 $norm = mb_strtolower($username);
                 $check = $pdo->prepare('SELECT id FROM portal_admin_accounts WHERE username_norm=? LIMIT 1');
                 $check->execute([$norm]);
                 if ($check->fetchColumn()) throw new RuntimeException('Username tersebut sudah digunakan.');
-                $st = $pdo->prepare('INSERT INTO portal_admin_accounts (nama,username,username_norm,password,aktif,gagal,terkunci_sampai,created_at) VALUES (?,?,?,?,1,0,0,?)');
-                $st->execute([$nama, $username, $norm, password_hash($password, PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
+                $st = $pdo->prepare('INSERT INTO portal_admin_accounts (nama,username,username_norm,password,aktif,gagal,terkunci_sampai,created_at,peran) VALUES (?,?,?,?,1,0,0,?,?)');
+                $st->execute([$nama, $username, $norm, password_hash($password, PASSWORD_DEFAULT), date('Y-m-d H:i:s'), $peran]);
+                portal_log('akun-tambah', $username . ' (' . $peran . ')');
                 $message = 'Akun administrator baru berhasil ditambahkan.';
             } elseif ($action === 'update') {
                 $id = (int)p_in('id');
@@ -41,6 +43,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $check->execute([$norm, $id]);
                 if ($check->fetchColumn()) throw new RuntimeException('Username tersebut sudah digunakan oleh akun lain.');
                 $fields = ['nama' => $nama, 'username' => $username, 'username_norm' => $norm];
+                if (isset(ADM_PERAN[p_in('peran')])) {
+                    $peranBaru = p_in('peran');
+                    $lama = $pdo->prepare('SELECT peran FROM portal_admin_accounts WHERE id=?'); $lama->execute([$id]);
+                    if ((string)$lama->fetchColumn() === 'super' && $peranBaru !== 'super') {
+                        $sup = (int)$pdo->query("SELECT COUNT(*) FROM portal_admin_accounts WHERE aktif=1 AND peran='super'")->fetchColumn();
+                        if ($sup <= 1) throw new RuntimeException('Harus tetap ada satu Super Admin aktif.');
+                    }
+                    $fields['peran'] = $peranBaru;
+                }
+                portal_log('akun-ubah', $username);
                 if ($password !== '') {
                     if (mb_strlen($password) < 10) throw new RuntimeException('Kata sandi baru minimal 10 karakter.');
                     $fields['password'] = password_hash($password, PASSWORD_DEFAULT);
@@ -104,6 +116,7 @@ $accounts = portal_admin_accounts_all();
     <form method="post" class="account-create">
       <?= p_csrf_field() ?><input type="hidden" name="action" value="create">
       <div class="account-grid"><div><label>Nama pengelola</label><input name="nama" required maxlength="120" placeholder="Nama lengkap"></div><div><label>Username</label><input name="username" required maxlength="80" placeholder="Contoh: nama pengguna"></div><div><label>Kata sandi</label><input type="password" name="password" required minlength="10" autocomplete="new-password" placeholder="Minimal 10 karakter"></div></div>
+      <div style="margin:10px 0"><label>Peran</label><select name="peran"><?php foreach (ADM_PERAN as $k => $n): ?><option value="<?= e($k) ?>"<?= ('editor') === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select><small style="display:block;color:#6e6e73">Super Admin: semua menu. Admin: konten dan pengaturan. Editor: berita, agenda, galeri, pos.</small></div>
       <button class="primary-submit" type="submit">Tambah akun <span>＋</span></button>
     </form>
   </section>
@@ -119,6 +132,7 @@ $accounts = portal_admin_accounts_all();
           <?= p_csrf_field() ?><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>">
           <label>Nama</label><input name="nama" value="<?= e($a['nama']) ?>" required maxlength="120">
           <label>Username</label><input name="username" value="<?= e($a['username']) ?>" required maxlength="80">
+          <label>Peran</label><select name="peran"><?php foreach (ADM_PERAN as $k => $n): ?><option value="<?= e($k) ?>"<?= ((string)($a['peran'] ?? 'super')) === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select>
           <label>Kata sandi baru <small>(kosongkan jika tidak diganti)</small></label><input type="password" name="password" minlength="10" autocomplete="new-password">
           <button class="small-action" type="submit">Simpan perubahan</button>
         </form></details>

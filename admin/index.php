@@ -8,7 +8,6 @@ $d = p_data();
 $spLokal = !$d['sp_ok'] && portal_local_pdo() !== null;
 $spNews   = unit_val('satpolpp', 'SELECT COUNT(*) FROM berita WHERE publish=1');
 $dkNews   = unit_val('damkar', "SELECT COUNT(*) FROM berita WHERE status='terbit'");
-$dkBaru   = unit_val('damkar', "SELECT COUNT(*) FROM laporan WHERE status='baru'");
 $dkGaleri = unit_val('damkar', 'SELECT COUNT(*) FROM galeri');
 $agendaMendatang = 0;
 foreach (p_fitur_rows("SELECT COUNT(*) AS n FROM portal_agenda WHERE tanggal >= ?", [date('Y-m-d')]) as $r) $agendaMendatang = (int)$r['n'];
@@ -39,8 +38,7 @@ $svg = static fn(string $k): string => '<svg viewBox="0 0 24 24" width="22" heig
 $tugas = [
   ['Tulis berita Satpol PP', 'Buat atau ubah berita dari ruang redaksi portal.', 'admin/berita.php?unit=satpolpp', 'news', 'berita pengumuman artikel tulis satpol', $d['sp_ok'], $spNews . ' tayang'],
   ['Tulis berita Damkar', 'Buat atau ubah berita dari ruang redaksi portal.', 'admin/berita.php?unit=damkar', 'news', 'berita pengumuman artikel tulis damkar pemadam', $d['dk_ok'], $dkNews . ' tayang'],
-  ['Tambah foto galeri', 'Unggah foto dokumentasi kegiatan.', 'damkar/admin/galeri.php', 'photo', 'foto galeri gambar dokumentasi unggah', $d['dk_ok'], $dkGaleri . ' foto'],
-  ['Laporan kejadian Damkar', 'Lihat laporan kebakaran dan darurat.', 'damkar/admin/laporan.php', 'inbox', 'laporan kejadian kebakaran darurat damkar', $d['dk_ok'], $dkBaru > 0 ? $dkBaru . ' baru' : 'tidak ada yang baru'],
+  ['Tambah foto galeri', 'Unggah foto dokumentasi kegiatan.', 'admin/galeri.php', 'photo', 'foto galeri gambar dokumentasi unggah', $d['dk_ok'], $dkGaleri . ' foto'],
   ['Atur agenda kegiatan', 'Tambah jadwal yang tampil di kalender Beranda.', 'admin/agenda.php', 'cal', 'agenda kalender jadwal kegiatan acara', $d['sp_ok'] || $spLokal, $agendaMendatang . ' akan datang'],
 ];
 /* Data & tampilan: dikelompokkan per satuan. */

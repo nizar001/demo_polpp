@@ -73,3 +73,16 @@ Commit terpisah, masing-masing bisa di-`git revert`.
 - Belum: 2FA (T1), sandi DB root (T3), batas laju berbasis IP + CAPTCHA (S1), CDN -> host sendiri (S3), hapus install.php (S4), CSP enforce, uji di Apache/MySQL nyata.
 - Rollback: `git checkout master` atau `git revert <commit>`.
 - Catatan: berkas `portal-cadangan.sqlite` sempat berubah karena uji lokal; sudah dikembalikan ke kondisi awal.
+
+## Sesi 2026-12-12 · Tahap 2 + login baru (branch `lanjutan/tahap2`)
+- Login/daftar (`masuk.php`, `assets/masuk.css`): tata letak panel lengkung seperti contoh pengguna, dua logo (Satpol PP, Damkar), tampilan desktop dan ponsel berbeda. Tombol login sosial (Google, Facebook, GitHub, LinkedIn) pada contoh sengaja tidak dibuat: tidak ada layanan itu di sistem ini.
+- Daftar akun anggota dibuka lagi, tetapi akun baru berstatus menunggu dan tidak langsung masuk. Admin menyetujui di menu Pendaftar anggota.
+- Galeri dipindah ke panel terpadu (`admin/galeri.php`): kartu foto, filter kategori, tambah/ubah lewat dialog di halaman yang sama, pratinjau, tarik-lepas. `damkar/admin/galeri.php` dan `pos.php` kini mengalihkan ke panel terpadu.
+- Laporan kejadian Damkar dihapus dari dasbor dan menu. `damkar/admin/laporan.php` mengalihkan ke dasbor. Tabel `laporan` dan datanya TIDAK dihapus. Halaman publik pelacakan laporan tidak diubah.
+- Menu baru di sidebar utama: Galeri foto, Pos pemadam, Profil Linmas (sebelumnya tersembunyi), Pendaftar anggota (dengan lencana jumlah), Tempat sampah, Log aktivitas.
+- Peran admin: Super Admin (semua), Admin (konten dan pengaturan, tanpa akun/log/profil admin), Editor (berita, agenda, galeri, pos). Kolom `peran` ditambah otomatis (bawaan `super`, jadi admin lama tidak berubah). Pembatasan dicek di server tiap halaman, bukan hanya disembunyikan di menu. Harus tersisa satu Super Admin aktif.
+- Tempat sampah: hapus berita, foto, dan pos memindahkan baris ke `portal_sampah` (JSON). Bisa dipulihkan. Berkas foto baru dihapus dari server saat Super Admin menghapus permanen.
+- Log aktivitas (`portal_log`): login berhasil dan gagal, tambah/ubah/hapus berita, galeri, pos, akun, persetujuan anggota, pemulihan sampah.
+- Diuji (PHP 8.3, SQLite lokal, Chromium): setup, login, semua halaman baru, tambah foto, tolak berkas .php, hapus lalu pulihkan, pos, pendaftaran menunggu lalu setujui, editor ditolak di halaman terbatas, tangkapan layar desktop dan ponsel.
+- Belum: 2FA, agenda ke tempat sampah, peran Operator (tidak ada modul pengaduan lagi), CAPTCHA, CDN ke host sendiri.
+- Rollback: `git checkout lanjutan/keamanan-tahap1` atau `git revert` per commit.

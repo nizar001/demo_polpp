@@ -68,14 +68,16 @@ if (!$pdo) {
         try {
             if ($do === 'hapus') {
                 $targetId = max(0, (int)($_POST['id'] ?? 0));
-                $st = $pdo->prepare('SELECT gambar, judul FROM berita WHERE id = ? LIMIT 1');
+                $st = $pdo->prepare('SELECT * FROM berita WHERE id = ? LIMIT 1');
                 $st->execute([$targetId]);
                 $old = $st->fetch(PDO::FETCH_ASSOC);
                 if ($old) {
+                    // Pindah ke tempat sampah dulu; gambar tetap tersimpan sampai dihapus permanen.
+                    if (!adm_sampah_masuk($unit, 'berita', (string)$old['judul'], $old)) throw new RuntimeException('Tempat sampah belum siap, berita tidak dihapus.');
                     $del = $pdo->prepare('DELETE FROM berita WHERE id = ?');
                     $del->execute([$targetId]);
-                    adm_news_delete_image($unit, (string)($old['gambar'] ?? ''));
-                    $_SESSION['portal_news_flash'] = ['type' => 'success', 'message' => 'Berita “' . (string)$old['judul'] . '” berhasil dihapus.'];
+                    portal_log('berita-hapus', $unit . ': ' . (string)$old['judul']);
+                    $_SESSION['portal_news_flash'] = ['type' => 'success', 'message' => 'Berita “' . (string)$old['judul'] . '” dipindah ke Tempat sampah. Bisa dipulihkan dari menu Tempat sampah.'];
                 }
                 header('Location: ' . purl('admin/berita.php?unit=' . $unit)); exit;
             }
@@ -125,6 +127,7 @@ if (!$pdo) {
                 $sets = implode(', ', array_map(static fn($key) => '`' . $key . '` = ?', array_keys($data)));
                 $st = $pdo->prepare('UPDATE berita SET ' . $sets . ' WHERE id = ?');
                 $st->execute([...array_values($data), $postId]);
+                portal_log('berita-ubah', $unit . ': ' . $judul);
                 if ($image && !empty($old['gambar'])) adm_news_delete_image($unit, (string)$old['gambar']);
             } else {
                 if ($isSp) $data['created_at'] = date('Y-m-d H:i:s');
@@ -133,6 +136,7 @@ if (!$pdo) {
                 $marks = implode(', ', array_fill(0, count($cols), '?'));
                 $st = $pdo->prepare('INSERT INTO berita (' . $quoted . ') VALUES (' . $marks . ')');
                 $st->execute(array_values($data));
+                portal_log('berita-tambah', $unit . ': ' . $judul);
                 $postId = (int)$pdo->lastInsertId();
             }
             $_SESSION['portal_news_flash'] = ['type' => 'success', 'message' => $published ? 'Berita disimpan dan diterbitkan.' : 'Berita disimpan sebagai draf.'];

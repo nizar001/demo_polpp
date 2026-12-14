@@ -1,4 +1,5 @@
 <?php
-// Menu Pos layanan dihapus. Kembali ke dasbor terpadu.
-header('Location: ../../admin/', true, 302);
+// Dipindah ke panel terpadu. Data lama tetap ada di database.
+require __DIR__ . '/../../portal/bootstrap.php';
+header('Location: ' . purl('admin/pos.php'));
 exit;

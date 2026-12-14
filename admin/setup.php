@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $token !== '') {
     elseif (in_array($pw, PORTAL_SANDI_DILARANG, true) || mb_strtolower($pw) === mb_strtolower($user)) $err = 'Kata sandi terlalu mudah ditebak.';
     elseif ($pw !== $pw2) $err = 'Ulangi kata sandi dengan sama persis.';
     else {
-        $st = $pdo->prepare('INSERT INTO portal_admin_accounts (nama,username,username_norm,password,aktif,gagal,terkunci_sampai,created_at) VALUES (?,?,?,?,1,0,0,?)');
+        $st = $pdo->prepare('INSERT INTO portal_admin_accounts (nama,username,username_norm,password,aktif,gagal,terkunci_sampai,created_at,peran) VALUES (?,?,?,?,1,0,0,?,\'super\')');
         $st->execute([mb_substr($nama, 0, 120), mb_substr($user, 0, 80), mb_strtolower(mb_substr($user, 0, 80)), password_hash($pw, PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
         @unlink($tokFile);
         header('Location: ' . purl('masuk.php')); exit;

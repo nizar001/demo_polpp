@@ -120,7 +120,7 @@ function akun_login(string $username, string $nip, string $password): array {
             $up->execute([$n >= 5 ? 0 : $n, $n >= 5 ? time() + 300 : 0, (int)$r['id']]);
             return [false, $n >= 5 ? 'Terlalu banyak percobaan. Akun dikunci selama 5 menit.' : $gagal];
         }
-        if (!(int)$r['aktif']) return [false, 'Akun ini sedang dinonaktifkan. Hubungi administrator.'];
+        if (!(int)$r['aktif']) return [false, $r['last_login'] === null ? 'Akun Anda belum disetujui admin. Mohon tunggu, atau hubungi petugas satuan Anda.' : 'Akun ini sedang dinonaktifkan. Hubungi administrator.'];
         if (in_array($password, PORTAL_SANDI_DILARANG, true)) return [false, 'Kata sandi bawaan tidak diizinkan lagi. Hubungi administrator untuk mengganti kata sandi akun Anda.'];
         $up = $pdo->prepare('UPDATE portal_akun SET gagal=0, terkunci_sampai=0, last_login=? WHERE id=?');
         $up->execute([date('Y-m-d H:i:s'), (int)$r['id']]);
@@ -131,8 +131,8 @@ function akun_login(string $username, string $nip, string $password): array {
 
 /** @return array{0:bool,1:string} */
 function akun_daftar(string $username, string $nip, string $unit, string $password): array {
-    // Pendaftaran mandiri ditutup sampai ada alur persetujuan admin. Ubah ke true hanya setelah itu ada.
-    if (!defined('PORTAL_DAFTAR_TERBUKA') || !PORTAL_DAFTAR_TERBUKA) return [false, 'Pendaftaran mandiri sedang ditutup. Hubungi administrator untuk dibuatkan akun.'];
+    // Akun baru selalu menunggu persetujuan admin (menu Pendaftar anggota). Set PORTAL_DAFTAR_TERBUKA=false untuk menutup total.
+    if (defined('PORTAL_DAFTAR_TERBUKA') && !PORTAL_DAFTAR_TERBUKA) return [false, 'Pendaftaran mandiri sedang ditutup. Hubungi administrator untuk dibuatkan akun.'];
     $username = trim((string)preg_replace('/\s+/u', ' ', $username));
     $nipClean = (string)preg_replace('/[\s.\-]/', '', $nip);
     if (!preg_match('/^[\p{L}\p{N}][\p{L}\p{N} ._-]{2,39}$/u', $username)) return [false, 'Username 3–40 karakter: huruf, angka, spasi, titik, garis bawah, atau strip.'];
@@ -150,10 +150,8 @@ function akun_daftar(string $username, string $nip, string $unit, string $passwo
             return [false, 'NIP/NIS ini sudah terdaftar. Silakan masuk.'];
         }
         p_rate_hit('rl_daftar');
-        $ins = $pdo->prepare('INSERT INTO portal_akun (nama,username,username_norm,nip_nis,nip_nis_norm,unit,role,password,created_at) VALUES (?,?,?,?,?,?,?,?,?)');
+        $ins = $pdo->prepare('INSERT INTO portal_akun (nama,username,username_norm,nip_nis,nip_nis_norm,unit,role,password,aktif,created_at) VALUES (?,?,?,?,?,?,?,?,0,?)');
         $ins->execute([$username, $username, akun_norm($username), $nipClean, akun_nip_norm($nipClean), $unit, 'anggota', password_hash($password, PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
-        $id = (int)$pdo->lastInsertId();
-        akun_mulai_sesi(['id' => $id, 'nama' => $username, 'username' => $username, 'unit' => $unit, 'role' => 'anggota']);
         return [true, ''];
     } catch (Throwable $e) { return [false, 'Pendaftaran belum berhasil. Username atau NIP/NIS mungkin sudah terdaftar.']; }
 }

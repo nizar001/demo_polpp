@@ -9,7 +9,7 @@ $sekarang = akun_sekarang();
 if ($sekarang) { header('Location: ' . purl($sekarang['role'] === 'admin' ? 'admin/' : 'index.php')); exit; }
 
 $mode = (($_GET['mode'] ?? '') === 'daftar') ? 'register' : 'login';
-$err = '';
+$err = ''; $info = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $aksi = p_in('aksi');
     $mode = $aksi === 'daftar' ? 'register' : 'login';
@@ -20,10 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         [$ok, $err] = $aksi === 'daftar'
             ? akun_daftar(p_in('usr'), p_in('idn'), p_in('unit'), $pwd)
             : akun_login(p_in('usr'), p_in('idn'), $pwd);
-        if ($ok) { $s = akun_sekarang(); header('Location: ' . purl(($s['role'] ?? '') === 'admin' ? 'admin/' : 'index.php')); exit; }
+        if ($ok && $aksi === 'daftar') { $info = 'Akun sudah dibuat. Admin perlu menyetujuinya dulu sebelum Anda bisa masuk. Coba masuk lagi nanti.'; $mode = 'login'; $err = ''; }
+        elseif ($ok) { $s = akun_sekarang(); header('Location: ' . purl(($s['role'] ?? '') === 'admin' ? 'admin/' : 'index.php')); exit; }
     }
 }
-$v = '9-akun-terpadu';
+$v = '10-tahap2';
 $ic = static fn(string $d): string => '<svg class="fi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
 $iUser = $ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
 $iId   = $ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 14h3"/>');
@@ -49,19 +50,18 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
 <div class="auth" id="auth" data-mode="<?= $mode ?>">
 
   <!-- Panel diagonal yang menyapu antara Masuk dan Daftar -->
-  <div class="pn-edge" aria-hidden="true"></div>
   <aside class="pn" aria-live="polite">
     <div class="pn-copy pn-login">
-      <span class="badge">Portal terpadu</span>
-      <div class="logos3"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="44" height="44"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="44" height="44"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="" width="44" height="44"></div>
-      <h2>Selamat datang <em>kembali!</em></h2>
-      <p>Satu akun untuk Satpol PP, Damkar, dan Aslinmas Kabupaten Majalengka.</p>
+      <div class="logos2"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="Logo Satpol PP" width="64" height="64"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="Logo Damkar" width="64" height="64"></div>
+      <h2>Halo, Selamat Datang!</h2>
+      <p>Belum punya akun?</p>
+      <a class="pn-btn" href="<?= e(purl('masuk.php?mode=daftar')) ?>" data-to="register">Daftar</a>
     </div>
     <div class="pn-copy pn-reg">
-      <span class="badge">Akun baru</span>
-      <div class="logos3"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="44" height="44"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="44" height="44"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="" width="44" height="44"></div>
-      <h2>Bergabung <em>bersama kami!</em></h2>
-      <p>Daftar memakai NIP atau NIS agar akun Anda terhubung dengan satuan Anda.</p>
+      <div class="logos2"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="Logo Satpol PP" width="64" height="64"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="Logo Damkar" width="64" height="64"></div>
+      <h2>Selamat Bergabung!</h2>
+      <p>Sudah punya akun?</p>
+      <a class="pn-btn" href="<?= e(purl('masuk.php')) ?>" data-to="login">Masuk</a>
     </div>
   </aside>
 
@@ -70,14 +70,13 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
     <form method="post" action="<?= e(purl('masuk.php')) ?>" autocomplete="off" spellcheck="false">
       <?= p_csrf_field() ?><input type="hidden" name="aksi" value="masuk">
       <input type="text" name="dc_u" tabindex="-1" autocomplete="username" class="dc" aria-hidden="true"><input type="password" name="dc_p" tabindex="-1" autocomplete="current-password" class="dc" aria-hidden="true">
-      <span class="eye-b">Akses anggota</span>
-      <h1 id="tLogin">Masuk</h1>
-      <?= $mode === 'login' ? $errHtml($err) : '' ?>
+            <h1 id="tLogin">Masuk</h1>
+      <?= $info !== '' ? '<div class="msg ok" role="status">' . e($info) . '</div>' : '' ?><?= $mode === 'login' ? $errHtml($err) : '' ?>
       <label class="fld"><span>Username</span><input name="usr" type="text" required maxlength="60" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iUser ?></label>
-      <label class="fld"><span>NIP / NIS <small>(kosongkan bila Anda administrator website)</small></span><input name="idn" type="text" maxlength="30" autocomplete="off" autocapitalize="none" inputmode="text" readonly data-fresh><?= $iId ?></label>
+      <label class="fld"><span>NIP / NIS <small>(kosongkan bila Anda admin website)</small></span><input name="idn" type="text" maxlength="30" autocomplete="off" autocapitalize="none" inputmode="text" readonly data-fresh><?= $iId ?></label>
       <label class="fld"><span>Kata sandi</span><input name="pwd" type="password" required maxlength="120" autocomplete="new-password" readonly data-fresh><?= $iLock ?><?= $eye ?></label>
       <button class="go" type="submit">Masuk</button>
-      <p class="sw">Belum punya akun? <a href="<?= e(purl('masuk.php?mode=daftar')) ?>" data-to="register">Daftar</a></p>
+      <a class="lupa" href="<?= e(purl('kontak.php')) ?>">Lupa kata sandi? Hubungi petugas</a>
     </form>
   </section>
 
@@ -86,15 +85,13 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
     <form method="post" action="<?= e(purl('masuk.php')) ?>" autocomplete="off" spellcheck="false">
       <?= p_csrf_field() ?><input type="hidden" name="aksi" value="daftar">
       <input type="text" name="dc_u2" tabindex="-1" autocomplete="username" class="dc" aria-hidden="true"><input type="password" name="dc_p2" tabindex="-1" autocomplete="current-password" class="dc" aria-hidden="true">
-      <span class="eye-b">Anggota baru</span>
-      <h1 id="tReg">Buat akun</h1>
+            <h1 id="tReg">Buat akun</h1>
       <?= $mode === 'register' ? $errHtml($err) : '' ?>
       <label class="fld"><span>Username</span><input name="usr" type="text" required minlength="3" maxlength="40" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iUser ?></label>
       <label class="fld"><span>NIP / NIS</span><input name="idn" type="text" required minlength="5" maxlength="30" pattern="[A-Za-z0-9 .\-]{5,30}" title="5–25 huruf atau angka" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iId ?></label>
       <label class="fld"><span>Satuan</span><select name="unit" required><option value="" selected disabled>Pilih satuan</option><?php foreach (AKUN_UNIT as $k => $n): ?><option value="<?= e($k) ?>"><?= e($n) ?></option><?php endforeach; ?></select><?= $iUnit ?></label>
       <label class="fld"><span>Kata sandi (min. 8 karakter)</span><input name="pwd" type="password" required minlength="8" maxlength="120" autocomplete="new-password" readonly data-fresh><?= $iLock ?><?= $eye ?></label>
       <button class="go" type="submit">Buat akun</button>
-      <p class="sw">Sudah punya akun? <a href="<?= e(purl('masuk.php')) ?>" data-to="login">Masuk</a></p>
     </form>
   </section>
 
