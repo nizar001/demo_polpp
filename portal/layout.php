@@ -52,10 +52,10 @@ function portal_header(string $title, string $active = 'home', array $opt = []):
     $darurat = PORTAL_CALL_CENTER['damkar']['nomor'];
     $menu = [
       'home' => ['label' => 'Beranda', 'href' => 'index.php'],
-      'profil' => ['label' => 'Profil', 'sub_active' => ['struktur'], 'sub' => [
+      'profil' => ['label' => 'Profil', 'sub_active' => ['struktur', 'satlinmas'], 'sub' => [
         ['Profil organisasi', 'profil.php', 'Visi, misi, dan tugas tiga satuan', false],
         ['Struktur organisasi', 'struktur.php', 'Bagan gabungan Satpol PP dan Damkar', false],
-        ['Satlinmas', 'profil.php#linmas', 'Perlindungan masyarakat di desa', false]]],
+        ['Satlinmas', 'satlinmas.php', 'Logo, tugas, dan informasi Satlinmas', false]]],
       'layanan' => ['label' => 'Layanan', 'sub_active' => ['cctv', 'survei'], 'sub' => [
         ['Layanan publik', 'layanan.php', 'Pemadaman, penyelamatan, dan ketertiban', false],
         ['CCTV ATCS', 'cctv.php', 'Pantau lalu lintas Majalengka', false],
@@ -236,7 +236,7 @@ function portal_footer(array $opt = []): void {
     <div>
       <h5>Informasi</h5>
       <a href="<?= e(purl('profil.php')) ?>">Profil &amp; struktur organisasi</a>
-      <a href="<?= e(purl('profil.php#linmas')) ?>">Profil Linmas</a>
+      <a href="<?= e(purl('satlinmas.php')) ?>">Profil Linmas</a>
       <a href="<?= e(purl('layanan.php')) ?>">Layanan publik</a>
       <a href="<?= e(purl('berita.php')) ?>">Berita</a>
       <a href="<?= e(purl('galeri.php')) ?>">Galeri</a>

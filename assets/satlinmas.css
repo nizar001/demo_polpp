@@ -1,0 +1,40 @@
+/* Halaman Satlinmas: hero gelap dengan logo 3D, lalu bagian terang. */
+.sl-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 520px at 78% 40%,rgba(60,120,210,.45),transparent 65%),linear-gradient(160deg,#0c2347,#050d1c);padding:clamp(112px,16svh,150px) 0 clamp(70px,10svh,110px)}
+.sl-hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center}
+.sl-eye{display:inline-block;color:#f5c94f;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.sl-copy h1{color:#fff;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:800;margin:14px 0 16px}
+.sl-lead{max-width:52ch;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#dbe5f7;margin:0 0 26px}
+.sl-cta,.sl-cta2{display:flex;flex-wrap:wrap;gap:12px}
+.sl-btn{display:inline-block;padding:13px 26px;border-radius:99px;background:#f5c94f;color:#161a21;font-weight:700;text-decoration:none;transition:transform .2s,filter .2s}
+.sl-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.sl-btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.sl-btn.dark{background:#143a73;color:#fff}.sl-btn.dark.line{background:transparent;color:#143a73;border-color:#143a73}
+
+/* logo 3D: koin bertebal dari tumpukan lapisan, berputar pelan dan mengikuti kursor */
+.coin-scene{position:relative;width:min(400px,72vw);aspect-ratio:1;margin-inline:auto;perspective:1200px}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.coin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none}
+.coin .coin-edge{filter:brightness(.42) sepia(.55) saturate(1.4)}
+.coin .coin-back{backface-visibility:hidden}
+.coin-front{backface-visibility:hidden}
+.coin-shadow{position:absolute;left:14%;right:14%;bottom:-6%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
+.coin-scene{filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+
+.sl-sec{padding:clamp(56px,8vw,100px) 0;background:#fff;color:#16202f}.sl-sec.alt{background:#f3f6fc}
+.sl-sec h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.1;margin:0 0 18px;font-weight:800}
+.sl-sec p{line-height:1.7;color:#344054;max-width:62ch}
+.sl-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.sl-num{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sl-num li{background:#0c2347;color:#fff;border-radius:22px;padding:24px 22px}
+.sl-num b{display:block;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.03em;color:#f5c94f}
+.sl-num span{font-size:13.5px;color:#cfdaf0}
+.sl-card{background:#fff;border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:0 14px 40px rgba(12,35,71,.09)}
+.sl-card h3{margin:0 0 10px;font-size:22px;letter-spacing:-.02em}.sl-card ol{margin:0;padding-left:20px;line-height:1.7;color:#344054}
+.sl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}
+.sl-tile{background:#f3f6fc;border-radius:22px;padding:24px 22px;border:1px solid #e3e9f5}
+.sl-sec.alt .sl-tile{background:#fff}
+.sl-tile span{font:800 14px Inter,sans-serif;color:#b8860b;letter-spacing:.08em}
+.sl-tile h3{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}.sl-tile p{margin:8px 0 0;font-size:15px}
+.sl-info{margin-bottom:30px}
+@media(max-width:820px){.sl-hero-in,.sl-two{grid-template-columns:1fr}.sl-hero-in{text-align:center}.sl-lead{margin-inline:auto}.sl-cta{justify-content:center}.coin-scene{order:-1;width:min(260px,64vw)}}
+@media(prefers-reduced-motion:reduce){.coin{transform:rotateY(-18deg)}}

@@ -81,7 +81,7 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
       <ul><?php foreach ($linmasTugas as $t): ?><li><span><?= e($t) ?></span></li><?php endforeach; ?></ul>
       <div class="u2-m"><div><b><?= number_format($lm['personel'], 0, ',', '.') ?></b><span>Personel aktif</span></div><div><b><?= number_format($lm['poskamling'], 0, ',', '.') ?></b><span>Pos kamling se-Majalengka</span></div></div>
       <div class="u2-a">
-        <a class="btn btn-gold btn-sm" href="<?= e(purl('profil.php#linmas')) ?>">Profil Linmas</a>
+        <a class="btn btn-gold btn-sm" href="<?= e(purl('satlinmas.php')) ?>">Profil Linmas</a>
         <a class="btn btn-line btn-sm" href="<?= e(purl('kontak.php')) ?>">Kontak instansi</a>
       </div>
     </article>

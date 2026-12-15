@@ -234,6 +234,55 @@ function bagan_isi_nama(array $d): array {
     return $d;
 }
 
+
+/* ---------- Kartu biodata pejabat (tampil saat kotak bagan diklik) ----------
+   Sumber: menu admin "Data personel". Yang tampil publik hanya data jabatan dan riwayat dinas.
+   Alamat rumah, telepon pribadi, agama, dan jenis kelamin sengaja TIDAK ikut. */
+function bagan_tgl_id(?string $t): string {
+    $t = trim((string)$t);
+    if ($t === '' || str_starts_with($t, '0000')) return '';
+    $ts = strtotime($t); if (!$ts) return '';
+    $b = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    return (int)date('j', $ts) . ' ' . $b[(int)date('n', $ts)] . ' ' . date('Y', $ts);
+}
+function bagan_orang_lengkap(): array {
+    $out = [];
+    $q = [
+        'satpolpp' => 'SELECT nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,foto FROM personel WHERE aktif=1 AND tampil=1',
+        'damkar'   => 'SELECT nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,tmt,sertifikasi,bio,foto FROM personel WHERE tampil=1',
+    ];
+    foreach ($q as $u => $sql) {
+        try { foreach (unit_rows($u, $sql) as $r) { $r['unit'] = $u; $out[] = $r; } } catch (Throwable $e) {}
+    }
+    return $out;
+}
+function bagan_isi_biodata(array $d): array {
+    $orang = bagan_orang_lengkap();
+    if (!$orang) return $d;
+    $peta = [];
+    foreach ($orang as $o) { $k = bagan_norm((string)$o['nama']); if ($k !== '' && !isset($peta[$k])) $peta[$k] = $o; }
+    foreach ($d['node'] as &$n) {
+        if ($n['nama'] === '' || !in_array($n['tipe'], ['pimpinan', 'utama', 'bidang', 'unit'], true)) continue;
+        $o = $peta[bagan_norm($n['nama'])] ?? null;
+        if (!$o) continue;
+        $baris = [];
+        foreach ([['NIP', (string)($o['nip'] ?? '')], ['Pangkat / golongan', (string)($o['pangkat'] ?? '')],
+                  ['Tempat, tanggal lahir', trim(trim((string)($o['tempat_lahir'] ?? '')) . (bagan_tgl_id($o['tgl_lahir'] ?? '') !== '' ? ', ' . bagan_tgl_id($o['tgl_lahir']) : ''), ', ')],
+                  ['Pendidikan', (string)($o['pendidikan'] ?? '')], ['Menjabat sejak', bagan_tgl_id($o['tmt'] ?? '')],
+                  ['Sertifikasi', (string)($o['sertifikasi'] ?? '')]] as [$l, $v]) {
+            $v = trim($v); if ($v !== '') $baris[] = [$l, bagan_str($v, 300)];
+        }
+        $n['bio'] = [
+            'nama' => bagan_str((string)$o['nama'], 160), 'jabatan' => $n['jabatan'] ?: bagan_str((string)($o['jabatan'] ?? ''), 200),
+            'unit' => $o['unit'] === 'damkar' ? 'Pemadam Kebakaran' : 'Satuan Polisi Pamong Praja',
+            'foto' => (string)p_foto($o['unit'], $o['foto'] ?? ''), 'baris' => $baris,
+            'tentang' => bagan_str((string)($o['bio'] ?? ''), 900),
+        ];
+    }
+    unset($n);
+    return $d;
+}
+
 /** Urutan baca untuk daftar teks: atas ke bawah, kiri ke kanan. */
 function bagan_urut_baca(array $d): array {
     $list = array_values(array_filter($d['node'], static fn($n) => !in_array($n['tipe'], ['area', 'legenda', 'catatan'], true) && $n['jabatan'] !== ''));
@@ -246,7 +295,7 @@ function bagan_urut_baca(array $d): array {
  * Daftar teks di bawahnya tetap terbaca tanpa JavaScript dan oleh pembaca layar.
  */
 function bagan_render(?array $d = null, string $id = 'bagan-gabungan'): void {
-    $d = bagan_isi_nama($d ?? bagan_data());
+    $d = bagan_isi_biodata(bagan_isi_nama($d ?? bagan_data()));
     $json = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
     ?>
 <figure class="bg-frame" id="<?= e($id) ?>" data-bagan>
@@ -260,6 +309,7 @@ function bagan_render(?array $d = null, string $id = 'bagan-gabungan'): void {
       <button type="button" data-z="full" aria-label="Layar penuh"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </span>
   </figcaption>
+  <p class="bg-hint">Klik kotak pejabat untuk melihat kartu biodata.</p>
   <div class="bg-view" tabindex="0" aria-label="Bagan struktur organisasi, geser untuk melihat seluruhnya"><div class="bg-size"><div class="bg-stage"></div></div></div>
   <script type="application/json" class="bg-json"><?= $json ?></script>
   <details class="bg-text">

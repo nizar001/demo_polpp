@@ -94,3 +94,10 @@ Commit terpisah, masing-masing bisa di-`git revert`.
 - Login: bentuk biru berputar 360 derajat sambil pindah sisi (GSAP timeline), tanpa muat ulang halaman; URL diperbarui lewat `history.replaceState`. Di ponsel, spanduk biru berputar di tempat. Pilihan Satuan dihapus dari form Daftar; kolom `unit` tersimpan kosong dan admin yang mengatur sistem.
 - Diuji (Chromium + PHP lokal): parallax bergerak sesuai gulir, bilah progres 0..1, Lenis aktif, tilt kartu dan kembali ke posisi awal, tidak ada galat JavaScript, frame animasi login desktop dan ponsel.
 - Catatan: font Inter/Plus Jakarta Sans dan Bootstrap Icons masih dari CDN (sandbox uji tanpa internet, jadi tampilan font belum diuji persis).
+
+## Sesi 2026-12-15 · Menu Profil dipisah (branch `lanjutan/profil-menu`)
+- `profil.php`: hanya visi, misi, dan tugas tiga satuan (Satpol PP, Damkar, Satlinmas). Bagan dan daftar personel dipindah dari halaman ini; tersedia tautan ke Struktur dan Satlinmas.
+- `struktur.php` (+ `portal/bagan.php`, `assets/bagan.js`): klik kotak pejabat (Kasat, Sekretaris, Kabid, Kasi, Kasubag, dst.) membuka kartu biodata. Data diambil dari menu admin **Data personel** dan dicocokkan lewat nama pada kotak bagan (nama kotak diisi otomatis dari personel atau diketik di editor Struktur organisasi). Yang tampil: foto, nama, jabatan, NIP, pangkat/golongan, tempat dan tanggal lahir, pendidikan, menjabat sejak (Damkar), sertifikasi (Damkar), dan keterangan. Alamat rumah, telepon pribadi, agama, dan jenis kelamin SENGAJA tidak tampil di publik.
+- `satlinmas.php` baru: hero dengan logo 3D (koin dari lapisan gambar, berputar pelan, mengikuti kursor, klik untuk berputar penuh), mengenal Satlinmas, angka, visi/misi, tugas (dari admin Profil Linmas), dan informasi umum. Menu Profil, footer, dan tombol di beranda kini menuju halaman ini.
+- Teks pada bagian "Informasi lainnya" di Satlinmas adalah uraian umum; sesuaikan bila perlu.
+- Kecocokan nama: kotak bagan tanpa nama tidak punya kartu. Satpol PP belum punya kolom sertifikasi dan keterangan di tabel personelnya, jadi kartu pejabat Satpol PP lebih ringkas.
