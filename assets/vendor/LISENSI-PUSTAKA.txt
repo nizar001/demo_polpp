@@ -1,0 +1,4 @@
+Pustaka pihak ketiga yang disimpan lokal (tidak lagi dimuat dari CDN):
+- GSAP 3.13.0 dan ScrollTrigger: lisensi standar "no charge" https://gsap.com/standard-license
+- Lenis 1.3.27: MIT
+- Motion 14.14.0: MIT

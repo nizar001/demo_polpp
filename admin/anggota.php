@@ -30,7 +30,7 @@ if (!$pdo): ?><div class="admin-alert error">Penyimpanan akun belum tersambung. 
 <div class="chips"><span class="chip on">Menunggu persetujuan<b><?= $menunggu ?></b></span><span class="chip">Semua anggota<b><?= count($daftar) ?></b></span></div>
 <div class="tbl-bungkus"><table class="tbl"><thead><tr><th>Nama pengguna</th><th>NIP / NIS</th><th>Satuan</th><th>Status</th><th></th></tr></thead><tbody>
 <?php foreach ($daftar as $r): $tunggu = !(int)$r['aktif'] && $r['last_login'] === null; ?>
-<tr><td><b><?= e($r['username']) ?></b><small>Daftar <?= e(substr((string)$r['created_at'], 0, 10)) ?></small></td><td><?= e($r['nip_nis']) ?></td><td><?= e(AKUN_UNIT[$r['unit']] ?? $r['unit']) ?></td>
+<tr><td><b><?= e($r['username']) ?></b><small>Daftar <?= e(substr((string)$r['created_at'], 0, 10)) ?></small></td><td><?= e($r['nip_nis']) ?></td><td><?= e(AKUN_UNIT[$r['unit']] ?? '—') ?></td>
 <td><span class="lencana <?= $tunggu ? 'tunggu' : ((int)$r['aktif'] ? 'aktif' : 'mati') ?>"><?= $tunggu ? 'Menunggu' : ((int)$r['aktif'] ? 'Aktif' : 'Nonaktif') ?></span></td>
 <td><form method="post" class="aksi-sel"><?= p_csrf_field() ?><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
 <?php if ($tunggu): ?><button class="btn kecil" name="do" value="setujui">Setujui</button><button class="btn bahaya kecil" name="do" value="tolak" onclick="return confirm('Tolak dan hapus pendaftaran ini?')">Tolak</button>

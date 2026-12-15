@@ -18,13 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $pwd = (string)($_POST['pwd'] ?? '');
         [$ok, $err] = $aksi === 'daftar'
-            ? akun_daftar(p_in('usr'), p_in('idn'), p_in('unit'), $pwd)
+            ? akun_daftar(p_in('usr'), p_in('idn'), '', $pwd)
             : akun_login(p_in('usr'), p_in('idn'), $pwd);
         if ($ok && $aksi === 'daftar') { $info = 'Akun sudah dibuat. Admin perlu menyetujuinya dulu sebelum Anda bisa masuk. Coba masuk lagi nanti.'; $mode = 'login'; $err = ''; }
         elseif ($ok) { $s = akun_sekarang(); header('Location: ' . purl(($s['role'] ?? '') === 'admin' ? 'admin/' : 'index.php')); exit; }
     }
 }
-$v = '10-tahap2';
+$v = '11-putar';
 $ic = static fn(string $d): string => '<svg class="fi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
 $iUser = $ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
 $iId   = $ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 14h3"/>');
@@ -50,6 +50,7 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
 <div class="auth" id="auth" data-mode="<?= $mode ?>">
 
   <!-- Panel diagonal yang menyapu antara Masuk dan Daftar -->
+  <div class="blob" aria-hidden="true"></div>
   <aside class="pn" aria-live="polite">
     <div class="pn-copy pn-login">
       <div class="logos2"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="Logo Satpol PP" width="64" height="64"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="Logo Damkar" width="64" height="64"></div>
@@ -89,7 +90,6 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
       <?= $mode === 'register' ? $errHtml($err) : '' ?>
       <label class="fld"><span>Username</span><input name="usr" type="text" required minlength="3" maxlength="40" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iUser ?></label>
       <label class="fld"><span>NIP / NIS</span><input name="idn" type="text" required minlength="5" maxlength="30" pattern="[A-Za-z0-9 .\-]{5,30}" title="5–25 huruf atau angka" autocomplete="off" autocapitalize="none" readonly data-fresh><?= $iId ?></label>
-      <label class="fld"><span>Satuan</span><select name="unit" required><option value="" selected disabled>Pilih satuan</option><?php foreach (AKUN_UNIT as $k => $n): ?><option value="<?= e($k) ?>"><?= e($n) ?></option><?php endforeach; ?></select><?= $iUnit ?></label>
       <label class="fld"><span>Kata sandi (min. 8 karakter)</span><input name="pwd" type="password" required minlength="8" maxlength="120" autocomplete="new-password" readonly data-fresh><?= $iLock ?><?= $eye ?></label>
       <button class="go" type="submit">Buat akun</button>
     </form>
@@ -97,6 +97,7 @@ $errHtml = static fn(string $m): string => $m !== '' ? '<div class="msg" role="a
 
 </div>
 </main>
+<script src="<?= e(purl('assets/vendor/gsap.min.js')) ?>"></script>
 <script src="<?= e(purl('assets/masuk.js')) ?>?v=<?= $v ?>" defer></script>
 </body>
 </html>

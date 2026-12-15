@@ -137,7 +137,7 @@ function akun_daftar(string $username, string $nip, string $unit, string $passwo
     $nipClean = (string)preg_replace('/[\s.\-]/', '', $nip);
     if (!preg_match('/^[\p{L}\p{N}][\p{L}\p{N} ._-]{2,39}$/u', $username)) return [false, 'Username 3–40 karakter: huruf, angka, spasi, titik, garis bawah, atau strip.'];
     if (!preg_match('/^[A-Za-z0-9]{5,25}$/', $nipClean)) return [false, 'NIP/NIS wajib diisi: 5–25 karakter huruf atau angka.'];
-    if (!isset(AKUN_UNIT[$unit])) return [false, 'Pilih satuan Anda.'];
+    $unit = isset(AKUN_UNIT[$unit]) ? $unit : '';  // satuan tidak ditanyakan saat daftar; admin yang mengatur sistem
     if (mb_strlen($password) < 8) return [false, 'Kata sandi minimal 8 karakter.'];
     if (!p_rate_ok('rl_daftar', 6)) return [false, 'Terlalu banyak percobaan. Coba lagi nanti.'];
     $pdo = akun_init();

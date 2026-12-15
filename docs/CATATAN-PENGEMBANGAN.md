@@ -86,3 +86,11 @@ Commit terpisah, masing-masing bisa di-`git revert`.
 - Diuji (PHP 8.3, SQLite lokal, Chromium): setup, login, semua halaman baru, tambah foto, tolak berkas .php, hapus lalu pulihkan, pos, pendaftaran menunggu lalu setujui, editor ditolak di halaman terbatas, tangkapan layar desktop dan ponsel.
 - Belum: 2FA, agenda ke tempat sampah, peran Operator (tidak ada modul pengaduan lagi), CAPTCHA, CDN ke host sendiri.
 - Rollback: `git checkout lanjutan/keamanan-tahap1` atau `git revert` per commit.
+
+## Sesi 2026-12-15 · Gerak, parallax, dan login berputar (branch `lanjutan/animasi`)
+- GSAP 3.13.0 + ScrollTrigger, Lenis 1.3.27, Motion 14.14.0 kini disimpan lokal di `assets/vendor/` (lisensi: `LISENSI-PUSTAKA.txt`) dan dimuat di semua halaman publik. Tidak lagi dari CDN jsDelivr untuk tiga pustaka ini (mengurangi temuan S3).
+- `assets/motion.js` + `assets/motion.css`: smooth scroll Lenis yang tersambung ke ticker GSAP; parallax scrub via ScrollTrigger memakai properti CSS `translate` (tidak bentrok dengan `transform` komponen) pada latar, teks, dan bola video hero, judul halaman dalam, judul seksi, logo satuan, serta elemen `[data-parallax="px"]`; Motion untuk bilah progres gulir, kartu `[data-motion-card]` miring mengikuti kursor (spring), efek tekan tombol, dan kemunculan berurutan `[data-stagger]`.
+- Semua gerak mati bila pengguna memilih "kurangi gerak" (sistem atau menu aksesibilitas). Layar sentuh tidak memakai Lenis dan tilt.
+- Login: bentuk biru berputar 360 derajat sambil pindah sisi (GSAP timeline), tanpa muat ulang halaman; URL diperbarui lewat `history.replaceState`. Di ponsel, spanduk biru berputar di tempat. Pilihan Satuan dihapus dari form Daftar; kolom `unit` tersimpan kosong dan admin yang mengatur sistem.
+- Diuji (Chromium + PHP lokal): parallax bergerak sesuai gulir, bilah progres 0..1, Lenis aktif, tilt kartu dan kembali ke posisi awal, tidak ada galat JavaScript, frame animasi login desktop dan ponsel.
+- Catatan: font Inter/Plus Jakarta Sans dan Bootstrap Icons masih dari CDN (sandbox uji tanpa internet, jadi tampilan font belum diuji persis).

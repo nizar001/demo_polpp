@@ -54,7 +54,7 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
 <!-- ============ 2. TIGA SATUAN ============ -->
 <section class="lt units-sec" id="satuan"><div class="wrap">
   <div class="sh2" data-r><h2 data-word-reveal>Satu komitmen untuk masyarakat.</h2><p>Kenali peran masing-masing satuan dan akses informasi maupun layanan publik dari satu portal.</p></div>
-  <div class="units2">
+  <div class="units2" data-stagger>
     <article class="u2 sp spot" data-motion-card>
       <div class="u2-h"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="72" height="72"><div><h3>Satuan Polisi Pamong Praja</h3><small>Penegakan Perda, ketertiban, dan ketenteraman</small></div></div>
       <ul><?php foreach ($tupoksi as $t): ?><li><span><?= e($t) ?></span></li><?php endforeach; ?>

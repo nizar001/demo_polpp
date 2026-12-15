@@ -92,8 +92,7 @@ function portal_header(string $title, string $active = 'home', array $opt = []):
 <link rel="stylesheet" href="<?= e(purl('assets/fab-premium.css')) ?>?v=<?= $v ?>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <script>try{var A=JSON.parse(localStorage.getItem('ax-majalengka')||'{}');if(A.c)document.documentElement.classList.add('ax-'+A.c)}catch(e){}</script>
-<?php if (!empty($opt['motion_stack'])): ?><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
-<?php endif; ?>
+<link rel="stylesheet" href="<?= e(purl('assets/vendor/lenis.css')) ?>"><link rel="stylesheet" href="<?= e(purl('assets/motion.css')) ?>?v=1">
 <script>document.documentElement.className+=' js';window.__csT=setTimeout(function(){document.documentElement.className+=' cs-show'},2500)</script>
 </head>
 <body class="page-<?= e(preg_replace('/[^a-z0-9_-]/i', '', $active)) ?> <?= e($opt['body'] ?? '') ?>" data-wx="<?= e(purl('cuaca.php')) ?>">
@@ -256,14 +255,13 @@ function portal_footer(array $opt = []): void {
     </span>
   </div>
 </div></footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<?php if (!empty($opt['motion_stack'])): ?>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
-<?php endif; ?>
+<script src="<?= e(purl('assets/vendor/gsap.min.js')) ?>"></script>
+<script src="<?= e(purl('assets/vendor/ScrollTrigger.min.js')) ?>"></script>
+<script src="<?= e(purl('assets/vendor/lenis.min.js')) ?>"></script>
+<script src="<?= e(purl('assets/vendor/motion.js')) ?>"></script>
 <?php require __DIR__ . '/aksesibilitas.php'; ?>
 <script src="<?= e(purl('assets/portal.js')) ?>?v=<?= $v ?>" defer></script>
+<script src="<?= e(purl('assets/motion.js')) ?>?v=1" defer></script>
 <script src="<?= e(purl('assets/chrome.js')) ?>?v=<?= $v ?>" defer></script>
 <?php foreach (($opt['js'] ?? []) as $js): ?><script src="<?= e(purl($js)) ?>?v=<?= $v ?>" defer></script>
 <?php endforeach; ?>

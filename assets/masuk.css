@@ -10,18 +10,17 @@ body.masuk{font:15px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--i
 
 .auth{position:relative;width:min(940px,100%);height:600px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(20,58,115,.18),0 0 0 1px rgba(20,58,115,.06)}
 
-/* panel berwarna: sisi dalamnya melengkung besar */
-.pn{position:absolute;inset:0;z-index:2;color:#fff;transition:clip-path .62s var(--ease);
- clip-path:inset(0 58% 0 0 round 0 var(--r) var(--r) 0);
- background:radial-gradient(420px 320px at 20% 10%,rgba(80,140,230,.45),transparent 70%),linear-gradient(160deg,var(--navy2),var(--navy))}
-.auth[data-mode=register] .pn{clip-path:inset(0 0 0 58% round var(--r) 0 0 var(--r))}
-.auth.cover .pn{clip-path:inset(0 0 0 0 round 0)}
-
-.pn-copy{position:absolute;top:0;bottom:0;width:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
- transition:opacity .35s ease .1s,transform .5s var(--ease) .1s}
+/* bentuk biru yang berputar dan berpindah sisi (digerakkan GSAP; CSS ini cadangan tanpa JS) */
+.blob{position:absolute;left:0;top:0;z-index:1;width:760px;height:760px;pointer-events:none;will-change:transform;
+ border-radius:38% 62% 58% 42% / 45% 40% 60% 55%;
+ background:radial-gradient(circle at 28% 24%,rgba(95,155,240,.55),transparent 52%),linear-gradient(150deg,var(--navy2),var(--navy))}
+.blob::after{content:"";position:absolute;inset:7%;border-radius:inherit;border:1.5px solid rgba(255,255,255,.14);border-top-color:rgba(245,201,79,.55)}
+.auth:not(.js-on) .blob{left:calc(42% - 760px);top:calc(50% - 380px)}
+.auth:not(.js-on)[data-mode=register] .blob{left:58%}
+.pn{position:absolute;inset:0;z-index:2;color:#fff;pointer-events:none}
+.pn-copy{position:absolute;top:0;bottom:0;width:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:auto}
 .pn-login{left:2%}.pn-reg{right:2%}
-.auth[data-mode=login] .pn-reg,.auth[data-mode=register] .pn-login{opacity:0;transform:translateY(12px);pointer-events:none;transition-delay:0s}
-.auth.cover .pn-copy{opacity:0;transform:translateY(10px);transition-delay:0s}
+.auth[data-mode=login] .pn-reg,.auth[data-mode=register] .pn-login{display:none}
 .logos2{display:flex;gap:12px;margin-bottom:22px}
 .logos2 img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%;padding:5px;box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .pn h2{font:800 clamp(24px,2.6vw,31px)/1.15 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
@@ -30,13 +29,10 @@ body.masuk{font:15px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--i
 .pn-btn:hover{background:#fff;color:var(--navy2)}
 
 /* formulir */
-.fp{position:absolute;top:0;bottom:0;width:58%;display:flex;align-items:center;z-index:3;padding:0 clamp(28px,5vw,64px);transition:opacity .4s ease,transform .5s var(--ease)}
+.fp{position:absolute;top:0;bottom:0;width:58%;display:flex;align-items:center;z-index:3;padding:0 clamp(28px,5vw,64px)}
 .fp form{width:100%}
 .fp-login{right:0}.fp-reg{left:0}
-.auth[data-mode=login] .fp-reg,.auth[data-mode=register] .fp-login{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-.auth.cover .fp{opacity:0;transition-duration:.2s}
-.auth[data-mode=login] .fp-login,.auth[data-mode=register] .fp-reg{transition-delay:.42s}
-.auth.cover[data-mode] .fp{transition-delay:0s}
+.auth[data-mode=login] .fp-reg,.auth[data-mode=register] .fp-login{display:none}
 .fp h1{font:800 34px/1.1 Inter,sans-serif;margin:0 0 24px;text-align:center;letter-spacing:-.03em;color:var(--ink)}
 .dc{position:absolute;opacity:0;pointer-events:none;height:0;width:0;border:0;padding:0}
 
@@ -59,18 +55,16 @@ body.masuk{font:15px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--i
 .go:hover{background:#0f2f5f}.go:active{transform:scale(.985)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 
-/* ponsel: panel jadi spanduk lengkung di atas, satu formulir di bawah */
+/* ponsel: bentuk biru jadi spanduk lengkung di atas, satu formulir di bawah */
 @media(max-width:780px){
  .stage{padding-top:60px}
  .auth{height:auto;display:flex;flex-direction:column;border-radius:26px;max-width:460px}
- .pn,.auth[data-mode=register] .pn,.auth.cover .pn{position:relative;inset:auto;clip-path:none;border-radius:0 0 44px 44px;padding:26px 24px 30px;transition:none}
- .pn-copy,.pn-login,.pn-reg{position:static;width:auto;transition:none}
- .auth[data-mode=login] .pn-reg,.auth[data-mode=register] .pn-login{display:none}
+ .auth:not(.js-on) .blob,.auth:not(.js-on)[data-mode=register] .blob{left:calc(50% - 300px);top:-360px;width:600px;height:600px}
+ .pn{position:relative;inset:auto;padding:26px 24px 30px}
+ .pn-copy,.pn-login,.pn-reg{position:static;width:auto}
  .logos2{margin-bottom:12px}.logos2 img{width:52px;height:52px}
  .pn h2{font-size:24px;margin-bottom:6px}.pn p{margin-bottom:12px}.pn-btn{padding:8px 30px}
- .fp,.fp-login,.fp-reg{position:static;width:auto;padding:26px 24px 30px;transition:none}
- .auth[data-mode=login] .fp-reg,.auth[data-mode=register] .fp-login{display:none}
- .auth.cover .fp{opacity:1}
+ .fp,.fp-login,.fp-reg{position:static;width:auto;padding:26px 24px 30px}
  .fp h1{font-size:28px;margin-bottom:18px}
 }
-@media(prefers-reduced-motion:reduce){.pn,.pn-copy,.fp{transition:none!important}}
+
