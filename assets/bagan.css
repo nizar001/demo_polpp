@@ -96,3 +96,7 @@
 .bio-t{margin:6px 28px 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#667085}
 .bio-p{margin:0 28px 26px;font-size:14.5px;line-height:1.6;color:#344054}
 @media(max-width:520px){.bio-dl>div{grid-template-columns:1fr;gap:2px}.bio-h{padding:24px 20px 18px}.bio-dl{padding:6px 20px}.bio-t,.bio-p{margin-left:20px;margin-right:20px}}
+
+.bg-n.has-bio::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#f5c94f;box-shadow:0 0 0 3px rgba(245,201,79,.3);animation:bioDot 2.4s ease-in-out infinite}
+@keyframes bioDot{50%{box-shadow:0 0 0 6px rgba(245,201,79,0)}}
+@media(prefers-reduced-motion:reduce){.bg-n.has-bio::after{animation:none}}

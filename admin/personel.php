@@ -39,6 +39,7 @@ function admin_personel_input(string $key, int $max = 255): string {
     return mb_substr(trim((string)($_POST[$key] ?? '')), 0, $max);
 }
 
+if ($pdo) { require_once __DIR__ . '/../portal/kta.php'; kta_pastikan_kolom($pdo, 'personel', 'status_nikah'); }
 if (!$pdo) {
     $errors[] = 'Database ' . $unitName . ' belum tersambung. Periksa koneksi pada menu Cek & Perbaiki.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -117,6 +118,7 @@ if (!$pdo) {
                 }
             }
 
+            $data['status_nikah'] = in_array(admin_personel_input('status_nikah', 20), ['Belum Menikah', 'Menikah', 'Cerai Hidup', 'Cerai Mati'], true) ? admin_personel_input('status_nikah', 20) : null;
             $upload = p_upload('foto', $unit, 'uploads/personel', ['jpg', 'jpeg', 'png', 'webp'], 3);
             if ($upload) {
                 $storedPhoto = $isSp ? $upload['path'] : preg_replace('~^uploads/~', '', $upload['path']);
@@ -163,7 +165,7 @@ if ($pdo) {
     try { $list = $pdo->query("SELECT * FROM personel ORDER BY `$order`, id")->fetchAll(PDO::FETCH_ASSOC); }
     catch (Throwable $e) { $errors[] = 'Tabel personel belum tersedia pada database ' . $unitName . '.'; }
 }
-$base = ['nama'=>'','nip'=>'','jabatan'=>'','pangkat'=>'','pendidikan'=>'','tempat_lahir'=>'','tgl_lahir'=>'','alamat'=>'','telp'=>'','email'=>'','foto'=>'','bio'=>'','tmt'=>'','sertifikasi'=>'','agama'=>'','jk'=>$isSp?'Laki-laki':'L','bidang'=>'','status'=>'PNS','kategori'=>'regu','urutan'=>99,'tampil'=>1,'aktif'=>1];
+$base = ['nama'=>'','nip'=>'','jabatan'=>'','pangkat'=>'','pendidikan'=>'','tempat_lahir'=>'','tgl_lahir'=>'','status_nikah'=>'','alamat'=>'','telp'=>'','email'=>'','foto'=>'','bio'=>'','tmt'=>'','sertifikasi'=>'','agama'=>'','jk'=>$isSp?'Laki-laki':'L','bidang'=>'','status'=>'PNS','kategori'=>'regu','urutan'=>99,'tampil'=>1,'aktif'=>1];
 $v = array_merge($base, $row ?: []);
 if ($isSp) $v['telp'] = $v['telp'] ?? '';
 else $v['telp'] = $v['telepon'] ?? '';
@@ -211,6 +213,7 @@ else $v['telp'] = $v['telepon'] ?? '';
         <div class="member-field"><label for="pendidikan">Pendidikan terakhir</label><input id="pendidikan" name="pendidikan" maxlength="100" value="<?= e($v['pendidikan']) ?>"></div>
         <div class="member-field"><label for="tempat_lahir">Tempat lahir</label><input id="tempat_lahir" name="tempat_lahir" maxlength="80" value="<?= e($v['tempat_lahir']) ?>"></div>
         <div class="member-field"><label for="tgl_lahir">Tanggal lahir</label><input id="tgl_lahir" type="date" name="tgl_lahir" value="<?= e($v['tgl_lahir']) ?>"></div>
+        <div class="member-field"><label for="status_nikah">Status pernikahan</label><select id="status_nikah" name="status_nikah"><option value="">—</option><?php foreach (['Belum Menikah', 'Menikah', 'Cerai Hidup', 'Cerai Mati'] as $sn): ?><option<?= ($v['status_nikah'] ?? '') === $sn ? ' selected' : '' ?>><?= e($sn) ?></option><?php endforeach; ?></select></div>
         <?php if (!$isSp): ?>
           <div class="member-field"><label for="agama">Agama</label><input id="agama" name="agama" maxlength="30" value="<?= e($v['agama']) ?>"></div>
           <div class="member-field"><label for="tmt">Mulai bertugas (TMT)</label><input id="tmt" type="date" name="tmt" value="<?= e($v['tmt']) ?>"></div>

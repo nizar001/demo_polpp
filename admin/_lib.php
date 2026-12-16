@@ -15,7 +15,7 @@ function adm_boleh(string $berkas): bool {
         'akun.php' => ['super'], 'log.php' => ['super'], 'setting.php' => ['super'],
         'perbaiki.php' => ['super', 'admin'], 'pengaturan.php' => ['super', 'admin'], 'struktur.php' => ['super', 'admin'],
         'beranda.php' => ['super', 'admin'], 'survei.php' => ['super', 'admin'], 'personel.php' => ['super', 'admin'],
-        'linmas.php' => ['super', 'admin'], 'anggota.php' => ['super', 'admin'], 'sampah.php' => ['super', 'admin'],
+        'linmas.php' => ['super', 'admin'], 'kta.php' => ['super', 'admin'], 'anggota.php' => ['super', 'admin'], 'sampah.php' => ['super', 'admin'],
     ];
     $berkas = basename(parse_url($berkas, PHP_URL_PATH) ?: $berkas);
     return !isset($batas[$berkas]) || in_array(adm_peran(), $batas[$berkas], true);

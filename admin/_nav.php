@@ -41,6 +41,7 @@ function adm_topbar(?array $admin = null, string $active = ''): void {
             'struktur' => ['Struktur organisasi', 'admin/struktur.php', 'org'],
             'personel' => ['Data personel', 'admin/personel.php?unit=satpolpp', 'users'],
             'pos'      => ['Pos pemadam', 'admin/pos.php', 'pos'],
+            'kta'      => ['Kartu biodata', 'admin/kta.php', 'user'],
             'linmas'   => ['Profil Linmas', 'admin/linmas.php', 'shield'],
             'beranda'  => ['Angka dan video beranda', 'admin/beranda.php', 'num'],
             'survei'   => ['Survei kepuasan', 'admin/survei.php', 'star'],

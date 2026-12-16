@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 const BAGAN_KEY = 'portal_bagan';
+require_once __DIR__ . '/kta.php';
 const BAGAN_TIPE = ['puncak', 'pimpinan', 'mitra', 'utama', 'wakil', 'bidang', 'eselon', 'unit', 'komite', 'komite2', 'luar', 'area', 'legenda', 'catatan'];
 const BAGAN_JENIS = ['lapor', 'awas', 'info', 'koord'];
 const BAGAN_GAYA = ['siku', 'sisi', 'samping', 'lurus'];
@@ -21,17 +22,15 @@ const BAGAN_NAMA_KASAT = 'Drs. Toto Prihatno';
 function bagan_default(): array {
     $n = [];
     $add = static function (string $id, string $tipe, string $jab, int $x, int $y, int $w, int $h, string $ket = '', bool $kunci = false) use (&$n): void {
-        $n[] = ['id' => $id, 'tipe' => $tipe, 'jabatan' => $jab, 'nama' => '', 'ket' => $ket, 'x' => $x, 'y' => $y, 'w' => $w, 'h' => $h, 'kunci' => $kunci];
+        $n[] = ['id' => $id, 'tipe' => $tipe, 'jabatan' => $jab, 'nama' => '', 'orang' => '', 'ket' => $ket, 'x' => $x, 'y' => $y, 'w' => $w, 'h' => $h, 'kunci' => $kunci];
     };
-    $add('area', 'area', '', 200, 206, 1380, 340, '', true);
-    $add('bupati', 'puncak', 'BUPATI MAJALENGKA', 560, 20, 660, 60);
-    $add('kasat', 'pimpinan', 'KEPALA SATUAN', 300, 106, 470, 72);
-    $add('sekda', 'mitra', 'SEKRETARIS DAERAH', 1010, 112, 470, 62);
-    $add('sekretaris', 'utama', 'SEKRETARIS', 700, 216, 230, 58);
-    $add('sb_umum', 'unit', 'Subbagian Umum dan Kepegawaian', 650, 296, 160, 64);
-    $add('sb_keu', 'unit', 'Subbagian Perencanaan dan Keuangan', 825, 296, 160, 64);
-    $add('g_sp', 'wakil', 'BIDANG SATPOL PP', 260, 372, 420, 42);
-    $add('g_dk', 'wakil', 'BIDANG PEMADAM KEBAKARAN', 900, 372, 420, 42);
+    $add('area', 'area', '', 200, 330, 1380, 330, '', true);
+    $add('kasat', 'pimpinan', 'KEPALA SATUAN', 660, 40, 470, 72);
+    $add('sekretaris', 'utama', 'SEKRETARIS', 780, 166, 230, 58);
+    $add('sb_umum', 'unit', 'Subbagian Umum dan Kepegawaian', 730, 246, 160, 64);
+    $add('sb_keu', 'unit', 'Subbagian Perencanaan dan Keuangan', 905, 246, 160, 64);
+    $add('g_sp', 'wakil', 'BIDANG SATPOL PP', 260, 352, 420, 42);
+    $add('g_dk', 'wakil', 'BIDANG PEMADAM KEBAKARAN', 900, 352, 420, 42);
 
     $bidang = [
         ['b_gakda', 'Bidang Penegakan Perundang-undangan Daerah', 230, ['Seksi Pembinaan, Pengawasan dan Penyuluhan', 'Seksi Penyelidikan dan Penyidikan']],
@@ -42,37 +41,33 @@ function bagan_default(): array {
         ['b_sarpras', 'Bidang Sarana dan Prasarana', 1200, ['Seksi Sarana', 'Seksi Prasarana']],
     ];
     $g = [
-        ['g1', 'bupati', 'kasat', 'lapor', 'siku'],
-        ['g2', 'bupati', 'sekda', 'lapor', 'siku'],
-        ['g3', 'kasat', 'sekda', 'koord', 'sisi'],
-        ['g4', 'kasat', 'sekretaris', 'lapor', 'siku', 200],
+        ['g4', 'kasat', 'sekretaris', 'lapor', 'siku', 140],
         ['g5', 'sekretaris', 'sb_umum', 'lapor', 'siku'],
         ['g6', 'sekretaris', 'sb_keu', 'lapor', 'siku'],
-        ['g7', 'kasat', 'g_sp', 'lapor', 'siku', 356],
-        ['g8', 'kasat', 'g_dk', 'lapor', 'siku', 356],
+        ['g7', 'kasat', 'g_sp', 'lapor', 'siku', 300],
+        ['g8', 'kasat', 'g_dk', 'lapor', 'siku', 300],
         ['g9', 'kasat', 'jf', 'lapor', 'sisi', 240],
         ['g10', 'g_dk', 'pos', 'lapor', 'sisi', 1465],
-        ['g11', 'sekda', 'sekretaris', 'awas', 'siku', 194],
     ];
     $i = 12;
     foreach ($bidang as [$id, $jab, $x, $seksi]) {
-        $add($id, 'bidang', $jab, $x, 430, 152, 100);
+        $add($id, 'bidang', $jab, $x, 420, 152, 100);
         $g[] = ['g' . $i++, str_starts_with($id, 'b_c') || str_starts_with($id, 'b_p') || str_starts_with($id, 'b_s') ? 'g_dk' : 'g_sp', $id, 'lapor', 'siku'];
         foreach ($seksi as $k => $nm) {
             $sid = $id . '_s' . ($k + 1);
-            $add($sid, 'unit', $nm, $x, 566 + $k * 78, 152, 68);
+            $add($sid, 'unit', $nm, $x, 556 + $k * 78, 152, 68);
             $g[] = ['g' . $i++, $id, $sid, 'lapor', 'samping'];
         }
     }
     // Kolom kuning: kelompok jabatan fungsional
-    $add('jf', 'komite', 'KELOMPOK JABATAN FUNGSIONAL', 30, 226, 150, 46);
+    $add('jf', 'komite', 'KELOMPOK JABATAN FUNGSIONAL', 30, 116, 150, 46);
     foreach (['Polisi Pamong Praja Ahli', 'Polisi Pamong Praja Terampil', 'Penyidik Pegawai Negeri Sipil', 'Analis Kebakaran', 'Pemadam Kebakaran Terampil', 'Inspektur Kebakaran'] as $k => $nm) {
-        $add('jf' . ($k + 1), 'komite', $nm, 30, 280 + $k * 48, 150, 42);
+        $add('jf' . ($k + 1), 'komite', $nm, 30, 170 + $k * 48, 150, 42);
     }
     // Kolom jingga: pos pemadam
-    $add('pos', 'komite2', 'POS PEMADAM KEBAKARAN', 1610, 226, 150, 46);
+    $add('pos', 'komite2', 'POS PEMADAM KEBAKARAN', 1610, 116, 150, 46);
     foreach (['Pos Induk Majalengka', 'Pos Wilayah Utara', 'Pos Wilayah Selatan', 'Pos Wilayah Timur'] as $k => $nm) {
-        $add('pos' . ($k + 1), 'komite2', $nm, 1610, 280 + $k * 48, 150, 42);
+        $add('pos' . ($k + 1), 'komite2', $nm, 1610, 170 + $k * 48, 150, 42);
     }
     $add('legenda', 'legenda', 'Keterangan garis', 1400, 566, 360, 118);
     $add('catatan', 'catatan', 'CATATAN', 1400, 700, 360, 96, "Susunan ini templat awal. Sesuaikan nama, jabatan, dan letak kotak dengan Peraturan Bupati tentang SOTK yang berlaku melalui panel admin.");
@@ -85,7 +80,7 @@ function bagan_default(): array {
     return [
         'judul' => 'STRUKTUR ORGANISASI SATPOL PP DAN DAMKAR KABUPATEN MAJALENGKA',
         'sub' => 'Satuan Polisi Pamong Praja dan Pemadam Kebakaran',
-        'W' => 1790, 'H' => 860,
+        'W' => 1790, 'H' => 800,
         'node' => $n, 'garis' => $garis,
     ];
 }
@@ -121,6 +116,7 @@ function bagan_bersihkan(array $raw): array {
             'jabatan' => bagan_str($n['jabatan'] ?? '', 200),
             'nama' => bagan_str($n['nama'] ?? '', 160),
             'ket' => bagan_str($n['ket'] ?? '', 1200),
+            'orang' => preg_match('/^(satpolpp|damkar):[0-9]{1,9}$/', (string)($n['orang'] ?? '')) ? (string)$n['orang'] : '',
             'x' => bagan_int($n['x'] ?? 0, -500, 6000, 0),
             'y' => bagan_int($n['y'] ?? 0, -500, 4000, 0),
             'w' => bagan_int($n['w'] ?? 0, 30, 3000, 150),
@@ -147,11 +143,20 @@ function bagan_bersihkan(array $raw): array {
 }
 
 /** Data aktif: dari settings bila ada, jika tidak templat awal. */
+/** Bagan khusus Satpol PP dan Damkar: kotak Bupati dan Sekretaris Daerah (dari bagan lama) dibuang bersama garisnya. */
+function bagan_tanpa_pemda(array $d): array {
+    $buang = ['bupati', 'sekda'];
+    $d['node'] = array_values(array_filter($d['node'], static fn($n) => !in_array($n['id'], $buang, true)));
+    $d['garis'] = array_values(array_filter($d['garis'], static fn($g) => !in_array($g['dari'], $buang, true) && !in_array($g['ke'], $buang, true)));
+    return $d;
+}
+
 function bagan_data(): array {
     $s = function_exists('unit_settings') ? unit_settings('satpolpp') : [];
     $raw = json_decode((string)($s[BAGAN_KEY] ?? ''), true);
     if (is_array($raw)) {
         $d = bagan_bersihkan($raw);
+        $d = bagan_tanpa_pemda($d);
         if ($d['node']) return $d;
     }
     return bagan_default();
@@ -248,10 +253,12 @@ function bagan_tgl_id(?string $t): string {
 function bagan_orang_lengkap(): array {
     $out = [];
     $q = [
-        'satpolpp' => 'SELECT nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,foto FROM personel WHERE aktif=1 AND tampil=1',
-        'damkar'   => 'SELECT nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,tmt,sertifikasi,bio,foto FROM personel WHERE tampil=1',
+        'satpolpp' => 'SELECT id,nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,foto,status_nikah FROM personel WHERE aktif=1 AND tampil=1',
+        'damkar'   => 'SELECT id,nip,nama,jabatan,pangkat,pendidikan,tempat_lahir,tgl_lahir,foto,status_nikah FROM personel WHERE tampil=1',
     ];
     foreach ($q as $u => $sql) {
+        $pdo = unit_pdo($u);
+        if ($pdo) kta_pastikan_kolom($pdo, 'personel', 'status_nikah');
         try { foreach (unit_rows($u, $sql) as $r) { $r['unit'] = $u; $out[] = $r; } } catch (Throwable $e) {}
     }
     return $out;
@@ -259,25 +266,17 @@ function bagan_orang_lengkap(): array {
 function bagan_isi_biodata(array $d): array {
     $orang = bagan_orang_lengkap();
     if (!$orang) return $d;
-    $peta = [];
-    foreach ($orang as $o) { $k = bagan_norm((string)$o['nama']); if ($k !== '' && !isset($peta[$k])) $peta[$k] = $o; }
+    $peta = []; $id = [];
+    foreach ($orang as $o) {
+        $k = bagan_norm((string)$o['nama']); if ($k !== '' && !isset($peta[$k])) $peta[$k] = $o;
+        $id[$o['unit'] . ':' . $o['id']] = $o;
+    }
     foreach ($d['node'] as &$n) {
-        if ($n['nama'] === '' || !in_array($n['tipe'], ['pimpinan', 'utama', 'bidang', 'unit'], true)) continue;
-        $o = $peta[bagan_norm($n['nama'])] ?? null;
+        if (!in_array($n['tipe'], ['pimpinan', 'utama', 'bidang', 'unit'], true)) continue;
+        $o = ($n['orang'] ?? '') !== '' ? ($id[$n['orang']] ?? null) : ($n['nama'] !== '' ? ($peta[bagan_norm($n['nama'])] ?? null) : null);
         if (!$o) continue;
-        $baris = [];
-        foreach ([['NIP', (string)($o['nip'] ?? '')], ['Pangkat / golongan', (string)($o['pangkat'] ?? '')],
-                  ['Tempat, tanggal lahir', trim(trim((string)($o['tempat_lahir'] ?? '')) . (bagan_tgl_id($o['tgl_lahir'] ?? '') !== '' ? ', ' . bagan_tgl_id($o['tgl_lahir']) : ''), ', ')],
-                  ['Pendidikan', (string)($o['pendidikan'] ?? '')], ['Menjabat sejak', bagan_tgl_id($o['tmt'] ?? '')],
-                  ['Sertifikasi', (string)($o['sertifikasi'] ?? '')]] as [$l, $v]) {
-            $v = trim($v); if ($v !== '') $baris[] = [$l, bagan_str($v, 300)];
-        }
-        $n['bio'] = [
-            'nama' => bagan_str((string)$o['nama'], 160), 'jabatan' => $n['jabatan'] ?: bagan_str((string)($o['jabatan'] ?? ''), 200),
-            'unit' => $o['unit'] === 'damkar' ? 'Pemadam Kebakaran' : 'Satuan Polisi Pamong Praja',
-            'foto' => (string)p_foto($o['unit'], $o['foto'] ?? ''), 'baris' => $baris,
-            'tentang' => bagan_str((string)($o['bio'] ?? ''), 900),
-        ];
+        if ($n['nama'] === '') $n['nama'] = bagan_str((string)$o['nama'], 160);
+        $n['bio'] = kta_kartu($o, $n['jabatan'] ?: (string)($o['jabatan'] ?? ''));
     }
     unset($n);
     return $d;
@@ -309,7 +308,6 @@ function bagan_render(?array $d = null, string $id = 'bagan-gabungan'): void {
       <button type="button" data-z="full" aria-label="Layar penuh"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </span>
   </figcaption>
-  <p class="bg-hint">Klik kotak pejabat untuk melihat kartu biodata.</p>
   <div class="bg-view" tabindex="0" aria-label="Bagan struktur organisasi, geser untuk melihat seluruhnya"><div class="bg-size"><div class="bg-stage"></div></div></div>
   <script type="application/json" class="bg-json"><?= $json ?></script>
   <details class="bg-text">

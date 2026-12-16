@@ -101,3 +101,15 @@ Commit terpisah, masing-masing bisa di-`git revert`.
 - `satlinmas.php` baru: hero dengan logo 3D (koin dari lapisan gambar, berputar pelan, mengikuti kursor, klik untuk berputar penuh), mengenal Satlinmas, angka, visi/misi, tugas (dari admin Profil Linmas), dan informasi umum. Menu Profil, footer, dan tombol di beranda kini menuju halaman ini.
 - Teks pada bagian "Informasi lainnya" di Satlinmas adalah uraian umum; sesuaikan bila perlu.
 - Kecocokan nama: kotak bagan tanpa nama tidak punya kartu. Satpol PP belum punya kolom sertifikasi dan keterangan di tabel personelnya, jadi kartu pejabat Satpol PP lebih ringkas.
+
+## Sesi 2026-12-16 · Kartu biodata (KTA) Satpol PP dan Damkar (branch `lanjutan/kta`)
+- Struktur organisasi hanya Satpol PP dan Damkar. Kotak Bupati dan Sekretaris Daerah dibuang dari bagan bawaan, dan dari bagan lama yang sudah tersimpan (dibersihkan otomatis saat dibaca, tanpa mengubah data tersimpan sampai admin menyimpan ulang). Kepala Satuan di puncak.
+- Klik kotak pejabat membuka kartu biodata ala contoh pengguna, dibuat HTML/CSS (bukan gambar), dua tema: Satpol PP (navy + emas, label panah) dan Damkar (navy + merah). Ukuran kartu memakai satuan `cqw` sehingga skalanya sama di layar apa pun.
+- Latar kartu: foto kantor asli milik proyek (`kantor-hd.jpg`, dipotong potret jadi `assets/img/kta-latar-kantor.jpg`). Foto detik.com yang diunggah TIDAK dipakai karena ada watermark dan resolusinya kecil. Gedungnya sama (papan "Satuan Polisi Pamong Praja dan Pemadam Kebakaran").
+- Lambang Kabupaten: `assets/img/lambang-majalengka.png` dipotong sementara dari contoh kartu pengguna (kualitas sedang). GANTI dengan berkas resmi lewat admin > Kartu biodata.
+- Admin baru `admin/kta.php` (menu Kartu biodata): per satuan atur judul 3 baris, motto, alamat kantor, logo kiri/kanan, foto latar, dan saklar baris yang tampil, dengan pratinjau. Unggahan disimpan di `satpolpp/uploads/kta/`; berkas lama dihapus saat diganti.
+- Data per anggota tetap diubah di Data personel. Kolom baru `status_nikah` dibuat otomatis (ALTER aman, tanpa impor SQL) dan ada di formulir anggota.
+- Editor bagan: tiap kotak pejabat punya pilihan "Anggota untuk kartu biodata" (field `orang`, divalidasi `unit:id`). Bila kosong, kartu dicocokkan dari nama.
+- Alamat di kartu adalah alamat KANTOR (setting per satuan), bukan alamat rumah anggota. Alamat rumah, telepon pribadi, agama tidak pernah dikirim ke publik.
+- Diuji: dua tema pada 900px dan 360px, klik asli dari bagan, simpan pengaturan beserta unggah logo, saklar baris, status pernikahan tersimpan, field `orang` valid dan injeksi ditolak.
+- Belum: kartu Satpol PP asli belum diuji dengan data MySQL nyata (uji memakai SQLite Damkar). Nama "Drs. Toto Prihatno" di bagan bawaan perlu dipastikan masih benar.

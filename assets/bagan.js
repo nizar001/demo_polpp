@@ -88,31 +88,7 @@
     return div;
   }
 
-  /* Kartu biodata: satu dialog dipakai bersama. Semua teks lewat textContent. */
-  var dlg;
-  function bukaBio(b) {
-    if (!dlg) {
-      dlg = document.createElement('dialog'); dlg.className = 'bio-dlg'; dlg.setAttribute('aria-label', 'Kartu biodata');
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-      document.body.appendChild(dlg);
-    }
-    dlg.textContent = '';
-    var x = el('button', 'bio-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Tutup'); x.addEventListener('click', function () { dlg.close(); });
-    var head = el('div', 'bio-h'), ph;
-    if (b.foto) { ph = el('img', 'bio-ph'); ph.src = b.foto; ph.alt = 'Foto ' + b.nama; ph.width = 96; ph.height = 96; }
-    else { ph = el('div', 'bio-ph bio-ini', b.nama.replace(/\b(Drs?|Ir|H|Hj)\.?\s/g, '').split(/[\s.,]+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase()); ph.setAttribute('aria-hidden', 'true'); }
-    var who = el('div', 'bio-who'); who.appendChild(el('small', '', b.unit)); who.appendChild(el('h3', '', b.nama)); who.appendChild(el('p', '', b.jabatan));
-    head.appendChild(ph); head.appendChild(who);
-    dlg.appendChild(x); dlg.appendChild(head);
-    if (b.baris && b.baris.length) {
-      var dl = el('dl', 'bio-dl');
-      b.baris.forEach(function (r) { var w = el('div'); w.appendChild(el('dt', '', r[0])); w.appendChild(el('dd', '', r[1])); dl.appendChild(w); });
-      dlg.appendChild(dl);
-    }
-    if (b.tentang) { dlg.appendChild(el('h4', 'bio-t', 'Tentang')); dlg.appendChild(el('p', 'bio-p', b.tentang)); }
-    if (!(b.baris && b.baris.length) && !b.tentang) dlg.appendChild(el('p', 'bio-p', 'Biodata lengkap belum diisi oleh admin.'));
-    dlg.showModal(); x.focus();
-  }
+  function bukaBio(b) { if (window.KTA) window.KTA.open(b); }
 
   /* Gambar semua garis ke dalam svg. opts.edit menambah jalur sentuh dan pegangan belokan. */
   function edges(svg, d, opts) {

@@ -32,6 +32,7 @@ $data = bagan_data();
 $boot = json_encode([
     'data' => $data,
     'def' => bagan_default(),
+    'orang' => array_map(static fn($o) => ['v' => $o['unit'] . ':' . $o['id'], 't' => $o['nama'] . ' (' . ($o['unit'] === 'damkar' ? 'Damkar' : 'Satpol PP') . ')'], bagan_orang_lengkap()),
     'csrf' => p_csrf(),
     'simpan' => purl('admin/struktur.php'),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
