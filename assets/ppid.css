@@ -1,0 +1,49 @@
+/* Halaman PPID: lemari arsip. Biru dinas, garis emas, kartu berbentuk map berkas. */
+.pp-hero{background:#0c2347;color:#fff;padding:132px 0 40px;border-bottom:4px solid #e8b53c}
+.pp-hero.pp-besar{padding:150px 0 36px}
+.pp-hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;max-width:18em;color:#fff;text-wrap:balance}
+.pp-hero p{margin:0;color:#c9d6ee}
+.pp-cari{display:flex;gap:8px;max-width:660px;margin-top:26px;background:#fff;padding:7px;border-radius:16px}
+.pp-cari input{flex:1;min-width:0;border:0;background:none;font:inherit;padding:10px 12px;color:#1d1d1f}
+.pp-cari button,.pp-tombol{display:inline-block;border:0;cursor:pointer;background:#1456d9;color:#fff;font:700 15px/1 inherit;padding:14px 24px;border-radius:11px;text-decoration:none;transition:transform .5s var(--pegas,cubic-bezier(.34,1.56,.64,1))}
+.pp-cari button:hover,.pp-tombol:hover{transform:translateY(-2px);color:#fff}
+.pp-angka{display:flex;flex-wrap:wrap;gap:12px 56px;margin:34px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.pp-angka div{display:flex;flex-direction:column-reverse}
+.pp-angka dt{color:#c9d6ee;font-size:14px}.pp-angka dd{margin:0;font-size:2.1rem;font-weight:800;color:#ffd978;font-variant-numeric:tabular-nums}
+.pp-nav{background:#fff;border-bottom:1px solid #e1e7f0}
+.pp-nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.pp-nav a{padding:15px 14px;white-space:nowrap;font-weight:600;font-size:14.5px;color:#4a5570;text-decoration:none;border-bottom:3px solid transparent}
+.pp-nav a[aria-current]{color:#0c2347;border-bottom-color:#1456d9}
+.pp-isi{background:#f4f6fa;padding:48px 0 72px;color:#1d1d1f}
+.pp-isi section{margin-bottom:52px}.pp-isi h2{font-size:1.4rem;margin:0 0 18px;color:#0c2347}
+.pp-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:12px}
+.pp-map a{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #dbe2ee;border-radius:0 14px 14px 14px;padding:20px;text-decoration:none;color:inherit;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.pp-map a::before{content:"";position:absolute;left:-1px;bottom:100%;width:46%;height:12px;background:#e8b53c;border-radius:10px 10px 0 0}
+.pp-map a:hover,.pp-map a:focus-visible{transform:translateY(-6px);box-shadow:0 16px 30px rgba(12,35,71,.13)}
+.pp-map h3{margin:0 0 6px;font-size:1.05rem;color:#0c2347}.pp-map p{margin:0 0 18px;font-size:14px;color:#566178;line-height:1.55}.pp-map strong{margin-top:auto;font-size:14px;color:#1456d9}
+.pp-tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.dok-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dbe2ee;border-radius:14px}
+.dok-list li+li{border-top:1px solid #e8edf5}
+.dok-list a{display:block;padding:14px 18px;text-decoration:none;color:#1d1d1f}
+.dok-list a:hover{background:#f7f9fd}.dok-list b{display:block;line-height:1.4;overflow-wrap:anywhere}.dok-list span{font-size:13px;color:#66718a}
+.dok-kosong{margin:0;color:#66718a}
+.pp-minta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:#0c2347;color:#fff;border-radius:18px;padding:28px 32px}
+.pp-isi section.pp-minta{margin-bottom:0}.pp-minta h2{color:#fff;margin-bottom:4px}.pp-minta p{margin:0;color:#c9d6ee}
+.pp-kartu{background:#fff;border:1px solid #dbe2ee;border-radius:18px;padding:28px;line-height:1.7}.pp-kartu h2{margin-bottom:8px}
+.pp-meta{font-size:14px;color:#66718a}
+.pp-saring{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pp-saring a,.pp-hal a{padding:8px 15px;border-radius:999px;border:1px solid #cfd8e8;background:#fff;color:#33405c;text-decoration:none;font-size:14px;font-weight:600}
+.pp-saring a[aria-current],.pp-hal a[aria-current]{background:#0c2347;border-color:#0c2347;color:#fff}
+.pp-hal{display:flex;gap:6px;margin-top:20px}
+.pp-atur{background:#fff;border:1px solid #dbe2ee;border-radius:14px;padding:18px 18px 18px 36px;line-height:2;margin:0 0 24px}
+.pp-dua{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.pp-langkah{list-style:none;counter-reset:l;margin:0;padding:0}
+.pp-langkah li{counter-increment:l;position:relative;padding:0 0 24px 54px}
+.pp-langkah li::before{content:counter(l);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#0c2347;color:#fff;display:grid;place-items:center;font-weight:800}
+.pp-langkah li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:#cfd8e8}
+.pp-langkah h3{margin:5px 0 4px;font-size:1.05rem}.pp-langkah p{margin:0;color:#566178}
+.faq{background:#fff;border:1px solid #dbe2ee;border-radius:12px;padding:4px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0}.faq p{margin:0 0 16px;line-height:1.7}
+@media(max-width:900px){.pp-map{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.pp-tiga,.pp-dua{grid-template-columns:1fr}}
+@media(max-width:560px){.pp-map{grid-template-columns:1fr}.pp-angka{gap:10px 28px}.pp-angka dd{font-size:1.6rem}.pp-minta{padding:22px}}
+@media(prefers-reduced-motion:reduce){.pp-map a,.pp-tombol,.pp-cari button{transition:none}}

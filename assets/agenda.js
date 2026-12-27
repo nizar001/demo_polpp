@@ -7,6 +7,12 @@
   var list = document.getElementById('agList');
   var title = document.getElementById('agTitle');
   var dataEl = document.getElementById('agData');
+  var holEl = document.getElementById('agHolData');
+  var holList = document.getElementById('agHolList');
+  var holAllEl = document.getElementById('agHolAll');
+  var holAll = {};
+  try { holAll = JSON.parse((holAllEl && holAllEl.textContent) || '{}'); } catch (e) { holAll = {}; }
+  var cache = {};
   if (!root || !grid || !monthLabel || !list || !title) return;
 
   var endpoint = root.dataset.endpoint || '';
@@ -18,7 +24,28 @@
   var weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
   var units = { sp: true, dk: true, lm: true, gb: true };
 
+  var hol = [];
+  var holLabel = { libur: 'Libur nasional', cuti: 'Cuti bersama', ingat: 'Hari peringatan' };
   try { data = JSON.parse((dataEl && dataEl.textContent) || '[]'); } catch (e) { data = []; }
+  try { hol = JSON.parse((holEl && holEl.textContent) || '[]'); } catch (e) { hol = []; }
+
+  function holForDate(value) {
+    return hol.filter(function (item) { return item.t === value; });
+  }
+  function holClass(items) {
+    var kinds = items.map(function (i) { return i.k; });
+    if (kinds.indexOf('libur') > -1) return 'hol-libur';
+    if (kinds.indexOf('cuti') > -1) return 'hol-cuti';
+    return kinds.length ? 'hol-ingat' : '';
+  }
+  function renderHolList() {
+    if (!holList) return;
+    if (!hol.length) { holList.innerHTML = '<li class="ag-none">Tidak ada hari libur atau peringatan bulan ini.</li>'; return; }
+    holList.innerHTML = hol.map(function (item) {
+      var p = item.t.split('-').map(Number);
+      return '<li class="k-' + escapeHtml(item.k) + '"><time>' + p[2] + ' ' + monthNames[p[1] - 1].slice(0, 3) + '</time><span>' + escapeHtml(item.n) + '</span></li>';
+    }).join('');
+  }
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
@@ -53,11 +80,14 @@
   }
 
   function renderList(items, selectedDate) {
+    var holHtml = selectedDate ? holForDate(selectedDate).map(function (h) {
+      return '<li class="ag-holrow k-' + escapeHtml(h.k) + '"><time>' + (holLabel[h.k] || '') + '</time><b>' + escapeHtml(h.n) + '</b></li>';
+    }).join('') : '';
     if (!items.length) {
-      list.innerHTML = '<li class="ag-none">' + (selectedDate ? 'Tidak ada agenda pada tanggal ini.' : 'Belum ada agenda pada bulan ini.') + '</li>';
+      list.innerHTML = holHtml + '<li class="ag-none">' + (selectedDate ? 'Tidak ada agenda pada tanggal ini.' : 'Belum ada agenda pada bulan ini.') + '</li>';
       return;
     }
-    list.innerHTML = items.map(function (item) {
+    list.innerHTML = holHtml + items.map(function (item) {
       var unit = units[item.u] ? item.u : 'gb';
       var time = selectedDate ? (item.j || 'Sepanjang hari') : (item.tl + (item.j ? ', ' + item.j : ''));
       return '<li class="u-' + unit + '"><time>' + escapeHtml(time) + '</time><b>' + escapeHtml(item.n) + '</b>' +
@@ -83,6 +113,8 @@
 
   function renderCalendar(payload) {
     data = Array.isArray(payload.agendas) ? payload.agendas : [];
+    hol = holAll[payload.month] || (Array.isArray(payload.libur) ? payload.libur : []);
+    cache[payload.month] = payload;
     var byDate = {};
     data.forEach(function (item) {
       if (!byDate[item.t]) byDate[item.t] = [];
@@ -100,11 +132,14 @@
       if (items.length) classes.push('has');
       if (date === payload.today) classes.push('today');
       if (weekday === 0) classes.push('sun');
+      var holItems = holForDate(date);
+      if (holItems.length) classes.push(holClass(holItems));
+      var holNames = holItems.map(function (h) { return h.n; }).join('; ');
       var dots = items.slice(0, 3).map(function (item) {
         return '<i class="u-' + (units[item.u] ? item.u : 'gb') + '"></i>';
       }).join('');
-      var label = formatDate(date) + (items.length ? ', ' + items.length + ' agenda' : ', tidak ada agenda');
-      html += '<button type="button" class="' + classes.join(' ') + '" data-date="' + date + '" aria-pressed="false" aria-label="' + escapeHtml(label) + '"><span>' + day + '</span>' + (dots ? '<em>' + dots + '</em>' : '') + '</button>';
+      var label = formatDate(date) + (holNames ? ', ' + holNames : '') + (items.length ? ', ' + items.length + ' agenda' : ', tidak ada agenda');
+      html += '<button type="button" class="' + classes.join(' ') + '" data-date="' + date + '" aria-pressed="false"' + (holNames ? ' title="' + escapeHtml(holNames) + '"' : '') + ' aria-label="' + escapeHtml(label) + '"><span>' + day + '</span>' + (dots ? '<em>' + dots + '</em>' : '') + '</button>';
     }
 
     grid.innerHTML = html;
@@ -118,6 +153,7 @@
       if (step) a.href = monthUrl(shiftMonth(month, step));
     });
     renderList(data.slice(0, 6), false);
+    renderHolList();
   }
 
   /* Kalender dihitung di browser bila server tidak menjawab: grid tetap pindah tanpa muat ulang halaman. */
@@ -137,6 +173,12 @@
     if (!value || !endpoint) return Promise.resolve(false);
 
     var thisRequest = ++requestId;
+    /* Tampilkan bulan baru seketika (libur sudah tertanam di halaman); agenda menyusul dari server. */
+    var lokal = localPayload(value);
+    if (cache[value]) lokal.agendas = cache[value].agendas;
+    renderCalendar(lokal);
+    if (options.updateHistory) window.history.pushState({ agendaMonth: value }, '', monthUrl(value));
+    options.updateHistory = false;
     root.classList.add('is-loading');
     grid.setAttribute('aria-busy', 'true');
 
@@ -156,14 +198,12 @@
         if (thisRequest !== requestId) return false;
         if (!payload || payload.success !== true || payload.month !== value) throw new Error('Respons kalender tidak valid.');
         renderCalendar(payload);
-        if (options.updateHistory) window.history.pushState({ agendaMonth: value }, '', monthUrl(value));
         return true;
       })
       .catch(function () {
                 if (thisRequest !== requestId) return false;
-        renderCalendar(localPayload(value));
-        list.innerHTML = '<li class="ag-none">Agenda bulan ini belum dapat dimuat dari server. Coba pindah bulan lagi sebentar lagi.</li>';
-        if (options.updateHistory) window.history.pushState({ agendaMonth: value }, '', monthUrl(value));
+        renderCalendar(lokal);
+        list.innerHTML = '<li class="ag-none">Agenda bulan ini belum dapat dimuat dari server. Hari libur tetap tampil. Coba pindah bulan lagi sebentar lagi.</li>';
         return true;
       })
       .then(function (ok) {

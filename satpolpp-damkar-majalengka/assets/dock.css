@@ -1,0 +1,15 @@
+/* Dock bawah: Lapor Kejadian + Masuk Staf (dipakai portal, /satpolpp, /damkar) */
+.dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:flex;gap:6px;padding:6px;border-radius:99px;
+ background:rgba(9,18,38,.8);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 18px 50px rgba(0,0,0,.35);font:600 14px/1 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;animation:dockIn .7s cubic-bezier(.22,.7,.2,1) .4s both}
+.dock a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;color:#fff;text-decoration:none!important;white-space:nowrap;
+ transition:background .2s,color .2s,transform .2s}
+.dock a:active{transform:scale(.96)}
+.dock .dk-lapor{background:#d12b20;color:#fff}.dock .dk-lapor:hover{background:#ef4538}
+.dock .dk-staf{background:rgba(255,255,255,.09);color:#f5c94f}.dock .dk-staf:hover{background:#e0ab26;color:#241a00}
+@keyframes dockIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* tombol telepon darurat mobile milik Damkar naik di atas dock */
+.float-call{bottom:84px!important}
+@media(max-width:600px){.dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:stretch}.dock a{flex:1;justify-content:center;padding:13px 8px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.dock{animation:none}}
+@media print{.dock{display:none!important}}

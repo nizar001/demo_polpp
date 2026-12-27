@@ -48,15 +48,15 @@ function linmas_lines_value(array $lines): string { return implode("\n", $lines)
 <meta name="robots" content="noindex,nofollow"><title>Profil Linmas · Administrator Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6">
+<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9">
 </head><body class="portal-admin">
-<?php require_once __DIR__ . '/_nav.php'; adm_topbar($admin ?? null, 'beranda'); ?>
+<?php require_once __DIR__ . '/_nav.php'; adm_topbar($admin ?? null, 'linmas'); ?>
 <main class="admin-main narrow-admin"><section class="admin-welcome"><div><span class="eyebrow">Pengelolaan Aslinmas / Linmas</span><h1>Profil Aslinmas.</h1><p>Perbarui informasi yang ditampilkan pada halaman profil dan kartu satuan di website utama.</p></div><a class="visit-site" href="<?= e(purl('profil.php#linmas')) ?>" target="_blank" rel="noopener">Lihat profil <span>↗</span></a></section>
 <?php foreach ($errors as $err): ?><div class="admin-alert error"><?= e($err) ?></div><?php endforeach; ?>
 <?php if ($lokal): ?><div class="admin-alert"><b>MySQL Satpol PP belum terhubung.</b> Perubahan disimpan di penyimpanan lokal website dan tetap tampil di halaman publik.<?php if (unit_last_error('satpolpp') !== ''): ?> <small>Sebab: <?= e(unit_last_error('satpolpp')) ?></small><?php endif; ?></div><?php endif; ?>
 <form class="linmas-editor" method="post" action="<?= e(purl('admin/linmas.php')) ?>">
   <?= p_csrf_field() ?>
-  <div class="editor-title"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="Logo Linmas"><div><h2>Informasi publik Aslinmas / Linmas</h2><p>Gunakan informasi resmi yang sudah disetujui instansi.</p></div></div>
+  <div class="editor-title"><img src="<?= e(purl('assets/img/logo-satlinmas.png')) ?>" alt="Logo Linmas"><div><h2>Informasi publik Aslinmas / Linmas</h2><p>Gunakan informasi resmi yang sudah disetujui instansi.</p></div></div>
   <label for="nama">Nama satuan</label><input id="nama" name="nama" maxlength="140" required value="<?= e($lm['nama']) ?>">
   <label for="subjudul">Keterangan singkat</label><input id="subjudul" name="subjudul" maxlength="180" value="<?= e($lm['subjudul']) ?>">
   <label for="deskripsi">Deskripsi</label><textarea id="deskripsi" name="deskripsi" rows="4" maxlength="900"><?= e($lm['deskripsi']) ?></textarea>

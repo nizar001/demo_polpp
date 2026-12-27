@@ -9,6 +9,15 @@ $message = '';
 $pdo = portal_settings_pdo();
 $lokal = !unit_pdo('satpolpp') && $pdo;
 
+/** Peran dan status akun target, atau null bila tidak ada. */
+$infoAkun = static function (PDO $pdo, int $id): ?array {
+    $st = $pdo->prepare('SELECT peran,aktif FROM portal_admin_accounts WHERE id=?');
+    $st->execute([$id]);
+    $r = $st->fetch(PDO::FETCH_ASSOC);
+    return is_array($r) ? $r : null;
+};
+$pesanSuper = 'Hanya Super Admin yang boleh mengelola akun Super Admin.';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!p_csrf_ok()) {
         $errors[] = 'Sesi formulir berakhir. Muat ulang halaman dan coba kembali.';
@@ -23,7 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $password = (string)($_POST['password'] ?? '');
                 if ($nama === '' || $username === '' || $password === '') throw new RuntimeException('Nama, username, dan kata sandi wajib diisi.');
                 if (mb_strlen($password) < 10) throw new RuntimeException('Kata sandi baru minimal 10 karakter.');
-                $peran = isset(ADM_PERAN[p_in('peran')]) ? p_in('peran') : 'editor';
+                if (p_in('peran') === 'super' && !adm_akun_boleh_kelola('super')) throw new RuntimeException($pesanSuper);
+                $peran = isset(ADM_PERAN[p_in('peran')]) ? p_in('peran') : 'admin';
                 $norm = mb_strtolower($username);
                 $check = $pdo->prepare('SELECT id FROM portal_admin_accounts WHERE username_norm=? LIMIT 1');
                 $check->execute([$norm]);
@@ -38,6 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $username = mb_substr(p_in('username'), 0, 80);
                 $password = (string)($_POST['password'] ?? '');
                 if ($id < 1 || $nama === '' || $username === '') throw new RuntimeException('Nama dan username tidak boleh kosong.');
+                $target = $infoAkun($pdo, $id);
+                if (!$target) throw new RuntimeException('Akun tidak ditemukan.');
+                if (!adm_akun_boleh_kelola((string)$target['peran'])) throw new RuntimeException($pesanSuper);
                 $norm = mb_strtolower($username);
                 $check = $pdo->prepare('SELECT id FROM portal_admin_accounts WHERE username_norm=? AND id<>? LIMIT 1');
                 $check->execute([$norm, $id]);
@@ -45,10 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $fields = ['nama' => $nama, 'username' => $username, 'username_norm' => $norm];
                 if (isset(ADM_PERAN[p_in('peran')])) {
                     $peranBaru = p_in('peran');
-                    $lama = $pdo->prepare('SELECT peran FROM portal_admin_accounts WHERE id=?'); $lama->execute([$id]);
-                    if ((string)$lama->fetchColumn() === 'super' && $peranBaru !== 'super') {
-                        $sup = (int)$pdo->query("SELECT COUNT(*) FROM portal_admin_accounts WHERE aktif=1 AND peran='super'")->fetchColumn();
-                        if ($sup <= 1) throw new RuntimeException('Harus tetap ada satu Super Admin aktif.');
+                    if ($peranBaru === 'super' && !adm_akun_boleh_kelola('super')) throw new RuntimeException($pesanSuper);
+                    if ((string)$target['peran'] === 'super' && $peranBaru !== 'super' && adm_super_aktif_lain($pdo, $id) === 0) {
+                        throw new RuntimeException('Harus tetap ada satu Super Admin aktif.');
                     }
                     $fields['peran'] = $peranBaru;
                 }
@@ -68,8 +80,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($action === 'toggle') {
                 $id = (int)p_in('id');
                 $active = (int)p_in('aktif') === 1 ? 1 : 0;
-                if ($id < 1) throw new RuntimeException('Akun tidak ditemukan.');
+                $target = $id > 0 ? $infoAkun($pdo, $id) : null;
+                if (!$target) throw new RuntimeException('Akun tidak ditemukan.');
+                if (!adm_akun_boleh_kelola((string)$target['peran'])) throw new RuntimeException($pesanSuper);
                 if ($id === $currentPortalId && !$active) throw new RuntimeException('Akun yang sedang digunakan tidak dapat dinonaktifkan.');
+                if (!$active && (string)$target['peran'] === 'super' && (int)$target['aktif'] === 1 && adm_super_aktif_lain($pdo, $id) === 0) {
+                    throw new RuntimeException('Harus tetap ada satu Super Admin aktif.');
+                }
                 if (!$active) {
                     $count = (int)$pdo->query('SELECT COUNT(*) FROM portal_admin_accounts WHERE aktif=1')->fetchColumn();
                     if ($count <= 1) throw new RuntimeException('Minimal harus ada satu akun administrator aktif.');
@@ -79,6 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($action === 'delete') {
                 $id = (int)p_in('id');
                 if ($id < 1 || $id === $currentPortalId) throw new RuntimeException('Akun yang sedang digunakan tidak dapat dihapus.');
+                $target = $infoAkun($pdo, $id);
+                if (!$target) throw new RuntimeException('Akun tidak ditemukan.');
+                if (!adm_akun_boleh_kelola((string)$target['peran'])) throw new RuntimeException($pesanSuper);
+                if ((string)$target['peran'] === 'super' && (int)$target['aktif'] === 1 && adm_super_aktif_lain($pdo, $id) === 0) {
+                    throw new RuntimeException('Harus tetap ada satu Super Admin aktif.');
+                }
                 $count = (int)$pdo->query('SELECT COUNT(*) FROM portal_admin_accounts WHERE aktif=1')->fetchColumn();
                 $target = $pdo->prepare('SELECT aktif FROM portal_admin_accounts WHERE id=?');
                 $target->execute([$id]);
@@ -101,7 +124,7 @@ $accounts = portal_admin_accounts_all();
 <title>Akun Administrator · Majalengka</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6">
+<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9">
 </head><body class="portal-admin">
 <?php require_once __DIR__ . '/_nav.php'; adm_topbar($admin ?? null, 'akun'); ?>
 <main class="admin-main narrow-admin">
@@ -116,7 +139,7 @@ $accounts = portal_admin_accounts_all();
     <form method="post" class="account-create">
       <?= p_csrf_field() ?><input type="hidden" name="action" value="create">
       <div class="account-grid"><div><label>Nama pengelola</label><input name="nama" required maxlength="120" placeholder="Nama lengkap"></div><div><label>Username</label><input name="username" required maxlength="80" placeholder="Contoh: nama pengguna"></div><div><label>Kata sandi</label><input type="password" name="password" required minlength="10" autocomplete="new-password" placeholder="Minimal 10 karakter"></div></div>
-      <div style="margin:10px 0"><label>Peran</label><select name="peran"><?php foreach (ADM_PERAN as $k => $n): ?><option value="<?= e($k) ?>"<?= ('editor') === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select><small style="display:block;color:#6e6e73">Super Admin: semua menu. Admin: konten dan pengaturan. Editor: berita, agenda, galeri, pos.</small></div>
+      <div style="margin:10px 0"><label>Peran</label><select name="peran"><?php foreach (adm_peran_pilihan() as $k => $n): ?><option value="<?= e($k) ?>"<?= $k === 'admin' ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select><small style="display:block;color:#6e6e73">Super Admin: semua menu dan persetujuan login admin. Admin: semua menu kecuali persetujuan login, dan tidak bisa mengelola akun Super Admin.</small></div>
       <button class="primary-submit" type="submit">Tambah akun <span>＋</span></button>
     </form>
   </section>
@@ -124,15 +147,18 @@ $accounts = portal_admin_accounts_all();
     <div class="section-heading"><div><span class="eyebrow">Akses aktif &amp; nonaktif</span><h2>Daftar akun administrator</h2></div><span class="account-count"><?= count($accounts) ?> akun</span></div>
     <?php if (!$accounts): ?><div class="account-empty">Belum ada akun yang dapat ditampilkan.</div><?php else: ?>
     <div class="account-list">
-      <?php foreach ($accounts as $a): $self = $currentPortalId > 0 && (int)$a['id'] === $currentPortalId; ?>
+      <?php foreach ($accounts as $a): $self = $currentPortalId > 0 && (int)$a['id'] === $currentPortalId;
+        $peranAkun = isset(ADM_PERAN[(string)($a['peran'] ?? '')]) ? (string)$a['peran'] : 'admin';
+        $bolehKelola = adm_akun_boleh_kelola($peranAkun); ?>
       <article class="account-row">
-        <div class="account-person"><span class="account-avatar"><?= e(mb_strtoupper(mb_substr((string)$a['nama'],0,1))) ?></span><div><b><?= e($a['nama']) ?><?= $self ? ' <small>(akun saat ini)</small>' : '' ?></b><span>@<?= e($a['username']) ?></span><small>Login terakhir: <?= e($a['last_login'] ?: 'Belum pernah') ?></small></div></div>
+        <div class="account-person"><span class="account-avatar"><?= e(mb_strtoupper(mb_substr((string)$a['nama'],0,1))) ?></span><div><b><?= e($a['nama']) ?><?= $self ? ' <small>(akun saat ini)</small>' : '' ?></b><span>@<?= e($a['username']) ?></span><small><?= e(ADM_PERAN[$peranAkun]) ?> · Login terakhir: <?= e($a['last_login'] ?: 'Belum pernah') ?></small></div></div>
         <span class="account-status <?= (int)$a['aktif'] ? 'active' : 'inactive' ?>"><?= (int)$a['aktif'] ? 'Aktif' : 'Nonaktif' ?></span>
+        <?php if ($bolehKelola): ?>
         <details class="account-edit"><summary>Ubah</summary><form method="post" class="account-edit-form">
           <?= p_csrf_field() ?><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>">
           <label>Nama</label><input name="nama" value="<?= e($a['nama']) ?>" required maxlength="120">
           <label>Username</label><input name="username" value="<?= e($a['username']) ?>" required maxlength="80">
-          <label>Peran</label><select name="peran"><?php foreach (ADM_PERAN as $k => $n): ?><option value="<?= e($k) ?>"<?= ((string)($a['peran'] ?? 'super')) === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select>
+          <label>Peran</label><select name="peran"><?php foreach (adm_peran_pilihan() as $k => $n): ?><option value="<?= e($k) ?>"<?= $peranAkun === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select>
           <label>Kata sandi baru <small>(kosongkan jika tidak diganti)</small></label><input type="password" name="password" minlength="10" autocomplete="new-password">
           <button class="small-action" type="submit">Simpan perubahan</button>
         </form></details>
@@ -142,6 +168,7 @@ $accounts = portal_admin_accounts_all();
           <form method="post" onsubmit="return confirm('Hapus akun administrator ini?')"><?= p_csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><button class="small-action danger" type="submit">Hapus</button></form>
           <?php endif; ?>
         </div>
+        <?php endif; ?>
       </article>
       <?php endforeach; ?>
     </div><?php endif; ?>

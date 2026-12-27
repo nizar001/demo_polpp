@@ -1,0 +1,8 @@
+/* Lapisan gerak: parallax (GSAP ScrollTrigger), smooth scroll (Lenis), mikro-interaksi (Motion).
+   Memakai properti `translate` dan `scale` terpisah supaya tidak bentrok dengan `transform` bawaan komponen. */
+[data-par]{translate:0 var(--py,0px);will-change:translate}
+.mt-press{scale:var(--ps,1)}
+html [data-motion-card][data-motion-card]{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))!important;transform-style:preserve-3d;transition:box-shadow .5s,border-color .3s,background-color .3s!important}
+.mt-progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:99999;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f5c94f,#e23b2e);pointer-events:none}
+html.lenis,html.lenis body{height:auto}
+@media (prefers-reduced-motion:reduce){[data-par]{translate:none}html [data-motion-card][data-motion-card]{transform:none}.mt-progress{display:none}}

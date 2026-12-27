@@ -1,0 +1,46 @@
+/* Tombol melayang Aksesibilitas dan Survei: pil kaca navy, ikon dalam cincin emas */
+html body button.ax-fab,html body a.sv-fab{
+  --fab-bg:#0c2347;position:fixed;left:18px;width:auto;height:54px;min-width:54px;padding:0 20px 0 7px;border:1px solid rgba(245,201,79,.55)!important;border-radius:999px;
+  display:inline-flex;flex-direction:row;align-items:center;gap:11px;color:#fff!important;font:700 13.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  background:linear-gradient(135deg,#0c2347 0%,#16407f 100%)!important;
+  box-shadow:0 14px 34px rgba(7,18,40,.38),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+html body button.ax-fab{bottom:84px;background:linear-gradient(135deg,#123c86 0%,#1f6fd6 100%)!important}
+html body a.sv-fab{bottom:20px}
+html body button.ax-fab:hover,html body a.sv-fab:hover{transform:translateY(-3px);border-color:#f5c94f!important;box-shadow:0 20px 40px rgba(7,18,40,.45),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body button.ax-fab:active,html body a.sv-fab:active{transform:scale(.97)}
+html body button.ax-fab:focus-visible,html body a.sv-fab:focus-visible{outline:3px solid #f5c94f;outline-offset:3px}
+.ax-fab .ax-fab-ic,.sv-fab .sv-fab-ic{flex:none;box-sizing:content-box;width:26px;height:26px;padding:9px;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(245,201,79,.6)}
+.sv-fab .sv-fab-ic{width:22px;height:22px;padding:10px}
+.ax-fab-tx,.sv-fab>span{white-space:nowrap;font-size:13.5px;font-weight:700}
+html body button.ax-fab.aktif::after{top:3px;right:3px;width:12px;height:12px;border:2px solid #0c2347;background:#f5c94f}
+@media(max-width:680px){
+  html body button.ax-fab,html body a.sv-fab{left:12px;height:48px;min-width:48px;width:48px;padding:0;justify-content:center;gap:0}
+  html body button.ax-fab{bottom:74px}html body a.sv-fab{bottom:14px}
+  .ax-fab-tx,.sv-fab>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ax-fab .ax-fab-ic,.sv-fab .sv-fab-ic{width:24px;height:24px;padding:11px;background:transparent}
+}
+@media(prefers-reduced-motion:reduce){html body button.ax-fab,html body a.sv-fab{transition:none}}
+@media print{.ax-fab,.sv-fab{display:none!important}}
+.ax-cepat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ax-cepat>*{display:flex;flex-direction:column;gap:2px;text-align:left;min-height:66px;justify-content:center;padding:10px 12px;border:1px solid #d5ddeb;border-radius:14px;background:#fff;color:#0c2347;font:inherit;text-decoration:none;cursor:pointer;transition:transform .5s var(--pegas),border-radius .4s}
+.ax-cepat>*:active{transform:scale(.95)}
+.ax-cepat b{font-size:14px}.ax-cepat span{font-size:12px;color:#5d6684}
+.ax-cepat .dk{background:#d12b20;border-color:#d12b20;color:#fff}.ax-cepat .dk span{color:#fff}
+.ax-cepat [aria-pressed=true]{background:#e6f0ff;border-color:#0a58c4}
+.ax-cepat .sibuk{border-radius:33px;pointer-events:none;animation:denyut .9s ease-in-out infinite alternate}
+@keyframes denyut{to{opacity:.55}}
+.ax-cari{display:block;margin-top:12px;font-weight:700;font-size:14px}
+.ax-cari input{display:block;width:100%;margin-top:6px;padding:11px 14px;border:1px solid #d5ddeb;border-radius:12px;font:inherit}
+.ax-hasil{list-style:none;padding:0;margin:8px 0 0}
+.ax-hasil li a{display:block;padding:10px 4px;border-bottom:1px solid #e5eaf1;color:#0a58c4}
+@keyframes denyut{to{opacity:.55}}
+#axPanel .ax-cepat #axReadPage{background:#fff;color:#0c2347;border:1px solid #d5ddeb}
+/* header ponsel: nama tidak menimpa logo */
+@media(max-width:560px){
+  .hd-brand{min-width:0;flex:1;gap:8px}
+  .hd-brand .hd-logos{flex:none;display:flex}
+  .hd-brand .hd-logos img{width:26px;height:26px;flex:none}
+  .hd-brand .hd-name{min-width:0;overflow:hidden}
+  .hd-brand .hd-name b{font-size:11.5px;line-height:1.25;white-space:normal}
+}

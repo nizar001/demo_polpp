@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/portal/bootstrap.php';
 require __DIR__ . '/portal/layout.php';
+require_once __DIR__ . '/portal/libur.php';
 
 $d = p_data(); $sp = $d['sp']; $dk = $d['dk']; $lm = $d['linmas'];
 $tupoksi = array_slice(p_lines($sp['tupoksi'] ?? ''), 0, 3);
@@ -14,6 +15,9 @@ $t0 = strtotime((preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $blnIn) ? $blnIn : date
 $agBulan = agenda_antara(date('Y-m-01', $t0), date('Y-m-t', $t0));
 $agHari = [];
 foreach ($agBulan as $a) $agHari[$a['tanggal']][] = $a;
+$agYm = date('Y-m', $t0);
+$libHari = libur_per_hari($agYm);
+$libBulan = libur_bulan($agYm);
 $agNext = array_slice(agenda_antara(date('Y-m-d'), date('Y-m-d', strtotime('+90 days'))), 0, 4);
 $agUnitCls = ['satpolpp' => 'sp', 'damkar' => 'dk', 'satlinmas' => 'lm', 'gabungan' => 'gb'];
 $pemda = $sp['pemda'] ?? ($dk['pemda'] ?? 'PEMERINTAH KABUPATEN MAJALENGKA');
@@ -25,14 +29,14 @@ $vweb = is_file($vdir . 'sambutan.webm');
 $hasVideo = $vmp4 || $vweb;
 $kalimat = 'Menjaga ketertiban umum, melindungi masyarakat, dan memberikan pelayanan yang cepat serta profesional.';
 
-portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'assets/agenda.css'], 'body' => 'home']);
+portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'assets/agenda.css', 'assets/baru.css'], 'js' => ['assets/baru.js'], 'body' => 'home']);
 ?>
 <!-- ============ 1. HERO ============ -->
 <section class="hero3" id="beranda" aria-label="Beranda">
   <div class="hb" aria-hidden="true"></div>
   <div class="hc">
     <div class="hero-foto">
-    <h1 class="ttl"><span class="plate"><span class="tl">Satpol PP &amp; Damkar</span><span class="tl">Kabupaten Majalengka</span></span></h1>
+    <h1 class="ttl"><span class="plate"><span class="tl">Satuan Polisi Pamong Praja <br> &amp; <br>Pemadam Kebakaran</span><span class="tl">KABUPATEN MAJALENGKA</span></span></h1>
     <p class="lead"><?= e($kalimat) ?></p>
     <div class="cta">
       <a class="mulai" href="#layanan">Lihat layanan</a>
@@ -76,7 +80,7 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
       </div>
     </article>
     <article class="u2 lm spot" data-motion-card>
-      <div class="u2-h"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="Logo Satlinmas" width="72" height="72"><div><h3>Satlinmas</h3><small>Perlindungan masyarakat (Linmas)</small></div></div>
+      <div class="u2-h"><img src="<?= e(purl('assets/img/logo-satlinmas.png')) ?>" alt="Logo Satlinmas" width="72" height="72"><div><h3>Satlinmas</h3><small>Perlindungan masyarakat (Linmas)</small></div></div>
       <p class="u2-desc"><?= e($lm['deskripsi']) ?></p>
       <ul><?php foreach ($linmasTugas as $t): ?><li><span><?= e($t) ?></span></li><?php endforeach; ?></ul>
       <div class="u2-m"><div><b><?= number_format($lm['personel'], 0, ',', '.') ?></b><span>Personel aktif</span></div><div><b><?= number_format($lm['poskamling'], 0, ',', '.') ?></b><span>Pos kamling se-Majalengka</span></div></div>
@@ -119,6 +123,18 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
 </section>
 
 <!-- ============ 5. AGENDA KEGIATAN ============ -->
+<?php require_once __DIR__ . '/portal/konten.php'; $pos = konten_list('sosmed', 12); ?>
+<section class="lt sos-sec" id="konten-sosmed"><div class="wrap">
+  <h2>Konten media sosial</h2>
+  <p>Unggahan terbaru dari Satpol PP dan Damkar Majalengka.</p>
+  <?php if ($pos): ?>
+  <ul class="geser" tabindex="0" aria-label="Konten media sosial, geser ke samping">
+    <?php foreach ($pos as $s): ?><li><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener noreferrer"><img src="<?= e(p_img('satpolpp', $s['gambar'])) ?>" alt="<?= e($s['judul']) ?>" loading="lazy"><span><?= e($s['judul']) ?></span></a></li><?php endforeach; ?>
+  </ul>
+  <div class="geser-tbl"><button type="button" data-geser="-1">Sebelumnya</button><button type="button" data-geser="1">Berikutnya</button></div>
+  <?php else: ?><div class="empty">Belum ada konten. Admin dapat menambahkannya di menu Sosmed, video, dan PPID.</div><?php endif; ?>
+</div></section>
+
 <section class="lt ag-sec" id="agenda"><div class="wrap">
   <div class="sh2 left" data-r><h2>Agenda kegiatan.</h2><p>Jadwal kegiatan Satpol PP, Damkar, dan Satlinmas. Tanggal bertanda berisi agenda; pilih tanggal untuk melihat rinciannya.</p></div>
   <div class="ag" id="portalAgenda" data-endpoint="<?= e(purl('portal/agenda-ajax.php')) ?>" data-home-url="<?= e(purl('index.php')) ?>" data-current-month="<?= e(date('Y-m', $t0)) ?>">
@@ -139,13 +155,15 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
         <?php for ($i = 1; $i < (int)date('N', $t0); $i++): ?><span class="ag-blank"></span><?php endfor; ?>
         <?php for ($n = 1, $max = (int)date('t', $t0); $n <= $max; $n++):
           $tg = date('Y-m-', $t0) . str_pad((string)$n, 2, '0', STR_PAD_LEFT); $isi = $agHari[$tg] ?? [];
-          $kls = trim(($isi ? 'has ' : '') . ($tg === date('Y-m-d') ? 'today ' : '') . ((int)date('N', strtotime($tg)) === 7 ? 'sun' : '')); ?>
-          <button type="button" class="ag-d <?= $kls ?>" data-date="<?= $tg ?>" aria-pressed="false" aria-label="<?= e(p_tgl($tg) . ($isi ? ', ' . count($isi) . ' agenda' : ', tidak ada agenda')) ?>">
+          $lb = $libHari[$tg] ?? []; $lbNama = implode('; ', array_column($lb, 'n'));
+          $kls = trim(($isi ? 'has ' : '') . ($tg === date('Y-m-d') ? 'today ' : '') . ((int)date('N', strtotime($tg)) === 7 ? 'sun ' : '') . libur_kelas($lb)); ?>
+          <button type="button" class="ag-d <?= $kls ?>" data-date="<?= $tg ?>" aria-pressed="false"<?= $lbNama !== '' ? ' title="' . e($lbNama) . '"' : '' ?> aria-label="<?= e(p_tgl($tg) . ($lbNama !== '' ? ', ' . $lbNama : '') . ($isi ? ', ' . count($isi) . ' agenda' : ', tidak ada agenda')) ?>">
             <span><?= $n ?></span><?php if ($isi): ?><em><?php foreach (array_slice($isi, 0, 3) as $a): ?><i class="u-<?= $agUnitCls[$a['unit']] ?? 'gb' ?>"></i><?php endforeach; ?></em><?php endif; ?>
           </button>
         <?php endfor; ?>
       </div>
       <div class="ag-leg"><span><i class="u-sp"></i>Satpol PP</span><span><i class="u-dk"></i>Damkar</span><span><i class="u-lm"></i>Satlinmas</span><span><i class="u-gb"></i>Gabungan</span></div>
+      <div class="ag-leg ag-leg2" aria-label="Keterangan tanggal"><span><b class="k-libur">17</b>Libur nasional / Minggu</span><span><b class="k-cuti">17</b>Cuti bersama</span><span><b class="k-ingat">17</b>Hari peringatan</span></div>
     </div>
     <div class="ag-side">
       <h3 id="agTitle"><?= $agBulan ? 'Agenda bulan ini' : 'Agenda mendatang' ?></h3>
@@ -155,9 +173,16 @@ portal_header('', 'home', ['css' => ['assets/home.css', 'assets/cctv.css', 'asse
         <?php endforeach; ?>
         <?php if (!$tampil): ?><li class="ag-none">Belum ada agenda yang dijadwalkan.</li><?php endif; ?>
       </ul>
+      <div class="ag-hol"><h4>Hari libur dan peringatan</h4><ul id="agHolList" aria-live="polite">
+        <?php foreach ($libBulan as $h): ?><li class="k-<?= e($h['k']) ?>"><time><?= (int)substr($h['t'], 8, 2) ?> <?= e(mb_substr(BULAN_ID[(int)date('n', $t0)], 0, 3)) ?></time><span><?= e($h['n']) ?></span></li><?php endforeach; ?>
+        <?php if (!$libBulan): ?><li class="ag-none">Tidak ada hari libur atau peringatan bulan ini.</li><?php endif; ?>
+      </ul></div>
       <a class="ag-survey" href="<?= e(purl('survei.php')) ?>"><b>Bagaimana pelayanan kami?</b><span>Isi survei kepuasan, hanya 1 menit.</span></a>
     </div>
   </div>
+  <?php $holSemua = []; for ($yy = (int)date('Y', $t0) - 1; $yy <= (int)date('Y', $t0) + 2; $yy++) for ($mm = 1; $mm <= 12; $mm++) { $kk = sprintf('%04d-%02d', $yy, $mm); $holSemua[$kk] = libur_bulan($kk); } ?>
+  <script type="application/json" id="agHolAll"><?= json_encode($holSemua, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+  <script type="application/json" id="agHolData"><?= json_encode(libur_bulan($agYm), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script type="application/json" id="agData"><?= json_encode(array_map(static fn($a) => ['t' => $a['tanggal'], 'j' => $a['jam'], 'n' => $a['judul'], 'l' => $a['lokasi'], 'k' => $a['keterangan'] ?? '', 'u' => $agUnitCls[$a['unit']] ?? 'gb', 'tl' => p_tgl($a['tanggal'])], $agBulan), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 </div></section>
 

@@ -15,7 +15,7 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($nama === false) throw new RuntimeException('Akun tidak ditemukan.');
         if ($do === 'setujui' || $do === 'aktifkan') { $pdo->prepare('UPDATE portal_akun SET aktif=1 WHERE id=?')->execute([$id]); portal_log('anggota-' . $do, (string)$nama); adm_pesan('success', 'Akun ' . $nama . ' aktif. Anggota sudah bisa masuk.'); }
         elseif ($do === 'nonaktifkan') { $pdo->prepare('UPDATE portal_akun SET aktif=0 WHERE id=?')->execute([$id]); portal_log('anggota-nonaktif', (string)$nama); adm_pesan('success', 'Akun ' . $nama . ' dinonaktifkan.'); }
-        elseif ($do === 'tolak') { $pdo->prepare('DELETE FROM portal_akun WHERE id=? AND aktif=0 AND last_login IS NULL')->execute([$id]); portal_log('anggota-tolak', (string)$nama); adm_pesan('success', 'Pendaftaran ' . $nama . ' ditolak dan dihapus.'); }
+        elseif ($do === 'tolak') { $hapus = $pdo->prepare('DELETE FROM portal_akun WHERE id=? AND aktif=0 AND last_login IS NULL'); $hapus->execute([$id]); if ($hapus->rowCount()) { require_once __DIR__ . '/../portal/konten.php'; verif_hapus($id); } portal_log('anggota-tolak', (string)$nama); adm_pesan('success', 'Pendaftaran ' . $nama . ' ditolak dan dihapus.'); }
     } catch (RuntimeException $e) { adm_pesan('error', $e->getMessage()); }
     catch (Throwable $e) { adm_pesan('error', 'Perubahan belum tersimpan.'); }
     adm_kembali('admin/anggota.php');

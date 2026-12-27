@@ -169,7 +169,7 @@ if ($isForm) {
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071225">
 <title><?= $id ? 'Ubah berita' : 'Tulis berita' ?> · Majalengka</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6"><link rel="stylesheet" href="<?= e(purl('admin/assets/berita-editor.css')) ?>?v=1">
+<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9"><link rel="stylesheet" href="<?= e(purl('admin/assets/berita-editor.css')) ?>?v=1">
 </head><body class="portal-admin news-admin">
 <?php adm_topbar($admin, 'berita'); ?>
 <main class="admin-main news-main">
@@ -223,7 +223,7 @@ if ($pdo) {
 }
 ?><!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071225"><title>Ruang Redaksi · Majalengka</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6"><link rel="stylesheet" href="<?= e(purl('admin/assets/berita-editor.css')) ?>?v=1"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9"><link rel="stylesheet" href="<?= e(purl('admin/assets/berita-editor.css')) ?>?v=1"></head>
 <body class="portal-admin news-admin"><?php adm_topbar($admin, 'berita'); ?><main class="admin-main news-main">
   <section class="news-welcome"><div><span class="eyebrow">Pusat publikasi terpadu</span><h1>Ruang redaksi Majalengka.</h1><p>Buat, ubah, atur tanggal, simpan draf, dan terbitkan berita Satpol PP maupun Damkar dari satu halaman admin.</p></div><a class="primary-save new-article" href="<?= e(purl('admin/berita.php?aksi=baru&unit=' . $unit)) ?>">＋ Tulis berita baru</a></section>
   <?php if ($message): ?><div class="admin-alert success"><?= e($message) ?></div><?php endif; ?><?php foreach ($errors as $error): ?><div class="admin-alert error"><?= e($error) ?></div><?php endforeach; ?>

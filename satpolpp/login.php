@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../portal/keamanan.php';
 
 if (current_user()) {
     $cu = current_user();
@@ -68,7 +69,9 @@ if (is_post() && !in_array(post('do'), ['nik', 'daftar', 'batal'], true)) {
     csrf_check(); $tab = 'masuk';
     $uname = strtolower(trim(post('username')));
     if (preg_match('/^[\d\s.\-]{16,24}$/', $uname) && strlen(nik_clean($uname)) === 16) $uname = nik_clean($uname);
-    [$ok, $err] = attempt_login($uname, (string)($_POST['password'] ?? ''));
+    // Gerbang: batas laju per IP dan captcha (portal/keamanan.php). Cabang NIK dan pendaftaran tidak diubah.
+    [$gerbang, $err] = kmn_gerbang_login(); $ok = false;
+    if ($gerbang) { [$ok, $err] = attempt_login($uname, (string)($_POST['password'] ?? '')); if (!$ok) kmn_gagal_login(); }
     if ($ok) {
         log_act('Login', 'Masuk ke sistem');
         $to = (string)($_SESSION['after_login'] ?? '');
@@ -156,6 +159,7 @@ echo head_common('Masuk · ' . APP_NAME, 'app.css');
       <label class="lbl mt">Kata sandi</label>
       <div class="inp-ic"><?= icon('key', 18) ?><input class="inp" type="password" name="password" id="pw" required autocomplete="current-password">
         <button type="button" class="eye" id="pw-eye" aria-label="Tampilkan kata sandi"><?= icon('eye', 18) ?></button></div>
+      <?= kmn_widget() ?>
       <button class="btn btn-primary btn-lg block mt"><?= icon('logout', 18) ?> Masuk</button>
       <p class="muted small mt"><a href="<?= e(portal_home()) ?>admin/login.php"><b>Administrator? Masuk ke panel terpadu.</b></a><br>Belum punya akun? <a href="<?= e(url('login.php?tab=daftar')) ?>"><b>Verifikasi KTP</b></a> untuk mendaftar. Lupa kata sandi? Hubungi administrator.</p>
     </form>

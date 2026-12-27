@@ -4,7 +4,7 @@ require __DIR__ . '/auth.php';
 $admin = portal_admin_require();
 require_once __DIR__ . '/_halaman.php';
 $pdo = adm_tabel();
-$super = adm_peran() === 'super';
+$super = in_array(adm_peran(), ['super', 'admin'], true); // Super Admin dan Admin boleh hapus permanen
 
 if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!p_csrf_ok()) adm_pesan('error', 'Sesi formulir berakhir. Muat ulang halaman.');
@@ -12,7 +12,7 @@ if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int)p_in('id'); $do = p_in('do');
         if ($do === 'pulihkan') { [$ok, $msg] = adm_sampah_pulihkan($id); if ($ok) portal_log('sampah-pulih', $msg); adm_pesan($ok ? 'success' : 'error', $msg); }
         elseif ($do === 'permanen' && $super) { adm_sampah_hapus_permanen($id) ? (portal_log('sampah-permanen', '#' . $id) ?: adm_pesan('success', 'Dihapus permanen.')) : adm_pesan('error', 'Item tidak ditemukan.'); }
-        else adm_pesan('error', 'Hanya Super Admin yang boleh menghapus permanen.');
+        else adm_pesan('error', 'Anda tidak punya izin menghapus permanen.');
     }
     adm_kembali('admin/sampah.php');
 }

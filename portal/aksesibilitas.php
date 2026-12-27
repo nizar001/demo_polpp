@@ -40,7 +40,7 @@ $profiles = [
 <aside class="ax-panel" id="axPanel" role="dialog" aria-modal="true" aria-labelledby="axTitle" aria-describedby="axDescription" hidden>
  <header class="ax-head">
   <span class="ax-stripe" aria-hidden="true"></span>
-  <span class="ax-brand notranslate" translate="no" aria-hidden="true"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"></span>
+  <span class="ax-brand notranslate" translate="no" aria-hidden="true"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"><img src="<?= e(purl('assets/img/logo-satlinmas.png')) ?>" alt="" width="34" height="34" loading="lazy" decoding="async"></span>
   <div class="ax-ht"><h2 id="axTitle">Menu Aksesibilitas</h2><p id="axDescription">Atur tampilan dan bahasa website sesuai kebutuhan Anda.</p></div>
   <div class="ax-head-actions"><button type="button" class="ax-reset-icon" id="axReset" aria-label="Atur ulang semua pengaturan" title="Atur ulang"><?= $ax($icons['reset'],20) ?></button><button type="button" class="ax-x" id="axClose" aria-label="Tutup menu aksesibilitas"><?= $ax('<path d="M6 6l12 12M18 6L6 18"/>',20) ?></button></div>
  </header>
@@ -64,39 +64,24 @@ $profiles = [
   <section class="ax-section"><div class="ax-section-title"><h3>Profil aksesibilitas</h3></div>
    <div class="ax-profiles"><?php foreach ($profiles as [$key,$icon,$name,$desc]): ?><button type="button" class="ax-profile" data-profile="<?= e($key) ?>" aria-pressed="false"><span class="ax-profile-icon"><?= $ax($icons[$icon],25) ?></span><span class="ax-switch" aria-hidden="true"></span><b><?= e($name) ?></b><small><?= e($desc) ?></small></button><?php endforeach; ?></div>
   </section>
-  <section class="ax-section"><div class="ax-section-title"><h3>Penyesuaian konten</h3></div>
-   <div class="ax-font-control"><b>Ukuran huruf</b><div class="ax-size"><button type="button" data-zoom="-1" aria-label="Perkecil ukuran teks">−</button><output id="axZoom" aria-live="polite">100%</output><button type="button" data-zoom="1" aria-label="Perbesar ukuran teks">+</button></div></div>
-   <div class="ax-adjust-grid">
-    <button type="button" data-toggle="bold"><b>B</b><span>Font Weight</span></button><button type="button" data-toggle="line"><b class="ax-line-icon">A̲</b><span>Line Height</span></button><button type="button" data-toggle="spacing"><b>|A|</b><span>Letter Spacing</span></button>
-    <button type="button" data-toggle="dyslexia"><b>A✓</b><span>Readable Font</span></button><button type="button" data-toggle="align"><b>☷</b><span>Text Alignment</span></button><button type="button" data-toggle="underline"><b>T̲</b><span>Underline Links</span></button>
+  <section class="ax-section"><div class="ax-section-title"><h3>Bantuan darurat</h3></div>
+   <div class="ax-cepat">
+    <a class="dk" href="tel:<?= e(PORTAL_CALL_CENTER['damkar']['tel']) ?>"><b>Telepon Damkar</b><span><?= e(PORTAL_CALL_CENTER['damkar']['nomor']) ?></span></a>
+    <a href="tel:<?= e(PORTAL_CALL_CENTER['satpolpp']['tel']) ?>"><b>Telepon Satpol PP</b><span><?= e(PORTAL_CALL_CENTER['satpolpp']['nomor']) ?></span></a>
+    <button type="button" id="axLokasi" data-wa="<?= e(PORTAL_CALL_CENTER['damkar']['wa']) ?>"><b>Kirim lokasi saya</b><span>Ke WhatsApp Damkar</span></button>
    </div>
-   <div class="ax-extra-controls"><label for="axAlign">Perataan teks</label><select id="axAlign"><option value="default">Bawaan</option><option value="left">Rata kiri</option><option value="center">Tengah</option><option value="justify">Rata kanan-kiri</option></select></div>
+   <p class="ax-hint" id="axLokasiInfo" aria-live="polite"></p>
   </section>
-  <section class="ax-section"><div class="ax-section-title"><h3>Bantuan visual dan navigasi</h3></div>
-   <div class="ax-tools">
-    <button type="button" data-tool="focus"><?= $ax($icons['focus'],26) ?><span>Super Focus</span></button>
-    <button type="button" data-tool="pdf"><?= $ax($icons['pdf'],26) ?><span>PDF Reader</span></button>
-    <button type="button" data-tool="reader"><?= $ax($icons['sound'],26) ?><span>Screen Reader</span></button>
-    <button type="button" data-tool="guide"><?= $ax($icons['guide'],26) ?><span>Reading Guide</span></button>
-    <button type="button" data-tool="cursor"><?= $ax($icons['cursor'],26) ?><span>Big Cursor</span></button>
-    <button type="button" data-tool="structure"><?= $ax($icons['layers'],26) ?><span>Page Structure</span></button>
+  <section class="ax-section"><div class="ax-section-title"><h3>Baca dan cari</h3></div>
+   <div class="ax-cepat">
+    <button type="button" id="axMudah" aria-pressed="false"><b>Mode mudah</b><span>Huruf dan tombol besar</span></button>
+    <button type="button" id="axReadPage"><b>Bacakan halaman</b><span>Dengarkan isinya</span></button>
+    <button type="button" data-tool="reader" aria-pressed="false"><b>Ketuk untuk dibacakan</b><span>Ketuk teks mana saja</span></button>
+    <button type="button" id="axStopRead"><b>Hentikan suara</b><span>Diam</span></button>
    </div>
-   <div class="ax-structure" id="axStructure" hidden><b>Struktur halaman</b><ol id="axHeadingList"></ol></div>
-   <p class="ax-hint" id="axToolHint" aria-live="polite">Pilih alat bantu untuk mengaktifkannya.</p>
-  </section>
-  <section class="ax-section"><div class="ax-section-title"><h3>Penyesuaian warna</h3></div>
-   <div class="ax-color-grid"><?php foreach (['normal'=>'Normal','mono'=>'Monochrome','low'=>'Low Saturation','highsat'=>'High Saturation','hc'=>'High Contrast','light'=>'Light Contrast','dark'=>'Dark Contrast'] as $key=>$label): ?><button type="button" data-color="<?= e($key) ?>" aria-pressed="<?= $key==='normal'?'true':'false' ?>"><i class="ax-color-swatch ax-swatch-<?= e($key) ?>"></i><span><?= e($label) ?></span></button><?php endforeach; ?></div>
-  </section>
-  <section class="ax-section"><div class="ax-section-title"><h3>Alat tambahan</h3></div>
-   <div class="ax-additional">
-    <label><span>Reduce Motion</span><input type="checkbox" data-extra="motion"><i></i></label>
-    <label><span>Hide Images</span><input type="checkbox" data-extra="images"><i></i></label>
-    <label><span>Highlight Links</span><input type="checkbox" data-extra="links"><i></i></label>
-    <label><span>Highlight Headings</span><input type="checkbox" data-extra="headings"><i></i></label>
-    <label><span>Pause Auto Media</span><input type="checkbox" data-extra="media"><i></i></label>
-    <label><span>Keyboard Navigation</span><input type="checkbox" data-extra="keyboard"><i></i></label>
-   </div>
-   <div class="ax-read-actions"><button type="button" id="axReadPage">Bacakan halaman</button><button type="button" id="axStopRead">Hentikan suara</button></div>
+   <p class="ax-hint" id="axToolHint" aria-live="polite"></p>
+   <label class="ax-cari">Mau ke mana?<input type="search" id="axCari" placeholder="Contoh: berita, sejarah, CCTV" autocomplete="off"></label>
+   <ul class="ax-hasil" id="axHasil" aria-live="polite"></ul>
   </section>
  </div>
  <footer class="ax-foot"><span>Pengaturan tersimpan pada perangkat ini.</span><span><span class="ax-kbdlbl">Pintasan</span> <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd></span></footer>

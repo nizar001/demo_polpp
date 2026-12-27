@@ -1,0 +1,12 @@
+<?php
+// Salin berkas ini menjadi keamanan.local.php (di folder yang sama), lalu isi kunci.
+// Buat kunci di https://www.google.com/recaptcha/admin : jenis "reCAPTCHA v2", kotak "Saya bukan robot",
+// dan daftarkan domain situs ini. Kunci hanya berlaku untuk domain yang didaftarkan.
+// Kosongkan 'situs' atau 'rahasia' untuk mematikan captcha. Pembatas laju per IP tetap jalan.
+return [
+    'situs'   => '',   // Site Key (publik)
+    'rahasia' => '',   // Secret Key (RAHASIA, jangan dibagikan)
+    // Batas kegagalan login per IP, dan percobaan daftar per IP. Nilai baku di bawah ini:
+    // 'login_maks'  => 10, 'login_detik'  => 900,
+    // 'daftar_maks' => 10, 'daftar_detik' => 3600,
+];

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../portal/bootstrap.php';
 require_once __DIR__ . '/_lib.php';
+require_once __DIR__ . '/_persetujuan.php';
 
 function portal_admin_user(): ?array {
     $u = $_SESSION['portal_admin'] ?? null;
@@ -170,12 +171,14 @@ function portal_admin_attempt_login(string $username, string $password, bool $le
                     $rehash = $pdo->prepare('UPDATE portal_admin_accounts SET password=? WHERE id=?');
                     $rehash->execute([password_hash($password, PASSWORD_DEFAULT), (int)$account['id']]);
                 }
+                // Selain Super Admin, login menunggu persetujuan Super Admin lebih dulu (admin/_persetujuan.php).
+                if (adm_perlu_persetujuan($account)) return adm_minta_buat($account);
                 session_regenerate_id(true);
                 $_SESSION['portal_admin'] = [
                     'id' => (int)$account['id'], 'nama' => (string)$account['nama'],
                     'username' => (string)$account['username'], 'role' => 'admin', 'source' => 'portal',
                     'satpol_id' => 0, 'damkar_id' => 0, 'authenticated_at' => time(),
-                    'peran' => in_array((string)($account['peran'] ?? 'super'), array_keys(ADM_PERAN), true) ? (string)($account['peran'] ?? 'super') : 'editor',
+                    'peran' => (string)($account['peran'] ?? '') === 'super' ? 'super' : 'admin',
                     'wajib_ganti' => password_verify('praja wibawa123', (string)$account['password']) ? 1 : 0,
                 ];
                 $_SESSION['user'] = [

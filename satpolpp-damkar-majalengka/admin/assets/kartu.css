@@ -1,0 +1,17 @@
+/* Halaman admin Data kartu biodata: lengkapi gaya formulir (.kta-form) dan tabel daftar. */
+.kta-form select,.kta-form input[type=date]{width:100%;border:1px solid var(--k21);border-radius:12px;background:var(--k22);color:var(--k12);padding:11px 13px;font:inherit;color-scheme:dark}
+.kta-form select:focus,.kta-form input[type=date]:focus{outline:0;border-color:var(--gold)}
+.kta-form input:disabled{opacity:.65}
+.kta-form .kartu-dua{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kta-form .kartu-satuan{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--k20)}
+.kta-form .kartu-satuan .kta-ck{margin:0}
+.kartu-info{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.kartu-aksi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 24px}
+.kartu-tbl .r{text-align:right}
+.kartu-tbl td form{margin:0}
+.kartu-th{width:44px;height:44px;border-radius:12px;object-fit:cover;object-position:center top;background:var(--k161);border:1px solid var(--line);display:block}
+.kartu-th.kosong-th{display:grid;place-items:center;color:var(--k263);font-weight:800}
+.kartu-tbl .redup{color:var(--muted)}
+.lencana{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid var(--line);color:var(--k10)}
+.lencana.ok{background:var(--k264);border-color:var(--k265);color:var(--k266)}
+@media(max-width:640px){.kta-form .kartu-dua{grid-template-columns:1fr}}

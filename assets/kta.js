@@ -33,12 +33,12 @@
     c.appendChild(el('div', 'kta-rib', 'KARTU BIODATA'));
 
     var fr = el('div', 'kta-foto');
-    if (b.foto) { var im = el('img'); im.src = b.foto; im.alt = 'Foto ' + b.nama; im.decoding = 'async'; fr.appendChild(im); }
-    else { var ini = el('div', 'kta-ini', inisial(b.nama)); ini.setAttribute('aria-hidden', 'true'); fr.appendChild(ini); }
+    if (b.foto) { var im = el('img'); im.src = b.foto; im.alt = 'Foto ' + (b.nama || 'pejabat'); im.decoding = 'async'; fr.appendChild(im); }
+    else { var ini = el('div', 'kta-ini', inisial(b.nama) || '?'); ini.setAttribute('aria-hidden', 'true'); fr.appendChild(ini); }
     c.appendChild(fr);
 
     var dl = el('dl', 'kta-rows');
-    [{ k: 'nama', label: 'Nama', nilai: b.nama }].concat(b.baris || []).forEach(function (r) {
+    [{ k: 'nama', label: 'Nama', nilai: b.nama || 'Belum diisi' }].concat(b.baris || []).forEach(function (r) {
       var row = el('div', 'kta-r' + (String(r.nilai).length > 26 ? ' long' : '')), dt = el('dt'); dt.appendChild(ikon(r.k)); dt.appendChild(el('span', '', r.label));
       var dd = el('dd'); dd.appendChild(el('span', '', r.nilai)); row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
     });

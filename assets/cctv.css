@@ -24,7 +24,7 @@ body.page-cctv{--cv-bg:#0b1a33;--cv-pan:#10223f;--cv-ln:rgba(255,255,255,.1);--c
 .cv-list .off .st{background:rgba(135,146,166,.15);color:var(--cv-mut)}
 .cv-empty{padding:18px;color:var(--cv-mut);font-size:13.5px}
 .cv-sf{padding:11px 18px;border-top:1px solid var(--cv-ln);font-size:12.5px;color:var(--cv-mut)}
-.cv-back{position:absolute;z-index:500;top:14px;right:14px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:var(--cv-pan);border:1px solid var(--cv-ln);color:#fff!important;font:600 14px Inter,sans-serif;text-decoration:none!important;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:background .2s,transform .2s}
+.cv-back{position:absolute;z-index:1200;top:92px;right:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:var(--cv-pan);border:1px solid var(--cv-ln);color:#fff!important;font:600 14px Inter,sans-serif;text-decoration:none!important;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:background .2s,transform .2s}
 .cv-back:hover{background:var(--cv-ac);transform:translateX(-2px)}
 .cv-back:focus-visible{outline:3px solid #f5c94f;outline-offset:2px}
 .cv-leg{position:absolute;z-index:500;right:14px;bottom:24px;display:grid;gap:8px;padding:14px 16px;border-radius:16px;background:var(--cv-pan);border:1px solid var(--cv-ln);font-size:13px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
@@ -44,7 +44,7 @@ body.page-cctv{--cv-bg:#0b1a33;--cv-pan:#10223f;--cv-ln:rgba(255,255,255,.1);--c
 .cv-view p{height:auto;max-width:42ch;margin:0;padding:24px;text-align:center;color:var(--cv-mut);line-height:1.55}
 .cv-view p b{display:block;color:#fff;font-size:16px;margin-bottom:6px}
 .leaflet-container{background:#0b1a33;font-family:Inter,sans-serif}
-@media(max-width:700px){.cv-back{top:10px;right:auto;left:10px;height:38px;padding:0 14px 0 10px;font-size:13px}.cv{height:calc(100svh - 64px)}.cv-side{top:auto;height:52%;bottom:10px;left:10px;width:calc(100% - 20px)}.cv-side.fold{transform:translateY(calc(100% - 58px))}.cv-side.fold .cv-fold{transform:rotate(90deg)}.cv-fold{transform:rotate(-90deg)}.cv-leg{top:10px;bottom:auto;right:10px;padding:10px 12px}}
+@media(max-width:700px){.cv-back{top:84px;right:auto;left:10px;height:38px;padding:0 14px 0 10px;font-size:13px}.cv{height:calc(100svh - 64px)}.cv-side{top:auto;height:52%;bottom:10px;left:10px;width:calc(100% - 20px)}.cv-side.fold{transform:translateY(calc(100% - 58px))}.cv-side.fold .cv-fold{transform:rotate(90deg)}.cv-fold{transform:rotate(-90deg)}.cv-leg{top:10px;bottom:auto;right:10px;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.cv-side,.cv-fold{transition:none}}
 
 /* Tombol di Beranda */

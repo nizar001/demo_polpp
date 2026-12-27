@@ -2,7 +2,7 @@
 return array (
   'driver' => 'mysql',
   'host' => 'localhost',
-  'name' => 'satpolpp_majalengka',
+  'name' => 'polpp_majalengka',
   'user' => 'root',
   'pass' => '',
 );

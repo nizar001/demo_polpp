@@ -35,14 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $token !== '') {
 <style>
 :root{--navy:#0c2347;--accent:#0071e3;--paper:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;--red:#d12b20}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;background:var(--paper);color:var(--text);display:grid;place-items:center;min-height:100vh;padding:16px}
-.card{background:#fff;border-radius:22px;max-width:480px;width:100%;overflow:hidden;box-shadow:0 8px 30px rgba(12,35,71,.12)}
-.card header{background:var(--navy);color:#fff;padding:22px 28px}.card h1{margin:0;font-size:1.3rem}
+.card{background:#fff;border-radius:22px;max-width:480px;width:100%;overflow:hidden;box-shadow:0 8px 30px var(--k300)}
+.card header{background:var(--navy);color:var(--k12);padding:22px 28px}.card h1{margin:0;font-size:1.3rem}
 .card .in{padding:24px 28px 28px}label{display:block;font-weight:600;margin:14px 0 4px}
-input{width:100%;padding:12px 14px;border:1.5px solid #c7c7cc;border-radius:12px;font:inherit}
-input:focus{outline:3px solid #f5c94f;border-color:var(--navy)}
-button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 1rem inherit;cursor:pointer}
-.err{background:#fdecea;color:#8a1c14;padding:10px 14px;border-radius:12px;margin-bottom:8px}
-code{background:#eef;padding:2px 6px;border-radius:6px;word-break:break-all}small{color:var(--muted)}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--k301);border-radius:12px;font:inherit}
+input:focus{outline:3px solid var(--k84);border-color:var(--navy)}
+button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--accent);color:var(--k12);font:600 1rem inherit;cursor:pointer}
+.err{background:var(--k302);color:var(--k303);padding:10px 14px;border-radius:12px;margin-bottom:8px}
+code{background:var(--k304);padding:2px 6px;border-radius:6px;word-break:break-all}small{color:var(--muted)}
 </style></head><body><main class="card">
 <header><h1>Buat administrator pertama</h1></header>
 <div class="in">

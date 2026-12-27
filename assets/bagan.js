@@ -81,7 +81,7 @@
     div.appendChild(t);
     if (n.bio && !div.dataset.edit) {
       div.classList.add('has-bio'); div.tabIndex = 0; div.setAttribute('role', 'button');
-      div.setAttribute('aria-label', 'Lihat biodata ' + n.bio.nama + ', ' + (n.jabatan || n.bio.jabatan));
+      div.setAttribute('aria-label', 'Lihat kartu biodata ' + (n.bio.nama ? n.bio.nama + ', ' : '') + (n.jabatan || ''));
       div.addEventListener('click', function () { bukaBio(n.bio); });
       div.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaBio(n.bio); } });
     }

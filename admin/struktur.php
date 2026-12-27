@@ -43,7 +43,7 @@ $boot = json_encode([
 <title>Struktur organisasi gabungan · Administrator Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6">
+<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9">
 <link rel="stylesheet" href="<?= e(purl('assets/bagan.css')) ?>?v=1">
 <link rel="stylesheet" href="<?= e(purl('admin/assets/bagan-editor.css')) ?>?v=1">
 </head><body class="portal-admin bge-page">

@@ -1,0 +1,12 @@
+CARA TEMPEL
+1. Cadangkan dulu seluruh folder situs dan database di hosting.
+2. Ekstrak zip ini. Unggah SEMUA isinya ke folder utama situs (tempat index.php berada).
+   Susunan folder sama, jadi pilih "timpa/overwrite" bila ditanya.
+3. Nyalakan "tampilkan berkas tersembunyi" agar .htaccess, .user.ini, dan .gitignore ikut.
+   Kalau .htaccess di hosting pernah Anda ubah sendiri, gabungkan, jangan langsung ditimpa.
+4. Jangan menghapus berkas lain. Zip ini tidak berisi config, database, atau folder unggahan.
+5. Folder portal/data harus bisa ditulis oleh server.
+6. Masuk admin, lalu:
+   - menu reCAPTCHA: tempel Site Key dan Secret Key.
+   - menu Sosmed, video, PPID: isi Sejarah.
+Berkas BACA-DULU-TEMPEL.txt tidak perlu diunggah.

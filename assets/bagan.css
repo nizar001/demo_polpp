@@ -76,7 +76,7 @@
 /* kartu biodata pejabat */
 .bg-hint{margin:0 0 10px;font-size:13px;color:#667085}
 .bg-n.has-bio{cursor:pointer;transition:box-shadow .2s,transform .2s}
-.bg-n.has-bio:hover,.bg-n.has-bio:focus-visible{box-shadow:0 0 0 3px rgba(245,201,79,.85),0 10px 24px rgba(12,35,71,.25);z-index:5}
+.bg-n.has-bio:hover,.bg-n.has-bio:focus-visible{box-shadow:0 0 0 2px rgba(43,79,143,.55),0 8px 18px rgba(12,35,71,.22);z-index:5}
 .bio-dlg{border:0;border-radius:26px;padding:0;width:min(480px,calc(100% - 28px));background:#fff;color:#16202f;box-shadow:0 40px 100px rgba(7,18,37,.45);overflow:hidden}
 .bio-dlg::backdrop{background:rgba(7,18,37,.66);backdrop-filter:blur(4px)}
 .bio-dlg[open]{animation:bioIn .38s cubic-bezier(.2,.9,.3,1.1)}
@@ -97,6 +97,4 @@
 .bio-p{margin:0 28px 26px;font-size:14.5px;line-height:1.6;color:#344054}
 @media(max-width:520px){.bio-dl>div{grid-template-columns:1fr;gap:2px}.bio-h{padding:24px 20px 18px}.bio-dl{padding:6px 20px}.bio-t,.bio-p{margin-left:20px;margin-right:20px}}
 
-.bg-n.has-bio::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#f5c94f;box-shadow:0 0 0 3px rgba(245,201,79,.3);animation:bioDot 2.4s ease-in-out infinite}
-@keyframes bioDot{50%{box-shadow:0 0 0 6px rgba(245,201,79,0)}}
-@media(prefers-reduced-motion:reduce){.bg-n.has-bio::after{animation:none}}
+

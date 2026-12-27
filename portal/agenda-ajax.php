@@ -5,6 +5,7 @@ ini_set('display_errors', '0');
 ob_start();
 require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/fitur.php';
+require __DIR__ . '/libur.php';
 
 ob_clean();
 header('Content-Type: application/json; charset=utf-8');
@@ -46,4 +47,5 @@ echo json_encode([
     'offset' => (int)date('N', $awal) - 1,
     'today' => date('Y-m-d'),
     'agendas' => $agendas,
+    'libur' => libur_bulan($bulan),
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);

@@ -17,7 +17,7 @@ function adm_buka(string $judul, string $aktif, array $admin, string $kicker, st
 <link rel="icon" type="image/png" href="<?= e(purl('assets/img/favicon.png')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=6">
+<link rel="stylesheet" href="<?= e(purl('admin/assets/admin.css')) ?>?v=9">
 <link rel="stylesheet" href="<?= e(purl('admin/assets/tahap2.css')) ?>?v=1">
 </head><body class="portal-admin">
 <?php adm_topbar($admin, $aktif); ?>

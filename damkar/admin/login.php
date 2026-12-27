@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../portal/keamanan.php';
 if (!empty($_SESSION['portal_admin'])) { header('Location: ' . portal_home() . 'admin/'); exit; }
 if (is_logged() || auto_login_aktif()) redirect(url('admin/'));
 ensure_schema();
@@ -55,10 +56,15 @@ if (is_post() && in_array($do, ['nik', 'daftar', 'batal'], true)) {
 /* ---------- Masuk ---------- */
 if (is_post() && !in_array($do, ['nik', 'daftar', 'batal'], true)) {
     csrf_check(); $tab = 'masuk';
-    if (attempt_login(post('username'), $_POST['password'] ?? '')) {
-        redirect(url('admin/'));
+    // Gerbang: batas laju per IP dan captcha (portal/keamanan.php). Cabang NIK dan pendaftaran tidak diubah.
+    [$gerbang, $err] = kmn_gerbang_login();
+    if ($gerbang) {
+        if (attempt_login(post('username'), $_POST['password'] ?? '')) {
+            redirect(url('admin/'));
+        }
+        kmn_gagal_login();
+        $err = login_error();
     }
-    $err = login_error();
 }
 $fl = flash(); if ($fl && !$info && !$err) { if ($fl['t'] === 'ok') $info = $fl['m']; else $err = $fl['m']; }
 $nm = setting('nama_singkat', 'Damkar Majalengka');
@@ -103,6 +109,7 @@ $isDaftar = $tab === 'daftar'; $wide = $isDaftar && $reg;
     <div class="f"><?= icon('user', 18) ?><input id="username" name="username" required autofocus autocomplete="username" value="<?= e(post('username')) ?>"></div>
     <label for="pw">Kata sandi</label>
     <div class="f"><?= icon('lock', 18) ?><input id="pw" type="password" name="password" required autocomplete="current-password"><button type="button" class="eye" data-eye="pw" aria-label="Tampilkan kata sandi"><?= icon('eye', 18) ?></button></div>
+    <?= kmn_widget() ?>
     <button class="btn"><?= icon('logout', 18) ?> Masuk</button>
     <p class="note"><a href="<?= e(portal_home()) ?>admin/login.php"><b>Administrator? Masuk ke panel terpadu.</b></a><br>Belum punya akun? <a href="<?= e(url('admin/login.php?tab=daftar')) ?>">Verifikasi KTP</a> untuk mendaftar. Lupa kata sandi? Hubungi administrator.</p>
   </form>

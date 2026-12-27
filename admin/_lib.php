@@ -2,23 +2,35 @@
 declare(strict_types=1);
 /** Pustaka bersama panel admin: peran, log aktivitas, tempat sampah. */
 
-const ADM_PERAN = ['super' => 'Super Admin', 'admin' => 'Admin', 'editor' => 'Editor'];
+const ADM_PERAN = ['super' => 'Super Admin', 'admin' => 'Admin'];
 
 function adm_peran(): string {
-    $p = (string)($_SESSION['portal_admin']['peran'] ?? 'super');
-    return isset(ADM_PERAN[$p]) ? $p : 'editor';
+    // Hanya 'super' yang menjadi Super Admin. Peran lain (termasuk 'editor' lama atau kosong) dibaca Admin.
+    return (string)($_SESSION['portal_admin']['peran'] ?? '') === 'super' ? 'super' : 'admin';
 }
 
-/** Halaman yang dibatasi. Halaman yang tidak tercantum terbuka untuk semua peran. */
+/** Halaman yang dibatasi. Super Admin dan Admin boleh semuanya, kecuali Persetujuan login yang hanya milik Super Admin. */
 function adm_boleh(string $berkas): bool {
-    static $batas = [
-        'akun.php' => ['super'], 'log.php' => ['super'], 'setting.php' => ['super'],
-        'perbaiki.php' => ['super', 'admin'], 'pengaturan.php' => ['super', 'admin'], 'struktur.php' => ['super', 'admin'],
-        'beranda.php' => ['super', 'admin'], 'survei.php' => ['super', 'admin'], 'personel.php' => ['super', 'admin'],
-        'linmas.php' => ['super', 'admin'], 'kta.php' => ['super', 'admin'], 'anggota.php' => ['super', 'admin'], 'sampah.php' => ['super', 'admin'],
-    ];
+    static $batas = ['akun.php' => ['super', 'admin'], 'persetujuan.php' => ['super'], 'verifikasi.php' => ['super'], 'foto.php' => ['super'], 'captcha.php' => ['super']];
     $berkas = basename(parse_url($berkas, PHP_URL_PATH) ?: $berkas);
     return !isset($batas[$berkas]) || in_array(adm_peran(), $batas[$berkas], true);
+}
+
+/** Jumlah Super Admin aktif selain akun $kecualiId. Dipakai agar Super Admin terakhir tidak bisa hilang. */
+function adm_super_aktif_lain(PDO $pdo, int $kecualiId): int {
+    $st = $pdo->prepare("SELECT COUNT(*) FROM portal_admin_accounts WHERE aktif=1 AND peran='super' AND id<>?");
+    $st->execute([$kecualiId]);
+    return (int)$st->fetchColumn();
+}
+
+/** Super Admin boleh mengelola semua akun. Admin boleh mengelola semua akun kecuali akun Super Admin. */
+function adm_akun_boleh_kelola(string $peranTarget): bool {
+    return adm_peran() === 'super' || $peranTarget !== 'super';
+}
+
+/** Pilihan peran yang boleh diberikan oleh pengguna saat ini. */
+function adm_peran_pilihan(): array {
+    return adm_peran() === 'super' ? ADM_PERAN : ['admin' => ADM_PERAN['admin']];
 }
 
 /** Buat tabel log dan sampah bila belum ada (MySQL atau SQLite). */

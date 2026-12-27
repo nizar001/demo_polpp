@@ -11,9 +11,9 @@ function current_user(): ?array {
     }
     return $_SESSION['user'] ?? null;
 }
-/** Tanpa form login: secara bawaan setiap pengunjung panel admin otomatis masuk sebagai admin pertama.
- *  Untuk mengaktifkan kembali login, tambahkan define('AUTO_LOGIN', false); di config/config.php */
-function auto_login_aktif(): bool { return !defined('AUTO_LOGIN') || AUTO_LOGIN; }
+/** Masuk otomatis sebagai admin pertama (tanpa form login) HANYA bila define('AUTO_LOGIN', true) ada di config.
+ *  Bila tidak didefinisikan, fungsi ini tertutup. config/config.php menetapkan false, jadi form login dipakai. */
+function auto_login_aktif(): bool { return defined('AUTO_LOGIN') && AUTO_LOGIN; }   // tertutup bila tidak didefinisikan (config.php menetapkan false)
 function is_logged(): bool {
     if (!empty($_SESSION['portal_admin']) && (($_SESSION['portal_admin']['role'] ?? '') === 'admin')) {
         current_user();

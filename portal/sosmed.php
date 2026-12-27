@@ -11,18 +11,14 @@ declare(strict_types=1);
  *   2) kartu "Media sosial" di halaman Kontak (berwarna sesuai aplikasi)
  */
 const PORTAL_SOSMED = [
-    'facebook'  => '',
     'instagram' => '',
-    'twitter'   => '',   // boleh link x.com
-    'youtube'   => '',
+    'youtube'   => 'www.youtube.com/@mediasatpolppdamkarkab.maj809',
 ];
 
 /** Daftar tombol: nama, ikon, url yang sudah dirapikan ('' bila belum diisi). */
 function p_sosmed(): array {
     static $meta = [
-        'facebook'  => ['Facebook',  'bi-facebook'],
         'instagram' => ['Instagram', 'bi-instagram'],
-        'twitter'   => ['Twitter',   'bi-twitter'],
         'youtube'   => ['YouTube',   'bi-youtube'],
     ];
     $db = function_exists('unit_settings') ? unit_settings('satpolpp') : [];

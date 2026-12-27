@@ -52,17 +52,28 @@ function portal_header(string $title, string $active = 'home', array $opt = []):
     $darurat = PORTAL_CALL_CENTER['damkar']['nomor'];
     $menu = [
       'home' => ['label' => 'Beranda', 'href' => 'index.php'],
+      'ppid' => ['label' => 'PPID', 'sub' => [
+        ['Beranda PPID', 'ppid.php', 'Cari dokumen informasi publik', false],
+        ['Informasi publik', 'ppid.php?h=informasi', 'Berkala, setiap saat, serta-merta', false],
+        ['Permohonan informasi', 'ppid.php?h=permohonan', 'Cara meminta informasi', false],
+        ['Keberatan', 'ppid.php?h=keberatan', 'Bila permohonan tidak dipenuhi', false],
+        ['Regulasi', 'ppid.php?h=regulasi', 'Dasar hukum keterbukaan informasi', false],
+        ['Tanya jawab', 'ppid.php?h=faq', 'Pertanyaan yang sering diajukan', false]]],
       'profil' => ['label' => 'Profil', 'sub_active' => ['struktur', 'satlinmas'], 'sub' => [
         ['Profil organisasi', 'profil.php', 'Visi, misi, dan tugas tiga satuan', false],
         ['Struktur organisasi', 'struktur.php', 'Bagan gabungan Satpol PP dan Damkar', false],
-        ['Satlinmas', 'satlinmas.php', 'Logo, tugas, dan informasi Satlinmas', false]]],
+        ['Satlinmas', 'satlinmas.php', 'Logo, tugas, dan informasi Satlinmas', false],
+        ['Logo', 'tentang.php?h=logo', 'Lambang dan maknanya', false],
+        ['Sejarah', 'tentang.php?h=sejarah', 'Riwayat instansi', false],
+        ['Tugas dan Fungsi', 'tentang.php?h=tugas', 'Satpol PP dan Damkar', false]]],
       'layanan' => ['label' => 'Layanan', 'sub_active' => ['cctv', 'survei'], 'sub' => [
         ['Layanan publik', 'layanan.php', 'Pemadaman, penyelamatan, dan ketertiban', false],
         ['CCTV ATCS', 'cctv.php', 'Pantau lalu lintas Majalengka', false],
         ['Survei kepuasan', 'survei.php', 'Survei Kepuasan Masyarakat (Google Form)', false]]],
-      'berita' => ['label' => 'Informasi', 'sub_active' => ['galeri'], 'sub' => [
+      'berita' => ['label' => 'Informasi', 'sub_active' => ['galeri', 'video'], 'sub' => [
         ['Berita', 'berita.php', 'Kabar kegiatan dan pengumuman', false],
         ['Galeri', 'galeri.php', 'Dokumentasi kegiatan lapangan', false],
+        ['Publikasi video', 'video.php', 'Video kegiatan dan prosedur', false],
         ['Agenda kegiatan', 'index.php#agenda', 'Kalender kegiatan tiga satuan', false]]],
       'kontak' => ['label' => 'Kontak', 'sub' => [
         ['Kontak instansi', 'kontak.php', 'Alamat, email, dan peta kantor', false],
@@ -70,7 +81,7 @@ function portal_header(string $title, string $active = 'home', array $opt = []):
         ['Hubungi CS Satpol PP', p_cs_wa('satpolpp'), 'Chat WhatsApp, siaga 24 jam', true]]],
     ];
     $full = $title === '' ? p_nama_gabungan() : $title . ' · ' . p_nama_gabungan();
-    $v = '21-ax';
+    $v = '25-ppid';
     ?><!DOCTYPE html>
 <html lang="id">
 <head>
@@ -100,8 +111,8 @@ function portal_header(string $title, string $active = 'home', array $opt = []):
 <header class="hd" id="gnav">
 <div class="hd-bar">
   <a class="hd-brand" href="<?= e(purl('index.php')) ?>" aria-label="Beranda Satpol PP, Damkar, dan Satlinmas Kabupaten Majalengka">
-    <span class="hd-logos"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="34" height="34"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="34" height="34"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="" width="34" height="34"></span>
-    <span class="hd-name"><b>Satpol PP &amp; Damkar</b><small>Kabupaten Majalengka</small></span>
+    <span class="hd-logos"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="" width="34" height="34"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="" width="34" height="34"><img src="<?= e(purl('assets/img/logo-satlinmas.png')) ?>" alt="" width="34" height="34"></span>
+    <span class="hd-name"><b>Satuan Polisi Pamong Praja &amp; Pemadam Kebakaran</b><small>Kabupaten Majalengka</small></span>
   </a>
   <nav class="hd-nav" id="hdNav" aria-label="Menu utama">
     <?php foreach ($menu as $k => $m): $on = $active === $k || in_array($active, $m['sub_active'] ?? [], true); ?>
@@ -216,13 +227,13 @@ function portal_footer(array $opt = []): void {
     $d = p_data();
     $sp = $d['sp']; $dk = $d['dk'];
     $akun = akun_sekarang();
-    $v = '21-ax';
+    $v = '25-ppid';
     ?>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="fgrid">
     <div>
-      <div class="fbrand"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="Logo Satpol PP" width="40" height="40"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="Logo Damkar" width="40" height="40"><img src="<?= e(purl('assets/img/logo-aslinmas.png')) ?>" alt="Logo Linmas" width="40" height="40"></div>
+      <div class="fbrand"><img src="<?= e(purl('assets/img/logo-satpolpp.png')) ?>" alt="Logo Satpol PP" width="40" height="40"><img src="<?= e(purl('assets/img/logo-damkar.png')) ?>" alt="Logo Damkar" width="40" height="40"><img src="<?= e(purl('assets/img/logo-satlinmas.png')) ?>" alt="Logo Linmas" width="40" height="40"></div>
       <h4><?= e(p_nama_gabungan()) ?></h4>
       <p>Melindungi, menertibkan, dan melayani masyarakat Majalengka.</p>
     </div>
@@ -240,6 +251,8 @@ function portal_footer(array $opt = []): void {
       <a href="<?= e(purl('layanan.php')) ?>">Layanan publik</a>
       <a href="<?= e(purl('berita.php')) ?>">Berita</a>
       <a href="<?= e(purl('galeri.php')) ?>">Galeri</a>
+      <a href="<?= e(purl('video.php')) ?>">Video</a>
+      <a href="<?= e(purl('ppid.php')) ?>">PPID</a>
       <a href="<?= e(purl('kontak.php')) ?>">Kontak</a>
     </div>
   </div>

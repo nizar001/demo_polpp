@@ -30,7 +30,7 @@
   /* Accessibility menu */
   var fab = $('#axFab'), panel = $('#axPanel'), backdrop = $('#axBackdrop');
   if (!fab || !panel || !backdrop) return;
-  var KEY = 'ax-majalengka-v2', zoomSteps = [0.9, 1, 1.1, 1.2, 1.35, 1.5];
+  var KEY = 'ax-majalengka-v3', zoomSteps = [0.9, 1, 1.1, 1.2, 1.35, 1.5];
   var defaultState = function () { return { z: 1, color: 'normal', toggles: {}, extras: {}, profile: '', align: 'default', language: (typeof cookieLang === 'string' && cookieLang) || 'id', tools: {} }; };
   var state = defaultState(), lastFocus = null, activeRead = null, speechVoice = null;
   try {
@@ -129,14 +129,11 @@
     if (menuLang === own) return; menuLang = own;
     var i = own === 'en' ? 1 : 0, set = function (sel, key) { var el = $(sel, panel); if (el) el.textContent = I18N[key][i]; };
     set('#axTitle', 'title'); set('#axDescription', 'desc'); set('.ax-lang-label', 'langLabel'); set('#axLangEmpty', 'langEmpty'); set('#axLangNote', 'langNote');
-    set('.ax-font-control>b', 'font'); set('.ax-extra-controls label', 'align'); set('#axReadPage', 'read'); set('#axStopRead', 'stop'); set('#axToolHint', 'hint');
     set('.ax-foot>span:first-child', 'foot'); set('.ax-kbdlbl', 'kbd');
     $('#axLangSearch').placeholder = I18N.langSearch[i]; $('#axLangSearch').setAttribute('aria-label', I18N.langSearch[i]); $('#axLangList').setAttribute('aria-label', I18N.langList[i]);
     $('#axReset').setAttribute('aria-label', I18N.reset[i]); $('#axReset').title = I18N.reset[i]; $('#axClose').setAttribute('aria-label', I18N.close[i]);
     var fill = function (sel, key, sub) { $$(sel, panel).forEach(function (el, n) { var t = I18N[key][i][n], target = sub ? $(sub, el) : el; if (t && target) target.textContent = t; }); };
-    fill('.ax-section-title h3', 'sections'); fill('.ax-profile', 'pname', 'b'); fill('.ax-profile', 'pdesc', 'small');
-    fill('.ax-adjust-grid button', 'adjust', 'span'); fill('.ax-tools button', 'tools', 'span'); fill('.ax-color-grid button', 'colors', 'span'); fill('.ax-additional label', 'extra', 'span');
-    $$('#axAlign option', panel).forEach(function (o, n) { o.textContent = I18N.alignOpt[i][n]; });
+    fill('.ax-profile', 'pname', 'b'); fill('.ax-profile', 'pdesc', 'small');
   }
 
   /* Pemilih bahasa: tombol + kotak cari + daftar */
@@ -225,18 +222,16 @@
     root.classList.toggle('ax-tool-focus', !!state.tools.focus);
     root.classList.toggle('ax-tool-cursor', !!state.tools.cursor);
     applyMotionPreference();
-    $('#axZoom').textContent = Math.round(zoomSteps[state.z] * 100) + '%';
+    var mudah = $('#axMudah'); if (mudah) mudah.setAttribute('aria-pressed', String(state.profile === 'mudah'));
     $$('[data-profile]', panel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.profile === state.profile)); });
     $$('[data-toggle]', panel).forEach(function (b) { b.setAttribute('aria-pressed', String(!!state.toggles[b.dataset.toggle])); });
     $$('[data-color]', panel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.color === state.color)); });
     $$('[data-extra]', panel).forEach(function (b) { b.checked = !!state.extras[b.dataset.extra]; });
     $$('[data-tool]', panel).forEach(function (b) { b.setAttribute('aria-pressed', String(!!state.tools[b.dataset.tool])); });
-    $('#axAlign').value = state.align;
     translateMenu();
     refreshLangLabels();
     $('#axGuide').hidden = !state.tools.guide;
     $('#axMask').hidden = !state.tools.focus;
-    $('#axStructure').hidden = !state.tools.structure;
     fab.classList.toggle('aktif', state.z !== 1 || state.color !== 'normal' || Object.keys(state.toggles).some(function(k){return state.toggles[k];}) || Object.keys(state.extras).some(function(k){return state.extras[k];}) || Object.keys(state.tools).some(function(k){return state.tools[k];}));
     save();
   }
@@ -278,9 +273,35 @@
     apply();
   }); });
   $$('[data-tool]', panel).forEach(function (button) { button.addEventListener('click', function () { var key = button.dataset.tool; state.tools[key] = !state.tools[key]; state.profile = ''; handleTool(key); apply(); }); });
-  $('#axAlign').addEventListener('change', function () { state.align = this.value; state.toggles.align = this.value !== 'default'; state.profile = ''; apply(); });
 
   function announce(message) { $('#axToolHint').textContent = message; }
+  $('#axMudah').addEventListener('click', function () {
+    var on = state.profile === 'mudah'; state = defaultState();
+    if (!on) { state.z = 3; state.extras = { links: true, keyboard: true, motion: true }; state.profile = 'mudah'; }
+    apply();
+  });
+  $('#axLokasi').addEventListener('click', function () {
+    var tombol = this, info = $('#axLokasiInfo');
+    if (!navigator.geolocation) { info.textContent = 'Perangkat ini tidak bisa membaca lokasi. Telepon saja nomor di atas.'; return; }
+    tombol.classList.add('sibuk'); info.textContent = 'Mencari lokasi Anda…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      tombol.classList.remove('sibuk');
+      var teks = 'Halo Damkar Majalengka, saya butuh bantuan. Lokasi saya: https://maps.google.com/?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6);
+      var a = d.createElement('a'); a.href = 'https://wa.me/' + tombol.dataset.wa + '?text=' + encodeURIComponent(teks); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka WhatsApp dan kirim lokasi';
+      info.textContent = 'Lokasi didapat. '; info.appendChild(a); a.focus();
+    }, function () { tombol.classList.remove('sibuk'); info.textContent = 'Lokasi tidak diizinkan atau tidak ditemukan. Telepon saja nomor di atas.'; }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+  $('#axCari').addEventListener('input', function () {
+    var q = plain(this.value.trim()), hasil = $('#axHasil'), sudah = {}; hasil.innerHTML = '';
+    if (q.length < 2) return;
+    $$('#hdNav a[href], .foot a[href]').forEach(function (a) {
+      var nama = (($('b', a) || a).textContent || '').trim();
+      if (hasil.children.length >= 6 || sudah[a.href] || plain(a.textContent).indexOf(q) < 0) return;
+      sudah[a.href] = 1;
+      var li = d.createElement('li'), l = d.createElement('a'); l.href = a.href; l.textContent = nama; li.appendChild(l); hasil.appendChild(li);
+    });
+    if (!hasil.children.length) hasil.innerHTML = '<li>Tidak ditemukan. Coba kata lain.</li>';
+  });
   function buildStructure() {
     var list = $('#axHeadingList'); list.innerHTML = '';
     var headings = $$('#isi h1,#isi h2,#isi h3,#isi h4');

@@ -1,0 +1,47 @@
+/* Kartu biodata (KTA). Seluruh ukuran memakai cqw supaya kartu skalanya sama di layar apa pun. */
+.kta-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;width:min(440px,92vw,calc(88svh * 2 / 3))}
+.kta-dlg::backdrop{background:rgba(5,12,28,.72);backdrop-filter:blur(5px)}
+.kta-dlg[open]{animation:ktaIn .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes ktaIn{from{opacity:0;transform:translateY(24px) scale(.94) rotateX(8deg)}to{opacity:1;transform:none}}
+.kta-x{position:absolute;right:-6px;top:-14px;z-index:5;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#0b2a63;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.kta-x:hover{background:#c8202a}
+.kta-w{container-type:inline-size;width:100%}
+.kta{--navy:#0b2a63;--navy2:#071a3f;--acc:#e2b33c;--acc2:#a9791a;--ink:#0b1b3f;position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:4cqw;color:#fff;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--navy2);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.kta.t-damkar{--acc:#e2b33c;--red:#c8202a}
+.kta *{box-sizing:border-box}
+/* latar: foto kantor asli, dipudarkan agar teks tetap terbaca */
+.kta-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.kta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,63,.0) 0,rgba(226,235,250,.74) 22%,rgba(226,235,250,.66) 58%,rgba(11,42,99,.88) 100%)}
+.kta.t-damkar .kta-bg::after{background:linear-gradient(180deg,rgba(7,26,63,0) 0,rgba(220,230,250,.72) 22%,rgba(220,230,250,.64) 58%,rgba(11,42,99,.9) 100%)}
+/* kepala kartu */
+.kta-head{position:absolute;left:0;right:0;top:0;height:21.6%;padding:3cqw 3.4cqw 0;display:grid;grid-template-columns:14cqw 1fr 14cqw;gap:2cqw;align-items:start;background:linear-gradient(160deg,#0b2a63,#071a3f)}
+.kta-head::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 5cqw,rgba(255,255,255,.04) 5cqw 5.6cqw);pointer-events:none}
+.kta-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.1cqw;background:linear-gradient(90deg,var(--acc2),var(--acc),var(--acc2))}
+.kta.t-damkar .kta-head::before{background:linear-gradient(120deg,transparent 62%,rgba(200,32,42,.55) 62% 68%,transparent 68% 72%,rgba(255,255,255,.18) 72% 75%,transparent 75%)}
+.kta-lg{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.45));position:relative;z-index:1}
+.kta-ttl{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6cqw;padding-top:.8cqw}
+.kta-ttl span{display:block;font-weight:800;letter-spacing:.01em;line-height:1.12;text-transform:uppercase}
+.kta-ttl .a{font-size:3cqw}.kta-ttl .b{font-size:7.4cqw;color:var(--acc);letter-spacing:.03em;line-height:1;text-shadow:0 .5cqw 1cqw rgba(0,0,0,.45)}.kta-ttl .c{font-size:2.75cqw}
+.kta.t-satpolpp .kta-ttl .a,.kta.t-satpolpp .kta-ttl .c{font-size:4cqw;font-weight:800;line-height:1.14}
+.kta.t-satpolpp .kta-ttl .a+.c{border-top:.5cqw solid var(--acc);padding-top:1.2cqw;margin-top:.8cqw;width:92%}
+.kta-rib{position:absolute;left:50%;top:15.4%;transform:translateX(-50%);z-index:3;white-space:nowrap;text-align:center;padding:1.2cqw 8cqw;font-weight:800;font-size:5.2cqw;letter-spacing:.01em;color:var(--navy2);background:linear-gradient(180deg,#f7dc7d,#d9a62c);border:.5cqw solid #fff3c0;border-radius:2.2cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.35);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+.kta.t-damkar .kta-rib{color:#fff;background:linear-gradient(180deg,#e1313c,#9c141d);border-color:#f2cf6d}
+/* foto */
+.kta-foto{position:absolute;left:30%;width:40%;top:22.6%;aspect-ratio:4/5;border-radius:3cqw;border:.9cqw solid var(--acc);background:#c40d12;overflow:hidden;z-index:2;box-shadow:0 1.6cqw 3.6cqw rgba(0,0,0,.4)}
+.kta-foto img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.kta-ini{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:17cqw;color:#fff;background:linear-gradient(160deg,#1d4a8a,#0b2a63)}
+/* baris biodata */
+.kta-rows{position:absolute;left:3.6cqw;right:3.6cqw;top:57.4%;bottom:10.6%;display:flex;flex-direction:column;gap:1cqw;z-index:2}
+.kta-r.long{flex-grow:1.55}.kta-r{flex:1 1 0;min-height:0;display:grid;grid-template-columns:36% 1fr;align-items:stretch}
+.kta-r dt{display:flex;align-items:center;gap:1.6cqw;padding:0 2cqw;background:linear-gradient(180deg,#123a80,#071a3f);color:#fff;font-weight:700;font-size:3.4cqw;border-radius:1.8cqw 0 0 1.8cqw;border:.25cqw solid rgba(226,179,60,.55)}
+.kta.t-satpolpp .kta-r dt{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);border-radius:1.8cqw 0 0 1.8cqw}
+.kta-r dt svg{width:4.4cqw;height:4.4cqw;flex:none;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kta-r dd{margin:0;display:flex;align-items:center;padding:0 2.6cqw;background:linear-gradient(90deg,rgba(255,255,255,.93),rgba(228,236,252,.88));color:var(--ink);font-weight:600;font-size:3.3cqw;line-height:1.14;border-radius:0 1.8cqw 1.8cqw 0;border:.25cqw solid rgba(255,255,255,.9)}
+.kta-r dd span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* kaki */
+.kta-foot{position:absolute;left:0;right:0;bottom:0;height:9.4%;display:grid;place-items:center;padding:0 7cqw;text-align:center;background:linear-gradient(180deg,#0b2a63,#071a3f);z-index:2}
+.kta-foot::before{content:"";position:absolute;left:0;right:0;top:0;height:.9cqw;background:linear-gradient(90deg,var(--acc2),var(--acc),var(--acc2))}
+.kta.t-damkar .kta-foot::before{background:linear-gradient(90deg,#9c141d,#e1313c,var(--acc),#e1313c,#9c141d)}
+.kta-foot p{margin:0;font-style:italic;font-weight:600;font-size:3.3cqw;line-height:1.25;color:#fff}
+.kta.t-damkar .kta-foot p{font-family:"Segoe Script","Brush Script MT","Lucida Handwriting","Apple Chancery",cursive;font-style:italic;font-size:5.2cqw;color:#fff}
+@media(prefers-reduced-motion:reduce){.kta-dlg[open]{animation:none}}

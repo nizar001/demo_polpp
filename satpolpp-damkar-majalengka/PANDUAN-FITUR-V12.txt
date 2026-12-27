@@ -1,0 +1,34 @@
+PANDUAN FITUR PORTAL V12
+Satpol PP · Damkar · Aslinmas Kabupaten Majalengka
+
+FITUR BARU
+1. Panel aksesibilitas pada bar informasi atas dan halaman Masuk Admin: pengaturan ukuran teks 90%–200%, mode terang/gelap/sepia, kontras tinggi, monokrom, mode teks ramah baca, jarak huruf, tinggi baris, perataan teks, garis bantu membaca, penandaan tautan, sembunyikan gambar, kurangi animasi, dan pembaca suara browser.
+2. Kalender Agenda Kegiatan di bawah hero beranda. Tanggal hanya diberi penanda bila admin menerbitkan agenda pada tanggal tersebut.
+3. Survei Kepuasan Website dan Survei Kepuasan Pelayanan tersedia sebagai dua formulir terpisah.
+4. Hasil survei dapat dilihat dan diekspor CSV oleh administrator.
+5. Admin dapat menambah, mengubah, menghapus, menyimpan draft, dan menerbitkan agenda.
+
+PENGELOLAAN AGENDA
+- Masuk sebagai administrator melalui halaman Masuk Admin.
+- Dari dashboard administrator, buka Kelola Agenda.
+- Isi nama kegiatan, tanggal, waktu, satuan, lokasi, dan keterangan.
+- Centang Terbitkan pada kalender publik untuk menampilkan agenda kepada masyarakat.
+- Agenda draft tidak diberi penanda di kalender publik.
+
+HASIL SURVEI
+- Buka Hasil Survei pada dashboard administrator.
+- Penilaian website dan pelayanan ditampilkan terpisah.
+- Tersedia ekspor CSV untuk masing-masing jenis survei.
+- Formulir tidak meminta nama, nomor telepon, atau alamat responden.
+
+DATABASE
+- Tabel baru memakai awalan portal_: portal_agenda, portal_survei_website, portal_survei_pelayanan.
+- Saat portal pertama dibuka, aplikasi mencoba membuat tabel secara otomatis di database portal yang terhubung melalui akun portal.
+- Bila user database tidak memiliki izin CREATE TABLE, impor database-portal-features.sql ke database utama Satpol PP yang dipakai portal, lalu muat ulang website.
+- Tabel, data, dan skema aplikasi lama tidak dihapus atau diubah.
+- Folder portal/data tetap dilindungi oleh .htaccess. Jangan menghapus file perlindungan tersebut.
+
+CATATAN
+- Pengaturan aksesibilitas disimpan secara lokal di browser masing-masing pengunjung.
+- Pembaca suara menggunakan Web Speech API browser; ketersediaan suara Bahasa Indonesia bergantung pada browser/perangkat pengunjung.
+- Kalender akan kosong sampai administrator menerbitkan agenda pertama. Ini disengaja agar tidak menampilkan jadwal contoh yang bukan kegiatan resmi.

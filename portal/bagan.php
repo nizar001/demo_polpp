@@ -263,20 +263,40 @@ function bagan_orang_lengkap(): array {
     }
     return $out;
 }
+/**
+ * Pasang kartu biodata pada SETIAP kotak bagan (kecuali area, legenda, catatan), supaya semua kotak bisa diklik.
+ * Sumber data, urutan prioritas:
+ *   1. Data kartu yang diisi admin (admin > Data kartu biodata), kunci = id kotak
+ *   2. Data personel yang cocok (tautan "orang" atau nama)
+ *   3. Kartu kosong berisi jabatan kotak (nama "belum diisi") agar kotak tetap bisa dibuka
+ */
 function bagan_isi_biodata(array $d): array {
-    $orang = bagan_orang_lengkap();
-    if (!$orang) return $d;
     $peta = []; $id = [];
-    foreach ($orang as $o) {
+    foreach (bagan_orang_lengkap() as $o) {
         $k = bagan_norm((string)$o['nama']); if ($k !== '' && !isset($peta[$k])) $peta[$k] = $o;
         $id[$o['unit'] . ':' . $o['id']] = $o;
     }
+    $rec = kartu_semua();
     foreach ($d['node'] as &$n) {
-        if (!in_array($n['tipe'], ['pimpinan', 'utama', 'bidang', 'unit'], true)) continue;
+        if (!in_array($n['tipe'], KARTU_TIPE, true)) continue;
+        $jab = (string)$n['jabatan'];
+        if (isset($rec[$n['id']])) {
+            $r = $rec[$n['id']];
+            if ($n['nama'] === '' && $r['nama'] !== '') $n['nama'] = $r['nama'];
+            $n['bio'] = kta_kartu([
+                'unit' => $r['unit'], 'foto_unit' => 'satpolpp', 'nama' => $r['nama'] !== '' ? $r['nama'] : $n['nama'],
+                'nip' => $r['nip'], 'tempat_lahir' => $r['tempat_lahir'], 'tgl_lahir' => $r['tgl_lahir'],
+                'status_nikah' => $r['status_nikah'], 'alamat_kartu' => $r['alamat'], 'foto' => $r['foto'],
+            ], $r['jabatan'] !== '' ? $r['jabatan'] : $jab);
+            continue;
+        }
         $o = ($n['orang'] ?? '') !== '' ? ($id[$n['orang']] ?? null) : ($n['nama'] !== '' ? ($peta[bagan_norm($n['nama'])] ?? null) : null);
-        if (!$o) continue;
-        if ($n['nama'] === '') $n['nama'] = bagan_str((string)$o['nama'], 160);
-        $n['bio'] = kta_kartu($o, $n['jabatan'] ?: (string)($o['jabatan'] ?? ''));
+        if ($o) {
+            if ($n['nama'] === '') $n['nama'] = bagan_str((string)$o['nama'], 160);
+            $n['bio'] = kta_kartu($o, $jab ?: (string)($o['jabatan'] ?? ''));
+            continue;
+        }
+        $n['bio'] = kta_kartu(['unit' => kartu_unit_kotak($d, $n['id']), 'nama' => (string)$n['nama'], 'foto' => ''], $jab);
     }
     unset($n);
     return $d;
